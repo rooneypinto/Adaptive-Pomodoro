@@ -86,34 +86,41 @@ export function EnergyCheckIn({
   return (
     <section className="w-full flex flex-col items-center justify-between gap-4 py-1">
       {/* Compact Segmented Context Bar */}
-      <div
-        className="w-full grid grid-cols-4 gap-1 p-1 rounded-2xl bg-slate-950/45 border border-slate-700/40"
-        role="radiogroup"
-        aria-label={t.sessionContextLabel}
-      >
-        {CONTEXT_OPTIONS.map((option) => {
-          const Icon = CONTEXT_ICONS[option.id];
-          const isSelected = selectedContext === option.id;
-          return (
-            <button
-              key={option.id}
-              type="button"
-              role="radio"
-              aria-checked={isSelected}
-              onClick={() => onSelectContext(option.id)}
-              className={`flex flex-col items-center justify-center gap-1 py-2 px-1 rounded-xl text-[11px] font-medium transition-all cursor-pointer ${
-                isSelected
-                  ? 'bg-sky-400/20 text-sky-100 border border-sky-400/40 shadow-xs'
-                  : 'text-slate-400 hover:text-slate-200 border border-transparent'
-              }`}
-            >
-              <Icon className="w-3.5 h-3.5" />
-              <span className="truncate max-w-full">
-                {t.contexts[option.id].split('/')[0]}
-              </span>
-            </button>
-          );
-        })}
+      <div className="w-full space-y-1.5">
+        <div className="flex items-center justify-between px-1">
+          <span className="text-[10px] font-medium uppercase tracking-[0.14em] text-slate-400">
+            {t.sessionContextLabel}
+          </span>
+        </div>
+        <div
+          className="w-full grid grid-cols-4 gap-1 p-1 rounded-2xl bg-slate-950/45 border border-slate-700/40"
+          role="radiogroup"
+          aria-label={t.sessionContextLabel}
+        >
+          {CONTEXT_OPTIONS.map((option) => {
+            const Icon = CONTEXT_ICONS[option.id];
+            const isSelected = selectedContext === option.id;
+            return (
+              <button
+                key={option.id}
+                type="button"
+                role="radio"
+                aria-checked={isSelected}
+                onClick={() => onSelectContext(option.id)}
+                className={`flex flex-col items-center justify-center gap-1 py-2 px-1 rounded-xl text-[11px] font-medium transition-all cursor-pointer ${
+                  isSelected
+                    ? 'bg-sky-400/20 text-sky-100 border border-sky-400/40 shadow-xs'
+                    : 'text-slate-400 hover:text-slate-200 border border-transparent'
+                }`}
+              >
+                <Icon className="w-3.5 h-3.5" />
+                <span className="truncate max-w-full">
+                  {t.contexts[option.id].split('/')[0]}
+                </span>
+              </button>
+            );
+          })}
+        </div>
       </div>
 
       {/* Copilot Adaptive Whisper (when pattern detected) */}
@@ -209,7 +216,12 @@ export function EnergyCheckIn({
       </div>
 
       {/* Tactile Energy Level Selector (Tap to select or double-action launch) */}
-      <div className="w-full space-y-2.5">
+      <div className="w-full space-y-2">
+        <div className="flex items-center justify-between px-1">
+          <span className="text-[10px] font-medium uppercase tracking-[0.14em] text-slate-400">
+            {t.energyLevelLabel}
+          </span>
+        </div>
         <div className="grid grid-cols-3 gap-2">
           {energyLevels.map((level) => {
             const preset = ENERGY_PRESETS[level];

@@ -8,6 +8,7 @@ import {
   Keyboard,
   Minimize2,
   Orbit,
+  Palette,
   RefreshCw,
   SlidersHorizontal,
   Sparkles,
@@ -31,8 +32,19 @@ import {
 
 const RELEASES_URL = 'https://github.com/rooneypinto/Adaptive-Pomodoro/releases';
 
+export type MoodTheme = 'daylight' | 'dawn' | 'forest' | 'sunset' | 'ocean';
+
+const MOOD_THEMES: { id: MoodTheme; swatch: string }[] = [
+  { id: 'daylight', swatch: 'linear-gradient(135deg, #f8fafc, #bae6fd)' },
+  { id: 'dawn', swatch: 'linear-gradient(135deg, #2b456d, #7dd3fc)' },
+  { id: 'forest', swatch: 'linear-gradient(135deg, #1f4742, #6ee7b7)' },
+  { id: 'sunset', swatch: 'linear-gradient(135deg, #563345, #fdba74)' },
+  { id: 'ocean', swatch: 'linear-gradient(135deg, #121e30, #38bdf8)' },
+];
+
 interface SettingsPanelProps {
   layoutMode: LayoutMode;
+  moodTheme: MoodTheme;
   customFocusMinutes: number;
   soundEnabled: boolean;
   canInstallPWA: boolean;
@@ -46,6 +58,7 @@ interface SettingsPanelProps {
   updateProgress?: UpdaterProgress | null;
   restarting?: boolean;
   onSelectLayout: (mode: LayoutMode) => void;
+  onSelectMoodTheme: (mood: MoodTheme) => void;
   onSelectCustomMinutes: (mins: number) => void;
   onToggleSound: () => void;
   onInstallPWA: () => void;
@@ -63,6 +76,7 @@ const LAYOUT_MODES: { id: LayoutMode; icon: typeof Circle }[] = [
 
 export function SettingsPanel({
   layoutMode,
+  moodTheme,
   customFocusMinutes,
   soundEnabled,
   canInstallPWA,
@@ -76,6 +90,7 @@ export function SettingsPanel({
   updateProgress = null,
   restarting = false,
   onSelectLayout,
+  onSelectMoodTheme,
   onSelectCustomMinutes,
   onToggleSound,
   onInstallPWA,
@@ -97,6 +112,39 @@ export function SettingsPanel({
 
   return (
     <section className="w-full space-y-3.5 text-left py-1">
+      {/* Mood & Color Atmosphere Picker */}
+      <div className="rounded-2xl bg-slate-950/40 border border-slate-700/45 p-4 space-y-2.5">
+        <div className="flex items-center gap-1.5 text-xs font-medium text-slate-200">
+          <Palette className="w-3.5 h-3.5 text-sky-300" />
+          <span>{t.moodThemeLabel}</span>
+        </div>
+        <div className="grid grid-cols-5 gap-1.5">
+          {MOOD_THEMES.map(({ id, swatch }) => {
+            const active = moodTheme === id;
+            return (
+              <button
+                key={id}
+                type="button"
+                data-testid={`mood-${id}`}
+                onClick={() => onSelectMoodTheme(id)}
+                className={`flex flex-col items-center gap-1.5 py-2 px-1 rounded-xl text-[10px] font-medium transition-all cursor-pointer border ${
+                  active
+                    ? 'bg-sky-400/20 border-sky-400/50 text-sky-100'
+                    : 'bg-slate-900/50 border-slate-800 text-slate-400 hover:text-slate-200'
+                }`}
+              >
+                <span
+                  className="w-5 h-5 rounded-full border border-white/30 shadow-xs"
+                  style={{ background: swatch }}
+                  aria-hidden="true"
+                />
+                <span className="truncate max-w-full">{t.moodThemes[id]}</span>
+              </button>
+            );
+          })}
+        </div>
+      </div>
+
       {/* Layout Selector */}
       <div className="rounded-2xl bg-slate-950/40 border border-slate-700/45 p-4 space-y-2.5">
         <span className="text-xs font-medium text-slate-200">
