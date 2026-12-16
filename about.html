@@ -52,9 +52,10 @@
       }
       header {
         display: flex;
+        flex-wrap: wrap;
         align-items: center;
         justify-content: space-between;
-        gap: 12px;
+        gap: 10px;
         margin-bottom: 22px;
       }
       .brand {
@@ -77,6 +78,21 @@
         display: flex;
         align-items: center;
         gap: 8px;
+        flex-wrap: wrap;
+      }
+      .lang-select {
+        background: rgba(15, 23, 42, 0.5);
+        border: 1px solid var(--border);
+        color: var(--text);
+        border-radius: 10px;
+        padding: 6px 10px;
+        font-size: 12px;
+        font-family: inherit;
+        cursor: pointer;
+      }
+      .lang-select option {
+        background: #0f172a;
+        color: #f1f5f9;
       }
       .btn {
         display: inline-flex;
@@ -87,6 +103,8 @@
         font-size: 12.5px;
         font-weight: 500;
         text-decoration: none;
+        cursor: pointer;
+        font-family: inherit;
         transition: transform 0.16s ease, background 0.2s ease, border-color 0.2s ease;
       }
       .btn:hover {
@@ -110,8 +128,8 @@
         border-color: rgba(186, 230, 253, 0.35);
       }
       .hero-wrap {
-        max-width: 680px;
-        margin: 0 auto 24px;
+        max-width: 660px;
+        margin: 0 auto 22px;
       }
       .hero-img {
         width: 100%;
@@ -123,7 +141,7 @@
       .intro {
         text-align: center;
         max-width: 620px;
-        margin: 0 auto 30px;
+        margin: 0 auto 28px;
       }
       .eyebrow {
         font-size: 10.5px;
@@ -153,7 +171,7 @@
         color: var(--text);
       }
       .section {
-        margin-bottom: 30px;
+        margin-bottom: 28px;
       }
       .grid-3 {
         display: grid;
@@ -173,7 +191,7 @@
         backdrop-filter: blur(14px);
       }
       .card-featured {
-        border-color: rgba(94, 234, 212, 0.48);
+        border-color: rgba(94, 234, 212, 0.45);
         background: linear-gradient(155deg, rgba(16, 46, 52, 0.78), rgba(15, 36, 52, 0.72));
         box-shadow: 0 10px 30px rgba(13, 148, 136, 0.12);
       }
@@ -207,18 +225,22 @@
         color: var(--amber);
         border-color: rgba(252, 211, 77, 0.35);
       }
-      .steps {
-        margin: 6px 0 0;
-        padding-left: 16px;
-        font-size: 12.5px;
-        color: var(--muted);
+      .install-banner {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        padding: 14px 16px;
+        border-radius: 14px;
+        margin-bottom: 12px;
+        background: rgba(16, 46, 52, 0.72);
+        border: 1px solid rgba(94, 234, 212, 0.4);
       }
-      .steps li {
-        margin-bottom: 4px;
-      }
-      .steps strong {
+      .install-banner p {
+        margin: 0;
+        font-size: 13px;
         color: var(--text);
-        font-weight: 500;
       }
       .cta-box {
         text-align: center;
@@ -234,7 +256,7 @@
         font-size: 13px;
       }
       footer {
-        margin-top: 28px;
+        margin-top: 26px;
         padding-top: 14px;
         border-top: 1px solid rgba(148, 163, 184, 0.14);
         display: flex;
@@ -258,9 +280,17 @@
       <header>
         <a class="brand" href="/">
           <span class="dot"></span>
-          <span>Adaptive Pomodoro</span>
+          <span data-i18n="brand">Adaptive Pomodoro</span>
         </a>
         <div class="nav-actions">
+          <select id="about-lang" class="lang-select" aria-label="Language">
+            <option value="en">EN · English</option>
+            <option value="pt">PT · Português</option>
+            <option value="fr">FR · Français</option>
+            <option value="es">ES · Español</option>
+            <option value="de">DE · Deutsch</option>
+            <option value="lb">LB · Lëtzebuergesch</option>
+          </select>
           <a
             class="btn btn-ghost"
             href="https://github.com/rooneypinto/Pomodoro-Adaptativo"
@@ -269,7 +299,7 @@
           >
             GitHub
           </a>
-          <a class="btn btn-primary" href="/">Launch App →</a>
+          <a class="btn btn-primary" href="/" data-i18n="launchApp">Launch App →</a>
         </div>
       </header>
 
@@ -282,49 +312,42 @@
       </div>
 
       <section class="intro">
-        <div class="eyebrow">Calm Tech • Free &amp; Open Source</div>
-        <h1>A focus copilot that moves with your energy—and protects your flow.</h1>
-        <p>
-          Free, 100% local-first, and installable on computers, tablets, and smartphones with zero
-          accounts, zero ads, and zero tracking.
+        <div class="eyebrow" data-i18n="eyebrow">Calm Tech • Free &amp; Open Source</div>
+        <h1 data-i18n="headline">A focus copilot that moves with your energy—and protects your flow.</h1>
+        <p data-i18n="subheadline">
+          Free, 100% private, and ready to install in one tap on computers, tablets, and smartphones—with zero accounts and zero ads.
         </p>
         <div style="display: flex; justify-content: center; gap: 10px; flex-wrap: wrap;">
-          <a class="btn btn-primary" href="/">Start Focusing Now →</a>
-          <a class="btn btn-ghost" href="#install">How to Install</a>
+          <a class="btn btn-primary" href="/" data-i18n="startCta">Start Focusing Now →</a>
+          <a class="btn btn-ghost" href="#install" data-i18n="installNav">Install App</a>
         </div>
       </section>
 
-      <!-- Positive, Strength-First Differentiator Section -->
+      <!-- Positive, Strength-First Differentiators -->
       <section id="why-different" class="section">
-        <h2>Why Adaptive Pomodoro Is Different</h2>
+        <h2 data-i18n="whyTitle">Why Adaptive Pomodoro Is Different</h2>
         <div class="grid-3">
           <div class="card card-featured">
-            <span class="tag tag-teal">Energy-First &amp; Flow-Safe</span>
-            <h3>Built Around Human Rhythm</h3>
-            <p>
-              Adapts to your real energy in 1–2 clicks—offering a gentle 10m Micro-Pomodoro on
-              low-energy days and silent overtime (+00:01...) so deep flow is never interrupted by
-              a harsh alarm.
+            <span class="tag tag-teal" data-i18n="diff1Tag">Energy-First &amp; Flow-Safe</span>
+            <h3 data-i18n="diff1Title">Built Around Human Rhythm</h3>
+            <p data-i18n="diff1Desc">
+              Adapts to your real energy in 1–2 clicks—offering a gentle 10m Micro-Pomodoro on low-energy days and silent overtime (+00:01...) so deep flow is never interrupted.
             </p>
           </div>
 
           <div class="card card-featured">
-            <span class="tag tag-teal">100% Private &amp; Free</span>
-            <h3>Self-Knowledge Without Surveillance</h3>
-            <p>
-              Learns your peak flow hours, tracks a sustainable Daily Cognitive Battery, and plots
-              your 4×4 Cognitive Heatmap entirely on your device—no cloud accounts, no window
-              spying, no paywalls.
+            <span class="tag tag-teal" data-i18n="diff2Tag">100% Private &amp; Free</span>
+            <h3 data-i18n="diff2Title">Self-Knowledge Without Tracking</h3>
+            <p data-i18n="diff2Desc">
+              Learns your peak flow hours, tracks a sustainable Daily Cognitive Battery, and plots your 4×4 Cognitive Heatmap locally on your device—no cloud accounts or paywalls.
             </p>
           </div>
 
           <div class="card card-featured">
-            <span class="tag tag-amber">Restorative by Design</span>
-            <h3>Active Breaks &amp; Living Soundscapes</h3>
-            <p>
-              Turns breaks into real recovery with 12 ergonomic exercises (hands, arms, standing,
-              breathing, eyes), plus offline forest birdsong, 3 rain types, free focus radio, and
-              Spotify embed.
+            <span class="tag tag-amber" data-i18n="diff3Tag">Restorative by Design</span>
+            <h3 data-i18n="diff3Title">Active Breaks &amp; Living Audio</h3>
+            <p data-i18n="diff3Desc">
+              Turns breaks into real recovery with 12 ergonomic exercises (hands, arms, standing, breathing, eyes), plus offline forest birdsong, 3 rain types, free radio, and Spotify.
             </p>
           </div>
         </div>
@@ -332,97 +355,98 @@
 
       <!-- Compact Daily Features -->
       <section class="section">
-        <h2>Useful Every Day</h2>
+        <h2 data-i18n="dailyTitle">Useful Every Day</h2>
         <div class="grid-2">
           <div class="card">
-            <span class="tag">Proportional 5:1 Breaks</span>
-            <h3>Fair Rest for Extra Flow</h3>
-            <p>
-              Focus longer when inspired and your break automatically scales proportionally (5:1),
-              with quick ±1 min nudges.
+            <span class="tag" data-i18n="f1Tag">Proportional 5:1 Breaks</span>
+            <h3 data-i18n="f1Title">Fair Rest for Extra Flow</h3>
+            <p data-i18n="f1Desc">
+              Focus longer when inspired and your break automatically scales proportionally (5:1), with quick ±1 min nudges.
             </p>
           </div>
 
           <div class="card">
-            <span class="tag tag-teal">Thought Parking Lot (⌘K)</span>
-            <h3>Capture Distractions in 2 Seconds</h3>
-            <p>
-              Press Cmd/Ctrl + K during focus to park stray thoughts without leaving flow; they
-              resurface only on your break screen.
+            <span class="tag tag-teal" data-i18n="f2Tag">Thought Parking Lot (⌘K)</span>
+            <h3 data-i18n="f2Title">Capture Distractions in 2 Seconds</h3>
+            <p data-i18n="f2Desc">
+              Press Cmd/Ctrl + K during focus to park stray thoughts without leaving flow; they resurface only during your break.
             </p>
           </div>
 
           <div class="card">
-            <span class="tag">3 Layouts &amp; Floating Mini-Timer</span>
-            <h3>Calm, Peaceful Orbital HUD &amp; Zen</h3>
-            <p>
-              Switch between Calm, a dynamic Jarvis-inspired Orbital HUD in peaceful colors, or
-              minimal Zen—plus a Picture-in-Picture floating timer.
+            <span class="tag" data-i18n="f3Tag">3 Layouts &amp; Mini-Timer</span>
+            <h3 data-i18n="f3Title">Calm, Peaceful Orbital HUD &amp; Zen</h3>
+            <p data-i18n="f3Desc">
+              Switch between Calm, a dynamic Jarvis-inspired Orbital HUD in peaceful colors, or minimal Zen—plus a floating mini-timer.
             </p>
           </div>
 
           <div class="card">
-            <span class="tag tag-amber">6 Languages Built-In</span>
-            <h3>Multilingual Out of the Box</h3>
-            <p>
-              Available in English, Portuguese, French, Spanish, German, and Luxembourgish, with
-              automatic browser language detection.
+            <span class="tag tag-amber" data-i18n="f4Tag">6 Languages Built-In</span>
+            <h3 data-i18n="f4Title">Multilingual Out of the Box</h3>
+            <p data-i18n="f4Desc">
+              Available in English, Portuguese, French, Spanish, German, and Luxembourgish, with automatic language detection.
             </p>
           </div>
         </div>
       </section>
 
-      <!-- Clear Multiplatform Installation Instructions -->
+      <!-- Ultra-Simple 1-Tap Installation -->
       <section id="install" class="section">
-        <h2>Get Adaptive Pomodoro on Any Device</h2>
+        <h2 data-i18n="installTitle">Install in Seconds (No App Store Needed)</h2>
+
+        <div id="one-click-install-bar" class="install-banner" style="display: none;">
+          <p data-i18n="installReadyMsg">Ready to install directly on this device for offline use.</p>
+          <button id="one-click-install-btn" type="button" class="btn btn-primary" data-i18n="installNowBtn">
+            Install App Now
+          </button>
+        </div>
+
         <div class="grid-3">
           <div class="card">
-            <span class="tag">Desktop (macOS, Win, Linux)</span>
-            <h3>Native App &amp; Quick Install</h3>
-            <ol class="steps">
-              <li>Click <strong>Launch App</strong> and tap <strong>Install app</strong> in the top bar (or your browser’s install icon) to pin it as a standalone window.</li>
-              <li>Or build the native <strong>Tauri v2</strong> desktop app (<code>.dmg</code> / <code>.msi</code> / <code>.AppImage</code>) directly from our open-source repo.</li>
-            </ol>
+            <span class="tag" data-i18n="instDeskTag">Computer</span>
+            <h3 data-i18n="instDeskTitle">macOS, Windows &amp; Linux</h3>
+            <p data-i18n="instDeskDesc">
+              Click the install icon in your address bar (or "Install app" inside the app) to add it to your Dock or Start Menu. Works offline.
+            </p>
           </div>
 
           <div class="card">
-            <span class="tag tag-teal">iPhone &amp; iPad</span>
-            <h3>iOS &amp; iPadOS</h3>
-            <ol class="steps">
-              <li>Tap the <strong>Share</strong> icon in Safari and choose <strong>Add to Home Screen</strong> for an instant full-screen offline app.</li>
-              <li>Native Xcode / App Store project included via <strong>Capacitor</strong>.</li>
-            </ol>
+            <span class="tag tag-teal" data-i18n="instIosTag">iPhone &amp; iPad</span>
+            <h3 data-i18n="instIosTitle">iOS &amp; iPadOS</h3>
+            <p data-i18n="instIosDesc">
+              Tap the Share icon and choose "Add to Home Screen". Opens full-screen just like a native app.
+            </p>
           </div>
 
           <div class="card">
-            <span class="tag tag-amber">Android</span>
-            <h3>Smartphones &amp; Tablets</h3>
-            <ol class="steps">
-              <li>Tap <strong>Install app</strong> in the top bar (or browser menu → <strong>Install app</strong>) to add it to your home screen.</li>
-              <li>Native Android Studio (<code>.apk</code> / <code>.aab</code>) project included via <strong>Capacitor</strong>.</li>
-            </ol>
+            <span class="tag tag-amber" data-i18n="instAndTag">Android</span>
+            <h3 data-i18n="instAndTitle">Phones &amp; Tablets</h3>
+            <p data-i18n="instAndDesc">
+              Tap "Install app" in the top bar (or browser menu → Install app) to pin it directly to your home screen.
+            </p>
           </div>
         </div>
       </section>
 
       <section class="cta-box">
-        <div class="eyebrow">100% Local-First • Hearing-Safe • MIT Licensed</div>
-        <h2 style="margin-bottom: 6px;">Ready for calmer, deeper work?</h2>
-        <p>
-          Your history stays on your device, your hearing is protected with soft volume-capped cues,
-          and you can start your first cycle in one click.
+        <div class="eyebrow" data-i18n="ctaEyebrow">100% Local-First • Hearing-Safe • MIT Licensed</div>
+        <h2 style="margin-bottom: 6px;" data-i18n="ctaTitle">Ready for calmer, deeper work?</h2>
+        <p data-i18n="ctaDesc">
+          Your history stays on your device, your hearing is protected with soft cues, and you can start your first cycle in one click.
         </p>
-        <a class="btn btn-primary" href="/">Open Adaptive Pomodoro →</a>
+        <a class="btn btn-primary" href="/" data-i18n="ctaBtn">Open Adaptive Pomodoro →</a>
       </section>
 
       <footer>
-        <span>Adaptive Pomodoro — Flow &amp; Energy Copilot (MIT License)</span>
+        <span data-i18n="footerBrand">Adaptive Pomodoro — Flow &amp; Energy Copilot (MIT License)</span>
         <span>
-          <a href="/">App</a> ·
+          <a href="/" data-i18n="footerApp">App</a> ·
           <a
             href="https://github.com/rooneypinto/Pomodoro-Adaptativo/blob/main/docs/SAFETY_AND_ETHICS.md"
             target="_blank"
             rel="noopener noreferrer"
+            data-i18n="footerSafety"
           >
             Safety &amp; Ethics
           </a>
@@ -431,11 +455,389 @@
             href="https://github.com/rooneypinto/Pomodoro-Adaptativo"
             target="_blank"
             rel="noopener noreferrer"
+            data-i18n="footerSource"
           >
             Source Code
           </a>
         </span>
       </footer>
     </div>
+
+    <script>
+      (function () {
+        const STORAGE_KEY = 'pomodoro_adaptativo_locale_v1';
+
+        const COPY = {
+          en: {
+            brand: 'Adaptive Pomodoro',
+            launchApp: 'Launch App →',
+            eyebrow: 'Calm Tech • Free & Open Source',
+            headline: 'A focus copilot that moves with your energy—and protects your flow.',
+            subheadline: 'Free, 100% private, and ready to install in one tap on computers, tablets, and smartphones—with zero accounts and zero ads.',
+            startCta: 'Start Focusing Now →',
+            installNav: 'Install App',
+            whyTitle: 'Why Adaptive Pomodoro Is Different',
+            diff1Tag: 'Energy-First & Flow-Safe',
+            diff1Title: 'Built Around Human Rhythm',
+            diff1Desc: 'Adapts to your real energy in 1–2 clicks—offering a gentle 10m Micro-Pomodoro on low-energy days and silent overtime (+00:01...) so deep flow is never interrupted.',
+            diff2Tag: '100% Private & Free',
+            diff2Title: 'Self-Knowledge Without Tracking',
+            diff2Desc: 'Learns your peak flow hours, tracks a sustainable Daily Cognitive Battery, and plots your 4×4 Cognitive Heatmap locally on your device—no cloud accounts or paywalls.',
+            diff3Tag: 'Restorative by Design',
+            diff3Title: 'Active Breaks & Living Audio',
+            diff3Desc: 'Turns breaks into real recovery with 12 ergonomic exercises (hands, arms, standing, breathing, eyes), plus offline forest birdsong, 3 rain types, free radio, and Spotify.',
+            dailyTitle: 'Useful Every Day',
+            f1Tag: 'Proportional 5:1 Breaks',
+            f1Title: 'Fair Rest for Extra Flow',
+            f1Desc: 'Focus longer when inspired and your break automatically scales proportionally (5:1), with quick ±1 min nudges.',
+            f2Tag: 'Thought Parking Lot (⌘K)',
+            f2Title: 'Capture Distractions in 2 Seconds',
+            f2Desc: 'Press Cmd/Ctrl + K during focus to park stray thoughts without leaving flow; they resurface only during your break.',
+            f3Tag: '3 Layouts & Mini-Timer',
+            f3Title: 'Calm, Peaceful Orbital HUD & Zen',
+            f3Desc: 'Switch between Calm, a dynamic Jarvis-inspired Orbital HUD in peaceful colors, or minimal Zen—plus a floating mini-timer.',
+            f4Tag: '6 Languages Built-In',
+            f4Title: 'Multilingual Out of the Box',
+            f4Desc: 'Available in English, Portuguese, French, Spanish, German, and Luxembourgish, with automatic language detection.',
+            installTitle: 'Install in Seconds (No App Store Needed)',
+            installReadyMsg: 'Ready to install directly on this device for offline use.',
+            installNowBtn: 'Install App Now',
+            instDeskTag: 'Computer',
+            instDeskTitle: 'macOS, Windows & Linux',
+            instDeskDesc: 'Click the install icon in your address bar (or "Install app" inside the app) to add it to your Dock or Start Menu. Works offline.',
+            instIosTag: 'iPhone & iPad',
+            instIosTitle: 'iOS & iPadOS',
+            instIosDesc: 'Tap the Share icon and choose "Add to Home Screen". Opens full-screen just like a native app.',
+            instAndTag: 'Android',
+            instAndTitle: 'Phones & Tablets',
+            instAndDesc: 'Tap "Install app" in the top bar (or browser menu → Install app) to pin it directly to your home screen.',
+            ctaEyebrow: '100% Local-First • Hearing-Safe • MIT Licensed',
+            ctaTitle: 'Ready for calmer, deeper work?',
+            ctaDesc: 'Your history stays on your device, your hearing is protected with soft cues, and you can start your first cycle in one click.',
+            ctaBtn: 'Open Adaptive Pomodoro →',
+            footerBrand: 'Adaptive Pomodoro — Flow & Energy Copilot (MIT License)',
+            footerApp: 'App',
+            footerSafety: 'Safety & Ethics',
+            footerSource: 'Source Code',
+          },
+          pt: {
+            brand: 'Pomodoro Adaptativo',
+            launchApp: 'Abrir App →',
+            eyebrow: 'Calm Tech • Gratuito e Open Source',
+            headline: 'Um copiloto de foco que respeita sua energia e protege seu flow.',
+            subheadline: 'Gratuito, 100% privado e pronto para instalar em um toque em computadores, tablets e smartphones — sem contas e sem anúncios.',
+            startCta: 'Começar a Focar →',
+            installNav: 'Instalar App',
+            whyTitle: 'Por que o Pomodoro Adaptativo é Diferente',
+            diff1Tag: 'Energia & Proteção de Flow',
+            diff1Title: 'Feito para o Ritmo Humano',
+            diff1Desc: 'Adapta-se à sua energia real em 1–2 cliques — sugerindo um Micro-Pomodoro de 10 min em dias cansados e prorrogação silenciosa (+00:01...) para nunca quebrar seu flow.',
+            diff2Tag: '100% Privado e Gratuito',
+            diff2Title: 'Autoconhecimento Sem Vigilância',
+            diff2Desc: 'Aprende seus horários de pico, acompanha sua Bateria Cognitiva diária e gera seu Mapa Cognitivo 4×4 localmente no dispositivo — sem nuvem ou assinaturas.',
+            diff3Tag: 'Pausas Restauradoras',
+            diff3Title: 'Exercícios Ativos & Áudio Vivo',
+            diff3Desc: 'Transforma pausas em descanso real com 12 exercícios ergonômicos (mãos, braços, levantar, respiração, visão), além de pássaros, 3 tipos de chuva, rádio grátis e Spotify.',
+            dailyTitle: 'Útil Todos os Dias',
+            f1Tag: 'Pausas Proporcionais 5:1',
+            f1Title: 'Descanso Justo para o Flow Extra',
+            f1Desc: 'Foque por mais tempo quando estiver inspirado e sua pausa cresce proporcionalmente (5:1), com ajustes rápidos de ±1 min.',
+            f2Tag: 'Estacionamento Mental (⌘K)',
+            f2Title: 'Anote Distrações em 2 Segundos',
+            f2Desc: 'Pressione Cmd/Ctrl + K durante o foco para guardar pensamentos soltos sem sair do flow; eles só reaparecem na pausa.',
+            f3Tag: '3 Layouts & Mini-Player',
+            f3Title: 'Sereno, Orbital HUD & Zen',
+            f3Desc: 'Alterne entre Sereno, um Orbital HUD dinâmico em cores calmas ou Zen minimalista — além do mini-player flutuante.',
+            f4Tag: '6 Idiomas Integrados',
+            f4Title: 'Multilíngue de Fábrica',
+            f4Desc: 'Disponível em Inglês, Português, Francês, Espanhol, Alemão e Luxemburguês, com detecção automática.',
+            installTitle: 'Instale em Segundos (Sem Loja de Apps)',
+            installReadyMsg: 'Pronto para instalar diretamente neste dispositivo para uso offline.',
+            installNowBtn: 'Instalar App Agora',
+            instDeskTag: 'Computador',
+            instDeskTitle: 'macOS, Windows e Linux',
+            instDeskDesc: 'Clique no ícone de instalar na barra de endereço (ou em "Instalar app" no aplicativo) para fixar no Dock ou Menu Iniciar. Funciona offline.',
+            instIosTag: 'iPhone e iPad',
+            instIosTitle: 'iOS e iPadOS',
+            instIosDesc: 'Toque no ícone Compartilhar e escolha "Adicionar à Tela de Início". Abre em tela cheia como um app nativo.',
+            instAndTag: 'Android',
+            instAndTitle: 'Celulares e Tablets',
+            instAndDesc: 'Toque em "Instalar app" na barra superior (ou menu do navegador → Instalar app) para fixar na tela inicial.',
+            ctaEyebrow: '100% Local-First • Áudio Seguro • Licença MIT',
+            ctaTitle: 'Pronto para um trabalho mais calmo e profundo?',
+            ctaDesc: 'Seu histórico fica no seu dispositivo, sua audição é protegida com sinais suaves e você inicia seu primeiro ciclo em um clique.',
+            ctaBtn: 'Abrir Pomodoro Adaptativo →',
+            footerBrand: 'Pomodoro Adaptativo — Copiloto de Flow e Energia (Licença MIT)',
+            footerApp: 'App',
+            footerSafety: 'Segurança e Ética',
+            footerSource: 'Código-Fonte',
+          },
+          fr: {
+            brand: 'Pomodoro Adaptatif',
+            launchApp: "Ouvrir l'App →",
+            eyebrow: 'Calm Tech • Gratuit & Open Source',
+            headline: 'Un copilote de concentration qui suit votre énergie et protège votre flow.',
+            subheadline: 'Gratuit, 100 % privé et prêt à installer en un geste sur ordinateur, tablette et smartphone — sans compte et sans publicité.',
+            startCta: 'Commencer maintenant →',
+            installNav: "Installer l'App",
+            whyTitle: 'Pourquoi Pomodoro Adaptatif est Différent',
+            diff1Tag: 'Énergie & Protection du Flow',
+            diff1Title: 'Conçu pour le Rythme Humain',
+            diff1Desc: 'S’adapte à votre énergie en 1–2 clics : Micro-Pomodoro doux de 10 min les jours de fatigue et prolongation silencieuse (+00:01...) pour ne jamais casser le flow.',
+            diff2Tag: '100 % Privé & Gratuit',
+            diff2Title: 'Connaissance de Soi Sans Surveillance',
+            diff2Desc: 'Détecte vos pics de flow, suit votre Batterie Cognitive durable et trace votre Carte Cognitive 4×4 localement — sans cloud ni abonnement.',
+            diff3Tag: 'Pauses Réparatrices',
+            diff3Title: 'Exercices Actifs & Audio Vivant',
+            diff3Desc: '12 exercices ergonomiques (mains, bras, se lever, respiration, yeux), plus chants d’oiseaux hors-ligne, 3 pluies, radios gratuites et Spotify.',
+            dailyTitle: 'Utile au Quotidien',
+            f1Tag: 'Pauses Proportionnelles 5:1',
+            f1Title: 'Repos Juste pour le Flow Bonus',
+            f1Desc: 'Prolongez votre focus quand vous êtes inspiré : la pause s’ajuste automatiquement au ratio 5:1.',
+            f2Tag: 'Parking Mental (⌘K)',
+            f2Title: 'Capturez vos Distractions en 2s',
+            f2Desc: 'Appuyez sur Cmd/Ctrl + K pour noter une pensée sans quitter le flow ; elle ne réapparaît qu’à la pause.',
+            f3Tag: '3 Interfaces & Mini-Lecteur',
+            f3Title: 'Serein, HUD Orbital & Zen',
+            f3Desc: 'Choisissez entre Serein, un HUD Orbital apaisant ou Zen minimaliste — avec mini-lecteur flottant.',
+            f4Tag: '6 Langues Intégrées',
+            f4Title: 'Multilingue par Défaut',
+            f4Desc: 'Disponible en anglais, portugais, français, espagnol, allemand et luxembourgeois.',
+            installTitle: 'Installer en Quelques Secondes',
+            installReadyMsg: 'Prêt à installer directement sur cet appareil pour un usage hors-ligne.',
+            installNowBtn: "Installer l'App",
+            instDeskTag: 'Ordinateur',
+            instDeskTitle: 'macOS, Windows & Linux',
+            instDeskDesc: 'Cliquez sur l’icône d’installation dans la barre d’adresse (ou "Installer l’app") pour l’ajouter à votre Dock ou bureau. Fonctionne hors-ligne.',
+            instIosTag: 'iPhone & iPad',
+            instIosTitle: 'iOS & iPadOS',
+            instIosDesc: 'Touchez Partager puis "Sur l’écran d’accueil". S’ouvre en plein écran comme une app native.',
+            instAndTag: 'Android',
+            instAndTitle: 'Mobiles & Tablettes',
+            instAndDesc: 'Touchez "Installer l’app" dans la barre supérieure (ou menu du navigateur → Installer l’application).',
+            ctaEyebrow: '100 % Local • Audio Doux • Licence MIT',
+            ctaTitle: 'Prêt pour un travail plus calme et profond ?',
+            ctaDesc: 'Vos données restent sur votre appareil, votre audition est respectée et votre premier cycle démarre en un clic.',
+            ctaBtn: 'Ouvrir Pomodoro Adaptatif →',
+            footerBrand: 'Pomodoro Adaptatif — Copilote de Flow (Licence MIT)',
+            footerApp: 'App',
+            footerSafety: 'Sécurité & Éthique',
+            footerSource: 'Code Source',
+          },
+          es: {
+            brand: 'Pomodoro Adaptativo',
+            launchApp: 'Abrir App →',
+            eyebrow: 'Calm Tech • Gratis y Open Source',
+            headline: 'Un copiloto de foco que se adapta a tu energía y protege tu flow.',
+            subheadline: 'Gratis, 100 % privado y listo para instalar en un toque en ordenadores, tablets y móviles — sin cuentas ni anuncios.',
+            startCta: 'Empezar a Enfocar →',
+            installNav: 'Instalar App',
+            whyTitle: 'Por qué Pomodoro Adaptativo es Diferente',
+            diff1Tag: 'Energía y Protección de Flow',
+            diff1Title: 'Pensado para el Ritmo Humano',
+            diff1Desc: 'Se adapta a tu energía en 1–2 clics: Micro-Pomodoro de 10 min en días de baja energía y prórroga silenciosa (+00:01...) para no romper tu flow.',
+            diff2Tag: '100 % Privado y Gratis',
+            diff2Title: 'Autoconocimiento Sin Vigilancia',
+            diff2Desc: 'Aprende tus horas pico, mide tu Batería Cognitiva diaria y crea tu Mapa Cognitivo 4×4 en tu dispositivo — sin nube ni suscripciones.',
+            diff3Tag: 'Pausas Reparadoras',
+            diff3Title: 'Ejercicios Activos y Audio Vivo',
+            diff3Desc: '12 ejercicios ergonómicos (manos, brazos, levantarse, respiración, vista), además de pájaros sin conexión, 3 tipos de lluvia, radio gratis y Spotify.',
+            dailyTitle: 'Útil Cada Día',
+            f1Tag: 'Pausas Proporcionales 5:1',
+            f1Title: 'Descanso Justo para tu Flow Extra',
+            f1Desc: 'Si alargas tu foco por inspiración, tu pausa crece proporcionalmente (5:1) con ajustes rápidos de ±1 min.',
+            f2Tag: 'Estacionamiento Mental (⌘K)',
+            f2Title: 'Captura Distracciones en 2s',
+            f2Desc: 'Pulsa Cmd/Ctrl + K para guardar una idea sin perder el flow; solo reaparece durante tu descanso.',
+            f3Tag: '3 Diseños y Mini-Reproductor',
+            f3Title: 'Sereno, HUD Orbital y Zen',
+            f3Desc: 'Elige entre Sereno, HUD Orbital en colores suaves o Zen minimalista — más mini-reproductor flotante.',
+            f4Tag: '6 Idiomas Incluidos',
+            f4Title: 'Multilingüe desde el Inicio',
+            f4Desc: 'Disponible en inglés, portugués, francés, español, alemán y luxemburgués.',
+            installTitle: 'Instala en Segundos (Sin Tienda de Apps)',
+            installReadyMsg: 'Listo para instalar directamente en este dispositivo para usar sin conexión.',
+            installNowBtn: 'Instalar App Ahora',
+            instDeskTag: 'Ordenador',
+            instDeskTitle: 'macOS, Windows y Linux',
+            instDeskDesc: 'Haz clic en el icono de instalar en la barra de direcciones (o "Instalar app") para fijarlo en tu Dock o escritorio. Funciona sin conexión.',
+            instIosTag: 'iPhone y iPad',
+            instIosTitle: 'iOS y iPadOS',
+            instIosDesc: 'Toca Compartir y elige "Añadir a la pantalla de inicio". Se abre a pantalla completa como una app nativa.',
+            instAndTag: 'Android',
+            instAndTitle: 'Móviles y Tablets',
+            instAndDesc: 'Toca "Instalar app" en la barra superior (o menú del navegador → Instalar aplicación).',
+            ctaEyebrow: '100 % Local • Audio Seguro • Licencia MIT',
+            ctaTitle: '¿Listo para trabajar con más calma y profundidad?',
+            ctaDesc: 'Tu historial permanece en tu dispositivo, cuidamos tu audición con señales suaves y empiezas en un clic.',
+            ctaBtn: 'Abrir Pomodoro Adaptativo →',
+            footerBrand: 'Pomodoro Adaptativo — Copiloto de Flow (Licencia MIT)',
+            footerApp: 'App',
+            footerSafety: 'Seguridad y Ética',
+            footerSource: 'Código Fuente',
+          },
+          de: {
+            brand: 'Adaptiver Pomodoro',
+            launchApp: 'App öffnen →',
+            eyebrow: 'Calm Tech • Kostenlos & Open Source',
+            headline: 'Ein Fokus-Copilot, der deiner Energie folgt und deinen Flow schützt.',
+            subheadline: 'Kostenlos, 100 % privat und mit einem Klick auf Computer, Tablet und Smartphone installierbar — ohne Konto und ohne Werbung.',
+            startCta: 'Jetzt fokussieren →',
+            installNav: 'App installieren',
+            whyTitle: 'Warum Adaptiver Pomodoro anders ist',
+            diff1Tag: 'Energie-First & Flow-Schutz',
+            diff1Title: 'Für menschliche Rhythmen gebaut',
+            diff1Desc: 'Passt sich in 1–2 Klicks deiner Energie an: sanfter 10-Min.-Micro-Pomodoro an müden Tagen und stille Verlängerung (+00:01...), damit dein Flow ungestört bleibt.',
+            diff2Tag: '100 % Privat & Kostenlos',
+            diff2Title: 'Selbsterkenntnis ohne Überwachung',
+            diff2Desc: 'Erkennt deine Flow-Hochphasen, misst deine nachhaltige Kognitive Batterie und zeigt deine 4×4-Karte lokal auf deinem Gerät — ohne Cloud oder Abo.',
+            diff3Tag: 'Erholsam gedacht',
+            diff3Title: 'Aktive Pausen & lebendiger Klang',
+            diff3Desc: '12 ergonomische Übungen (Hände, Arme, Aufstehen, Atmung, Augen) plus Offline-Vogelgesang, 3 Regenarten, kostenloses Radio und Spotify.',
+            dailyTitle: 'Jeden Tag hilfreich',
+            f1Tag: 'Proportionale 5:1-Pausen',
+            f1Title: 'Faire Erholung für Extra-Flow',
+            f1Desc: 'Bleib im Flow solange es läuft — deine Pause wächst automatisch im Verhältnis 5:1 mit.',
+            f2Tag: 'Gedanken-Parkplatz (⌘K)',
+            f2Title: 'Ablenkungen in 2 Sekunden parken',
+            f2Desc: 'Drücke Cmd/Ctrl + K im Fokus, um Gedanken kurz abzulegen; sie erscheinen erst in deiner Pause.',
+            f3Tag: '3 Layouts & Mini-Player',
+            f3Title: 'Ruhig, Orbital HUD & Zen',
+            f3Desc: 'Wähle zwischen Ruhig, einem dynamischen Orbital HUD in sanften Farben oder Zen — inklusive schwebendem Mini-Player.',
+            f4Tag: '6 Sprachen integriert',
+            f4Title: 'Mehrsprachig ab Start',
+            f4Desc: 'Verfügbar auf Englisch, Portugiesisch, Französisch, Spanisch, Deutsch und Luxemburgisch.',
+            installTitle: 'In Sekunden installieren (ohne App Store)',
+            installReadyMsg: 'Bereit zur direkten Installation auf diesem Gerät für Offline-Nutzung.',
+            installNowBtn: 'App jetzt installieren',
+            instDeskTag: 'Computer',
+            instDeskTitle: 'macOS, Windows & Linux',
+            instDeskDesc: 'Klicke auf das Installieren-Symbol in der Adressleiste (oder „App installieren“), um die App ins Dock oder Startmenü zu legen. Funktioniert offline.',
+            instIosTag: 'iPhone & iPad',
+            instIosTitle: 'iOS & iPadOS',
+            instIosDesc: 'Tippe auf Teilen und wähle „Zum Home-Bildschirm“. Öffnet sich im Vollbild wie eine native App.',
+            instAndTag: 'Android',
+            instAndTitle: 'Smartphones & Tablets',
+            instAndDesc: 'Tippe oben auf „App installieren“ (oder Browser-Menü → App installieren).',
+            ctaEyebrow: '100 % Lokal • Gehörschonend • MIT-Lizenz',
+            ctaTitle: 'Bereit für ruhigeres, tieferes Arbeiten?',
+            ctaDesc: 'Dein Verlauf bleibt auf deinem Gerät, sanfte Signale schonen dein Gehör und du startest mit einem Klick.',
+            ctaBtn: 'Adaptiven Pomodoro öffnen →',
+            footerBrand: 'Adaptiver Pomodoro — Flow-Copilot (MIT-Lizenz)',
+            footerApp: 'App',
+            footerSafety: 'Sicherheit & Ethik',
+            footerSource: 'Quellcode',
+          },
+          lb: {
+            brand: 'Adaptive Pomodoro',
+            launchApp: 'App opmaachen →',
+            eyebrow: 'Calm Tech • Gratis & Open Source',
+            headline: 'E Fokus-Copilot, deen denger Energie follegt an däi Flow schützt.',
+            subheadline: 'Gratis, 100 % privat a mat engem Klick op Computer, Tablet a Smartphone ze installéieren — ouni Kont an ouni Reklamm.',
+            startCta: 'Elo fokusséieren →',
+            installNav: 'App installéieren',
+            whyTitle: 'Firwat Adaptive Pomodoro anescht ass',
+            diff1Tag: 'Energie-First & Flow-Schutz',
+            diff1Title: 'Fir de mënschleche Rhythmus gemaach',
+            diff1Desc: 'Passt sech an 1–2 Klicks denger Energie un: e liichte 10m Micro-Pomodoro op midden Deeg an eng roueg Verlängerung (+00:01...), fir datt däi Flow net ënnerbrach gëtt.',
+            diff2Tag: '100 % Privat & Gratis',
+            diff2Title: 'Selbsterkenntnis ouni Iwwerwaachung',
+            diff2Desc: 'Erkennt deng Flow-Héichphasen, weist deng nohalteg Kognitiv Batterie an deng 4×4-Kaart lokal op dengem Apparat — ouni Cloud oder Abo.',
+            diff3Tag: 'Erhuelsam geduecht',
+            diff3Title: 'Aktiv Pausen & liewegen Audio',
+            diff3Desc: '12 ergonomesch Übungen (Hänn, Äerm, Opstoen, Ootmung, Aen) plus Offline-Vullgesank, 3 Reenzorten, gratis Radio a Spotify.',
+            dailyTitle: 'All Dag nëtzlech',
+            f1Tag: 'Proportional 5:1-Pausen',
+            f1Title: 'Fair Erhuelung fir Extra-Flow',
+            f1Desc: 'Bleif am Flow soulaang et leeft — deng Paus wiisst automatesch am Verhältnis 5:1 mat.',
+            f2Tag: 'Gedanke-Parking (⌘K)',
+            f2Title: 'Oflenkungen an 2 Sekonne parken',
+            f2Desc: 'Dréck Cmd/Ctrl + K am Fokus fir Gedanken kuerz ofzeleeën; si kommen eréischt an denger Paus erëm.',
+            f3Tag: '3 Layouten & Mini-Player',
+            f3Title: 'Roueg, Orbital HUD & Zen',
+            f3Desc: 'Wiel tëscht Roueg, engem dynameschen Orbital HUD a sanfte Faarwen oder Zen — inklusiv schwebende Mini-Player.',
+            f4Tag: '6 Sproochen integréiert',
+            f4Title: 'Méisproucheg vun Ufank un',
+            f4Desc: 'Disponibel op Englesch, Portugisesch, Franséisch, Spuenesch, Däitsch a Lëtzebuergesch.',
+            installTitle: 'A Sekonnen installéieren (ouni App Store)',
+            installReadyMsg: 'Bereet fir direkt op dësem Apparat fir Offline-Notzung ze installéieren.',
+            installNowBtn: 'App elo installéieren',
+            instDeskTag: 'Computer',
+            instDeskTitle: 'macOS, Windows & Linux',
+            instDeskDesc: 'Klick op d’Installéier-Symbol an der Adresszeil (oder „App installéieren“) fir d’App an den Dock oder Startmenü ze leeën. Funktionéiert offline.',
+            instIosTag: 'iPhone & iPad',
+            instIosTitle: 'iOS & iPadOS',
+            instIosDesc: 'Tipp op Deelen a wiel „Op den Home-Ecran“. Geet am Vollbild op wéi eng nativ App.',
+            instAndTag: 'Android',
+            instAndTitle: 'Handyen & Tabletten',
+            instAndDesc: 'Tipp uewen op „App installéieren“ (oder Browser-Menü → App installéieren).',
+            ctaEyebrow: '100 % Lokal • Sanften Audio • MIT-Lizenz',
+            ctaTitle: 'Bereet fir méi roueg a méi déif ze schaffen?',
+            ctaDesc: 'Däi Verlaf bleift op dengem Apparat, sanft Téin schounen deng Oueren an du starts mat engem Klick.',
+            ctaBtn: 'Adaptive Pomodoro opmaachen →',
+            footerBrand: 'Adaptive Pomodoro — Flow-Copilot (MIT-Lizenz)',
+            footerApp: 'App',
+            footerSafety: 'Sécherheet & Ethik',
+            footerSource: 'Quellcode',
+          },
+        };
+
+        function detectLocale() {
+          try {
+            const saved = localStorage.getItem(STORAGE_KEY);
+            if (saved && COPY[saved]) return saved;
+          } catch (_) {}
+          const nav = (navigator.language || 'en').toLowerCase();
+          if (nav.startsWith('pt')) return 'pt';
+          if (nav.startsWith('lb')) return 'lb';
+          if (nav.startsWith('de')) return 'de';
+          if (nav.startsWith('fr')) return 'fr';
+          if (nav.startsWith('es')) return 'es';
+          return 'en';
+        }
+
+        function applyLocale(lang) {
+          const dict = COPY[lang] || COPY.en;
+          document.documentElement.lang = lang;
+          document.querySelectorAll('[data-i18n]').forEach((el) => {
+            const key = el.getAttribute('data-i18n');
+            if (key && dict[key]) {
+              el.textContent = dict[key];
+            }
+          });
+          const sel = document.getElementById('about-lang');
+          if (sel) sel.value = lang;
+          try {
+            localStorage.setItem(STORAGE_KEY, lang);
+          } catch (_) {}
+        }
+
+        const initial = detectLocale();
+        applyLocale(initial);
+
+        const sel = document.getElementById('about-lang');
+        if (sel) {
+          sel.addEventListener('change', (e) => applyLocale(e.target.value));
+        }
+
+        // Direct 1-click PWA install prompt right on the about page
+        let deferredPrompt = null;
+        const bar = document.getElementById('one-click-install-bar');
+        const btn = document.getElementById('one-click-install-btn');
+        window.addEventListener('beforeinstallprompt', (e) => {
+          e.preventDefault();
+          deferredPrompt = e;
+          if (bar) bar.style.display = 'flex';
+        });
+        if (btn) {
+          btn.addEventListener('click', async () => {
+            if (!deferredPrompt) return;
+            await deferredPrompt.prompt();
+            deferredPrompt = null;
+            if (bar) bar.style.display = 'none';
+          });
+        }
+      })();
+    </script>
   </body>
 </html>
