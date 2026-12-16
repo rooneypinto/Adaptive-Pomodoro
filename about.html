@@ -335,6 +335,7 @@
             <option value="de">DE · Deutsch</option>
             <option value="lb">LB · Lëtzebuergesch</option>
           </select>
+          <a class="btn btn-ghost" href="#how-to-use" data-i18n="howNav">How to Use</a>
           <a
             class="btn btn-ghost"
             href="https://github.com/rooneypinto/Adaptive-Pomodoro"
@@ -343,7 +344,7 @@
           >
             GitHub
           </a>
-          <a class="btn btn-primary" href="./" data-i18n="launchApp">Launch App →</a>
+          <a class="btn btn-primary" href="#install" data-i18n="downloadCta">Download App ↓</a>
         </div>
       </header>
 
@@ -362,8 +363,8 @@
           Free, 100% private, and ready to install in one tap on computers, tablets, and smartphones—with zero accounts and zero ads.
         </p>
         <div style="display: flex; justify-content: center; gap: 10px; flex-wrap: wrap;">
-          <a class="btn btn-primary" href="#install" data-i18n="installNav">Download Desktop App</a>
-          <a class="btn btn-ghost" href="./" data-i18n="startCta">Try in Browser →</a>
+          <a class="btn btn-primary" href="#install" data-i18n="downloadCta">Download App ↓</a>
+          <a class="btn btn-ghost" href="#how-to-use" data-i18n="howNav">How to Use</a>
         </div>
       </section>
 
@@ -458,6 +459,41 @@
         </div>
       </section>
 
+      <!-- Step-by-Step How to Use Guide -->
+      <section id="how-to-use" class="section">
+        <h2 data-i18n="howTitle">How to Use Adaptive Pomodoro</h2>
+        <div class="grid-2">
+          <div class="card">
+            <span class="tag tag-teal">01</span>
+            <h3 data-i18n="step1Title">Pick Your Activity &amp; Energy</h3>
+            <p data-i18n="step1Desc">
+              Choose what you're working on (Code, Study, Writing, Admin) and your real energy (Low, Medium, High). Low energy automatically sets a gentle 10m Micro-Pomodoro.
+            </p>
+          </div>
+          <div class="card">
+            <span class="tag tag-teal">02</span>
+            <h3 data-i18n="step2Title">Focus with Silent Flow Overtime</h3>
+            <p data-i18n="step2Desc">
+              Press Start. At 00:00 there is no jarring alarm—just a soft cue as the timer counts up (+00:01) so you finish your thought. Press ⌘⇧P (or ⌘K) anytime to park distractions.
+            </p>
+          </div>
+          <div class="card">
+            <span class="tag tag-amber">03</span>
+            <h3 data-i18n="step3Title">Take an Active Restorative Break</h3>
+            <p data-i18n="step3Desc">
+              Click Finish &amp; Rest for a proportional 5:1 break with 12 guided stretches, 60s breathing, and 20-20-20 eye rest—plus your parked thoughts reappear cleanly.
+            </p>
+          </div>
+          <div class="card">
+            <span class="tag">04</span>
+            <h3 data-i18n="step4Title">Match Your Mood &amp; Soundscape</h3>
+            <p data-i18n="step4Desc">
+              Switch between 5 Mood Color Themes (including Daylight light mode), Calm/Orbital/Zen layouts, offline birdsong or rain, and Pin on top for effortless daily flow.
+            </p>
+          </div>
+        </div>
+      </section>
+
       <!-- Standalone Desktop Downloads & Mobile Install -->
       <section id="install" class="section">
         <h2 data-i18n="installTitle">Download Standalone Desktop App (v1.3.0)</h2>
@@ -544,13 +580,13 @@
         <p data-i18n="ctaDesc">
           Your history stays on your device, your hearing is protected with soft cues, and you can start your first cycle in one click.
         </p>
-        <a class="btn btn-primary" href="./" data-i18n="ctaBtn">Open Adaptive Pomodoro →</a>
+        <a class="btn btn-primary" href="#install" data-i18n="downloadCta">Download App ↓</a>
       </section>
 
       <footer>
         <span data-i18n="footerBrand">Adaptive Pomodoro — Calm Focus &amp; Energy Companion (MIT License)</span>
         <span>
-          <a href="./" data-i18n="footerApp">App</a> ·
+          <a href="#install" data-i18n="downloadNav">Downloads</a> ·
           <a
             href="https://github.com/rooneypinto/Adaptive-Pomodoro/blob/main/docs/SAFETY_AND_ETHICS.md"
             target="_blank"
@@ -579,6 +615,18 @@
         const COPY = {
           en: {
             brand: 'Adaptive Pomodoro',
+            howNav: 'How to Use',
+            downloadCta: 'Download App ↓',
+            downloadNav: 'Downloads',
+            howTitle: 'How to Use Adaptive Pomodoro',
+            step1Title: 'Pick Your Activity & Energy',
+            step1Desc: 'Choose what you are working on (Code, Study, Writing, Admin) and your real energy (Low, Medium, High). Low energy automatically sets a gentle 10m Micro-Pomodoro.',
+            step2Title: 'Focus with Silent Flow Overtime',
+            step2Desc: 'Press Start. At 00:00 there is no jarring alarm—just a soft cue as the timer counts up (+00:01) so you finish your thought. Press ⌘⇧P (or ⌘K) anytime to park distractions.',
+            step3Title: 'Take an Active Restorative Break',
+            step3Desc: 'Click Finish & Rest for a proportional 5:1 break with 12 guided stretches, 60s breathing, and 20-20-20 eye rest—plus your parked thoughts reappear cleanly.',
+            step4Title: 'Match Your Mood & Soundscape',
+            step4Desc: 'Switch between 5 Mood Color Themes (including Daylight light mode), Calm/Orbital/Zen layouts, offline birdsong or rain, and Pin on top for effortless daily flow.',
             launchApp: 'Launch App →',
             eyebrow: 'Calm Tech • Free & Open Source',
             headline: 'A focus companion that moves with your energy—and protects your flow.',
@@ -642,6 +690,18 @@
           },
           pt: {
             brand: 'Pomodoro Adaptativo',
+            howNav: 'Como Usar',
+            downloadCta: 'Baixar App ↓',
+            downloadNav: 'Downloads',
+            howTitle: 'Como Usar o Pomodoro Adaptativo',
+            step1Title: 'Escolha a Atividade e sua Energia',
+            step1Desc: 'Selecione o foco (Código, Estudo, Escrita, Admin) e sua energia real (Baixa, Média, Alta). Energia baixa sugere automaticamente um Micro-Pomodoro leve de 10 min.',
+            step2Title: 'Foque com Overtime Silencioso',
+            step2Desc: 'Clique em Iniciar. Ao chegar em 00:00 não há alarme brusco — apenas um sinal suave enquanto o tempo conta para cima (+00:01). Use ⌘⇧P (ou ⌘K) para estacionar distrações.',
+            step3Title: 'Faça uma Pausa Ativa Restauradora',
+            step3Desc: 'Clique em Concluir e Descansar para receber uma pausa proporcional (5:1) com 12 alongamentos guiados, respiração 60s e descanso visual.',
+            step4Title: 'Adapte as Cores e o Ambiente Sonoro',
+            step4Desc: 'Alterne entre 5 temas de humor (incluindo modo claro Luz do Dia), layouts Calm/Orbital/Zen, sons offline de pássaros ou chuva e janela fixada no topo.',
             launchApp: 'Abrir App →',
             eyebrow: 'Calm Tech • Gratuito e Open Source',
             headline: 'Um companheiro de foco que respeita sua energia e protege seu flow.',
@@ -705,6 +765,18 @@
           },
           fr: {
             brand: 'Pomodoro Adaptatif',
+            howNav: 'Mode d’emploi',
+            downloadCta: 'Télécharger ↓',
+            downloadNav: 'Téléchargements',
+            howTitle: 'Comment utiliser Pomodoro Adaptatif',
+            step1Title: 'Choisissez l’activité et votre énergie',
+            step1Desc: 'Sélectionnez votre activité (Code, Étude, Écriture, Admin) et votre énergie (Basse, Moyenne, Haute). Une énergie basse propose un Micro-Pomodoro doux de 10 min.',
+            step2Title: 'Concentrez-vous en Flow Silencieux',
+            step2Desc: 'Appuyez sur Démarrer. À 00:00, aucune alarme stridente : le temps continue doucement (+00:01) pour protéger votre flow. Utilisez ⌘⇧P pour noter vos distractions.',
+            step3Title: 'Profitez d’une pause active',
+            step3Desc: 'Cliquez sur Terminer & Repos pour une pause proportionnelle (5:1) avec 12 exercices ergonomiques, respiration 60s et repos visuel.',
+            step4Title: 'Personnalisez l’ambiance et les sons',
+            step4Desc: 'Changez parmi 5 thèmes de couleurs (dont le mode clair Lumière), 3 mises en page, sons naturels hors-ligne et fenêtre épinglée.',
             launchApp: "Ouvrir l'App →",
             eyebrow: 'Calm Tech • Gratuit & Open Source',
             headline: 'Un compagnon de concentration qui suit votre énergie et protège votre flow.',
@@ -768,6 +840,18 @@
           },
           es: {
             brand: 'Pomodoro Adaptativo',
+            howNav: 'Cómo Usar',
+            downloadCta: 'Descargar App ↓',
+            downloadNav: 'Descargas',
+            howTitle: 'Cómo Usar Pomodoro Adaptativo',
+            step1Title: 'Elige tu Actividad y Energía',
+            step1Desc: 'Selecciona tu actividad (Código, Estudio, Escritura, Admin) y tu energía real (Baja, Media, Alta). La energía baja ajusta un suave Micro-Pomodoro de 10 min.',
+            step2Title: 'Enfócate con Overtime Silencioso',
+            step2Desc: 'Pulsa Iniciar. Al llegar a 00:00 no hay alarma molesta: cuenta hacia arriba (+00:01) para no cortar tu flow. Usa ⌘⇧P (o ⌘K) para aparcar distracciones.',
+            step3Title: 'Toma una Pausa Activa',
+            step3Desc: 'Pulsa Terminar y Descansar para obtener una pausa proporcional (5:1) con 12 estiramientos guiados, respiración 60s y descanso ocular.',
+            step4Title: 'Adapta los Colores y el Sonido',
+            step4Desc: 'Cambia entre 5 temas de color (incluido el modo claro Luz de Día), diseños Calm/Orbital/Zen, lluvia o pájaros sin conexión y ventana fija arriba.',
             launchApp: 'Abrir App →',
             eyebrow: 'Calm Tech • Gratis y Open Source',
             headline: 'Un compañero de enfoque que se adapta a tu energía y protege tu flow.',
@@ -831,6 +915,18 @@
           },
           de: {
             brand: 'Adaptiver Pomodoro',
+            howNav: 'Anleitung',
+            downloadCta: 'App laden ↓',
+            downloadNav: 'Downloads',
+            howTitle: 'So nutzt du Adaptiver Pomodoro',
+            step1Title: 'Aktivität & Energie wählen',
+            step1Desc: 'Wähle deine Aufgabe (Code, Lernen, Schreiben, Admin) und dein Energielevel. Bei niedriger Energie startet automatisch ein sanfter 10-Min-Micro-Pomodoro.',
+            step2Title: 'Fokus mit stillem Flow-Overtime',
+            step2Desc: 'Klicke auf Start. Bei 00:00 gibt es keinen schrillen Alarm — der Timer zählt leise weiter (+00:01). Mit ⌘⇧P parkst du Ablenkungen in 2 Sekunden.',
+            step3Title: 'Aktive Erholungspause nehmen',
+            step3Desc: 'Klicke auf Beenden & Pause für eine proportionale 5:1-Pause mit 12 geführten Dehnübungen, 60s-Atmung und Augenentspannung.',
+            step4Title: 'Stimmung & Klangwelt anpassen',
+            step4Desc: 'Wechsle zwischen 5 Farbthemen (inkl. hellem Tageslicht-Modus), Calm/Orbital/Zen-Layouts, Offline-Naturklängen und Always-on-Top.',
             launchApp: 'App öffnen →',
             eyebrow: 'Calm Tech • Kostenlos & Open Source',
             headline: 'Ein Fokus-Begleiter, der deiner Energie folgt und deinen Flow schützt.',
@@ -894,6 +990,18 @@
           },
           lb: {
             brand: 'Adaptive Pomodoro',
+            howNav: 'Wéi benotzen',
+            downloadCta: 'App eroflueden ↓',
+            downloadNav: 'Downloads',
+            howTitle: 'Wéi benotzt een Adaptive Pomodoro',
+            step1Title: 'Aktivitéit & Energie wielen',
+            step1Desc: 'Wiel deng Aufgab (Code, Léieren, Schreiwen, Admin) an däin Energieniveau. Bei niddreger Energie gëtt e liichte 10m Micro-Pomodoro ugebueden.',
+            step2Title: 'Fokus mat stillem Flow-Overtime',
+            step2Desc: 'Dréck op Start. Bei 00:00 gëtt et keen haarden Alarm — den Timer zielt roueg weider (+00:01). Mat ⌘⇧P parks de Oflenkungen a 2 Sekonnen.',
+            step3Title: 'Eng aktiv Paus maachen',
+            step3Desc: 'Klick op Fäerdeg & Paus fir eng proportional 5:1-Paus mat 12 guidéierten Übungen, 60s-Ootmung an Aen-Erhuelung.',
+            step4Title: 'Faarwen & Naturkläng upassen',
+            step4Desc: 'Wiessel tëscht 5 Faarfthemen (inkl. hellem Dagesliicht-Modus), Calm/Orbital/Zen-Layouts, Offline-Naturkläng an Always-on-Top.',
             launchApp: 'App opmaachen →',
             eyebrow: 'Calm Tech • Gratis & Open Source',
             headline: 'E Fokus-Begleeder, deen denger Energie follegt an däi Flow schützt.',

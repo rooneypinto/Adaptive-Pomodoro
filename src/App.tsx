@@ -6,6 +6,7 @@ import {
   Flame,
   Maximize2,
   Minimize2,
+  Palette,
   Pin,
   Sliders,
 } from 'lucide-react';
@@ -17,7 +18,7 @@ import { EnergyCheckIn } from './components/EnergyCheckIn';
 import { InstallSheetModal } from './components/InstallSheetModal';
 import { ParkingLotModal } from './components/ParkingLotModal';
 import { SessionHistoryDrawer } from './components/SessionHistoryDrawer';
-import { SettingsPanel } from './components/SettingsPanel';
+import { SettingsPanel, type MoodTheme } from './components/SettingsPanel';
 import { TimerDisplay } from './components/TimerDisplay';
 import {
   getCognitiveBattery,
@@ -64,6 +65,20 @@ type AppTab = 'focus' | 'audio' | 'insights' | 'settings';
 type FramePreset = 'compact' | 'medium' | 'wide' | 'full';
 
 const FRAME_SIZE_KEY = 'pomodoro_adaptativo_frame_size_v1';
+const MOOD_THEME_KEY = 'pomodoro_adaptativo_mood_theme_v1';
+const MOOD_THEME_ORDER: MoodTheme[] = ['daylight', 'dawn', 'forest', 'sunset', 'ocean'];
+
+function loadMoodTheme(): MoodTheme {
+  try {
+    const raw = localStorage.getItem(MOOD_THEME_KEY);
+    if (raw && MOOD_THEME_ORDER.includes(raw as MoodTheme)) {
+      return raw as MoodTheme;
+    }
+  } catch {
+    // ignore
+  }
+  return 'dawn';
+}
 const GLOBAL_SHORTCUT_KEY = 'pomodoro_adaptativo_global_shortcut_v1';
 const FRAME_PRESET_WIDTHS: Record<Exclude<FramePreset, 'full'>, number> = {
   compact: 440,
@@ -163,6 +178,22 @@ export function App() {
   const [frameSize, setFrameSize] = useState<SavedFrameSize>(() =>
     loadFrameSize(),
   );
+  const [moodTheme, setMoodTheme] = useState<MoodTheme>(() => loadMoodTheme());
+
+  useEffect(() => {
+    try {
+      localStorage.setItem(MOOD_THEME_KEY, moodTheme);
+    } catch {
+      // ignore
+    }
+  }, [moodTheme]);
+
+  const cycleMoodTheme = () => {
+    setMoodTheme((prev) => {
+      const nextIdx = (MOOD_THEME_ORDER.indexOf(prev) + 1) % MOOD_THEME_ORDER.length;
+      return MOOD_THEME_ORDER[nextIdx];
+    });
+  };
   const frameRef = useRef<HTMLDivElement | null>(null);
   const { canInstall, isInstalled, promptInstall } = useInstallPrompt();
 
@@ -535,6 +566,7 @@ export function App() {
 
   return (
     <div
+      data-mood={moodTheme}
       className={`relative isolate w-full flex items-center justify-center calm-canvas ${themeClass} ${
         desktopMode ? 'h-screen overflow-hidden' : 'min-h-screen sm:p-6'
       }`}
@@ -614,6 +646,16 @@ export function App() {
           />
 
           <div className="flex items-center gap-1.5 shrink-0">
+            <button
+              type="button"
+              data-testid="mood-cycle-btn"
+              onClick={cycleMoodTheme}
+              title={`${t.moodThemeLabel}: ${t.moodThemes[moodTheme]}`}
+              aria-label={`${t.moodThemeLabel}: ${t.moodThemes[moodTheme]}`}
+              className="inline-flex items-center justify-center w-7 h-7 rounded-full text-slate-300 hover:text-slate-100 bg-slate-900/50 hover:bg-slate-800/70 border border-slate-700/45 transition-colors cursor-pointer"
+            >
+              <Palette className="w-3.5 h-3.5" />
+            </button>
             <button
               type="button"
               data-testid="frame-size-btn"
@@ -815,6 +857,7 @@ export function App() {
             {activeTab === 'settings' && (
               <SettingsPanel
                 layoutMode={prefs.layoutMode}
+                moodTheme={moodTheme}
                 customFocusMinutes={prefs.customFocusMinutes}
                 soundEnabled={prefs.soundEnabled}
                 canInstallPWA={!isInstalled && !desktopMode}
@@ -828,6 +871,7 @@ export function App() {
                 updateProgress={updateProgress}
                 restarting={restarting}
                 onSelectLayout={setLayoutMode}
+                onSelectMoodTheme={setMoodTheme}
                 onSelectCustomMinutes={setCustomFocusMinutes}
                 onToggleSound={toggleSound}
                 onInstallPWA={handleInstallClick}
