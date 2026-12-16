@@ -6,6 +6,7 @@ import {
   Flame,
   Maximize2,
   Minimize2,
+  Pin,
   Sliders,
 } from 'lucide-react';
 import { useEffect, useMemo, useRef, useState } from 'react';
@@ -22,12 +23,23 @@ import {
   getCognitiveBattery,
   getCopilotSuggestion,
 } from './domain/copilotInsights';
+import {
+  formatOvertime,
+  formatTimeMMSS,
+  getBreakRemainingSeconds,
+  getFocusRemainingSeconds,
+} from './domain/timerEngine';
 import { useInstallPrompt } from './hooks/useInstallPrompt';
 import { useMiniTimerPiP } from './hooks/useMiniTimerPiP';
 import { useParkingLot } from './hooks/useParkingLot';
 import { usePomodoro } from './hooks/usePomodoro';
 import { useSessionHistory } from './hooks/useSessionHistory';
 import { useI18n } from './i18n/I18nContext';
+import {
+  isDesktopApp,
+  setDesktopAlwaysOnTop,
+  updateTrayStatus,
+} from './services/desktopBridge';
 
 type AppTab = 'focus' | 'audio' | 'insights' | 'settings';
 type FramePreset = 'compact' | 'medium' | 'wide' | 'full';
@@ -67,6 +79,8 @@ export function App() {
   const [activeTab, setActiveTab] = useState<AppTab>('focus');
   const [parkingModalOpen, setParkingModalOpen] = useState(false);
   const [installModalOpen, setInstallModalOpen] = useState(false);
+  const desktopMode = useMemo(() => isDesktopApp(), []);
+  const [alwaysOnTop, setAlwaysOnTop] = useState(false);
   const [frameSize, setFrameSize] = useState<SavedFrameSize>(() =>
     loadFrameSize(),
   );
@@ -136,11 +150,12 @@ export function App() {
   };
 
   const handleInstallClick = () => {
-    if (canInstall) {
-      void promptInstall();
-    } else {
-      setInstallModalOpen(true);
-    }
+    setInstallModalOpen(true);
+  };
+
+  const handleToggleAlwaysOnTop = async () => {
+    const next = await setDesktopAlwaysOnTop(!alwaysOnTop);
+    setAlwaysOnTop(next);
   };
 
   const {
@@ -215,6 +230,44 @@ export function App() {
     window.addEventListener('keydown', handleKeyDown);
     return () => window.removeEventListener('keydown', handleKeyDown);
   }, [state.phase]);
+
+  // Sync live countdown / silent flow overtime to native OS menu bar / system tray
+  useEffect(() => {
+    if (!desktopMode) return;
+
+    let label = '';
+    let tooltip = t.appName;
+
+    if (state.phase === 'FOCUSING') {
+      label = formatTimeMMSS(getFocusRemainingSeconds(state));
+      tooltip = state.isPaused
+        ? `${t.appName} — ${t.pausedLabel} (${label})`
+        : `${t.appName} — ${t.contexts[state.context]} (${label})`;
+    } else if (state.phase === 'FLOW_OVERTIME') {
+      label = formatOvertime(state.flowOvertimeSeconds);
+      tooltip = state.isPaused
+        ? `${t.appName} — ${t.pausedLabel} (${label})`
+        : `${t.appName} — ${t.flowBadge} (${label})`;
+    } else if (state.phase === 'BREAK') {
+      label = formatTimeMMSS(getBreakRemainingSeconds(state));
+      tooltip = state.isPaused
+        ? `${t.appName} — ${t.pausedLabel} (${label})`
+        : `${t.appName} — ${t.breakBadge} (${label})`;
+    }
+
+    void updateTrayStatus(label, tooltip);
+  }, [
+    desktopMode,
+    state.phase,
+    state.isPaused,
+    state.context,
+    state.elapsedFocusSeconds,
+    state.plannedFocusSeconds,
+    state.flowOvertimeSeconds,
+    state.elapsedBreakSeconds,
+    state.breakDurationSeconds,
+    t,
+  ]);
 
   const themeClass =
     state.phase === 'FOCUSING'
@@ -321,7 +374,30 @@ export function App() {
               )}
             </button>
 
-            {!isInstalled && (
+            {desktopMode && (
+              <button
+                type="button"
+                data-testid="desktop-pin-btn"
+                onClick={() => {
+                  void handleToggleAlwaysOnTop();
+                }}
+                aria-pressed={alwaysOnTop}
+                title={alwaysOnTop ? 'Unpin from top' : 'Pin on top'}
+                aria-label={alwaysOnTop ? 'Unpin from top' : 'Pin on top'}
+                className={`inline-flex items-center gap-1 px-2 py-1 rounded-full border text-[11px] font-medium transition-colors cursor-pointer ${
+                  alwaysOnTop
+                    ? 'bg-teal-400/20 border-teal-400/50 text-teal-200'
+                    : 'bg-slate-950/45 hover:bg-slate-800/70 border-slate-700/45 text-slate-400 hover:text-slate-100'
+                }`}
+              >
+                <Pin className={`w-3 h-3 ${alwaysOnTop ? 'fill-current' : ''}`} />
+                <span className="hidden sm:inline">
+                  {alwaysOnTop ? 'Pinned' : 'Pin on top'}
+                </span>
+              </button>
+            )}
+
+            {!isInstalled && !desktopMode && (
               <button
                 type="button"
                 data-testid="one-click-install-btn"
@@ -450,7 +526,7 @@ export function App() {
               layoutMode={prefs.layoutMode}
               customFocusMinutes={prefs.customFocusMinutes}
               soundEnabled={prefs.soundEnabled}
-              canInstallPWA={!isInstalled}
+              canInstallPWA={!isInstalled && !desktopMode}
               onSelectLayout={setLayoutMode}
               onSelectCustomMinutes={setCustomFocusMinutes}
               onToggleSound={toggleSound}
