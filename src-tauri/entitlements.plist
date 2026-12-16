@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+    <!-- Required by WKWebView JavaScriptCore JIT under macOS Hardened Runtime -->
+    <key>com.apple.security.cs.allow-jit</key>
+    <true/>
+    <!-- Required by WKWebView WebAssembly and Web Audio Engine under Hardened Runtime -->
+    <key>com.apple.security.cs.allow-unsigned-executable-memory</key>
+    <true/>
+    <!-- Outbound HTTPS connections for optional internet radio streams and Spotify embed -->
+    <key>com.apple.security.network.client</key>
+    <true/>
+</dict>
+</plist>
