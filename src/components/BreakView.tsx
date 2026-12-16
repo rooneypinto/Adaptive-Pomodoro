@@ -1,15 +1,19 @@
 import {
+  Activity,
   ArrowRight,
   Brain,
   Check,
   Droplets,
   Eye,
+  Footprints,
+  Hand,
   Minus,
   Pause,
   Play,
   Plus,
   RefreshCw,
-  StretchHorizontal,
+  Smile,
+  Timer,
   Trash2,
   Wind,
 } from 'lucide-react';
@@ -22,19 +26,19 @@ import {
   type TimerState,
 } from '../domain/timerEngine';
 import type {
+  BreakMissionCategory,
   BreakMissionType,
-  LayoutMode,
   ParkedThought,
   PostSessionFeeling,
 } from '../domain/types';
+import { BREAK_MISSION_TRANSLATIONS } from '../i18n/breakMissionTranslations';
 import { useI18n } from '../i18n/I18nContext';
-import type { TranslationDictionary } from '../i18n/translations';
 import { BreathingGuide } from './BreathingGuide';
 import { JarvisOrbitalRing } from './JarvisOrbitalRing';
 
 interface BreakViewProps {
   state: TimerState;
-  layoutMode: LayoutMode;
+  layoutMode: 'calm' | 'jarvis' | 'zen';
   parkedThoughts: ParkedThought[];
   onToggleThought: (id: string) => void;
   onRemoveThought: (id: string) => void;
@@ -48,11 +52,33 @@ const MISSION_ICONS: Record<BreakMissionType, typeof Wind> = {
   breathing: Wind,
   eye_rest: Eye,
   hydration: Droplets,
-  stretch: StretchHorizontal,
-  posture: StretchHorizontal,
+  hands: Hand,
+  arms: Activity,
+  stand: Footprints,
+  relax: Smile,
 };
 
+const CATEGORIES: BreakMissionCategory[] = ['all', 'hands', 'arms', 'stand', 'mind'];
 const FEELING_IDS: PostSessionFeeling[] = ['drained', 'steady', 'energized'];
+const LAST_MISSION_KEY = 'pomodoro_adaptativo_last_mission_v1';
+
+function pickInitialMissionIndex(missionIds: string[]): number {
+  if (missionIds.length <= 1) return 0;
+  try {
+    const lastId = localStorage.getItem(LAST_MISSION_KEY);
+    const candidates = missionIds
+      .map((id, idx) => ({ id, idx }))
+      .filter((x) => x.id !== lastId);
+    const chosen = candidates[Math.floor(Math.random() * candidates.length)];
+    if (chosen) {
+      localStorage.setItem(LAST_MISSION_KEY, chosen.id);
+      return chosen.idx;
+    }
+  } catch {
+    // ignore
+  }
+  return Math.floor(Math.random() * missionIds.length);
+}
 
 export function BreakView({
   state,
@@ -65,45 +91,67 @@ export function BreakView({
   onFinishBreak,
   onSelectFeeling,
 }: BreakViewProps) {
-  const { t } = useI18n();
+  const { locale, t } = useI18n();
+  const missionPack = BREAK_MISSION_TRANSLATIONS[locale];
+
+  const [category, setCategory] = useState<BreakMissionCategory>('all');
   const missions = useMemo(
-    () => getMissionsForContext(state.context),
-    [state.context],
+    () => getMissionsForContext(state.context, category),
+    [state.context, category],
   );
-  const [missionIndex, setMissionIndex] = useState(0);
+
+  // Pick a varied, non-repeating starting mission when entering BREAK
+  const [missionIndex, setMissionIndex] = useState(() =>
+    pickInitialMissionIndex(
+      getMissionsForContext(state.context, 'all').map((m) => m.id),
+    ),
+  );
   const [missionDone, setMissionDone] = useState(false);
-  const [eyeCountdown, setEyeCountdown] = useState<number | null>(null);
+  const [guideCountdown, setGuideCountdown] = useState<number | null>(null);
   const [selectedFeeling, setSelectedFeeling] =
     useState<PostSessionFeeling | null>(null);
 
   const mission = missions[missionIndex % missions.length];
   const MissionIcon = MISSION_ICONS[mission.type];
-  const localizedMission =
-    t.missions[mission.id as keyof TranslationDictionary['missions']] ?? {
-      title: mission.title,
-      desc: mission.description,
-    };
+  const localizedMission = missionPack.missions[mission.id] ?? {
+    title: mission.title,
+    desc: mission.description,
+  };
 
   const remaining = getBreakRemainingSeconds(state);
   const contextLabel = t.contexts[state.context];
 
+  // Interactive stretch / eye-rest countdown timer
   useEffect(() => {
-    if (eyeCountdown === null) return;
-    if (eyeCountdown <= 0) {
+    if (guideCountdown === null) return;
+    if (guideCountdown <= 0) {
       setMissionDone(true);
-      setEyeCountdown(null);
+      setGuideCountdown(null);
       return;
     }
     const id = window.setTimeout(() => {
-      setEyeCountdown((c) => (c !== null ? c - 1 : null));
+      setGuideCountdown((c) => (c !== null ? c - 1 : null));
     }, 1000);
     return () => window.clearTimeout(id);
-  }, [eyeCountdown]);
+  }, [guideCountdown]);
+
+  const handleSelectCategory = (nextCat: BreakMissionCategory) => {
+    setCategory(nextCat);
+    setMissionIndex(0);
+    setMissionDone(false);
+    setGuideCountdown(null);
+  };
 
   const handleSwapMission = () => {
-    setMissionIndex((i) => (i + 1) % missions.length);
+    const nextIdx = (missionIndex + 1) % missions.length;
+    setMissionIndex(nextIdx);
     setMissionDone(false);
-    setEyeCountdown(null);
+    setGuideCountdown(null);
+    try {
+      localStorage.setItem(LAST_MISSION_KEY, missions[nextIdx].id);
+    } catch {
+      // ignore
+    }
   };
 
   const handleFeelingClick = (feeling: PostSessionFeeling) => {
@@ -114,7 +162,7 @@ export function BreakView({
   };
 
   return (
-    <section className="w-full max-w-xl mx-auto flex flex-col items-center text-center space-y-6">
+    <section className="w-full max-w-xl mx-auto flex flex-col items-center text-center space-y-5">
       {/* Header Badge */}
       <div className="space-y-1.5">
         <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-medium bg-amber-400/15 border border-amber-400/35 text-amber-200">
@@ -210,8 +258,30 @@ export function BreakView({
         </div>
       )}
 
-      {/* Active Guided Micro-Mission Card */}
-      <div className="calm-card rounded-2xl p-6 w-full text-left space-y-4">
+      {/* Active Guided Micro-Mission Card with Category Filters */}
+      <div className="calm-card rounded-2xl p-5 w-full text-left space-y-4">
+        {/* Category Filter Pills */}
+        <div className="flex flex-wrap items-center gap-1.5">
+          {CATEGORIES.map((cat) => {
+            const active = category === cat;
+            return (
+              <button
+                key={cat}
+                type="button"
+                data-testid={`mission-cat-${cat}`}
+                onClick={() => handleSelectCategory(cat)}
+                className={`px-2.5 py-1 rounded-lg text-[11px] font-medium transition-colors cursor-pointer border ${
+                  active
+                    ? 'bg-amber-400/20 border-amber-300/45 text-amber-100'
+                    : 'bg-amber-950/35 border-amber-400/15 text-amber-200/70 hover:text-amber-100'
+                }`}
+              >
+                {missionPack.categories[cat]}
+              </button>
+            );
+          })}
+        </div>
+
         <div className="flex items-start justify-between gap-3">
           <div className="flex items-center gap-2.5">
             <div className="p-2 rounded-xl bg-amber-400/15 text-amber-200 border border-amber-400/30">
@@ -219,7 +289,7 @@ export function BreakView({
             </div>
             <div>
               <p className="text-[11px] uppercase tracking-[0.18em] text-amber-300/80 font-medium">
-                {t.microMissionEyebrow}
+                {t.microMissionEyebrow} • {(missionIndex % missions.length) + 1}/{missions.length}
               </p>
               <h2 className="text-base font-medium text-amber-50">
                 {localizedMission.title}
@@ -229,15 +299,16 @@ export function BreakView({
 
           <button
             type="button"
+            data-testid="swap-mission-btn"
             onClick={handleSwapMission}
-            className="inline-flex items-center gap-1 text-xs text-amber-200/70 hover:text-amber-100 transition-colors shrink-0 cursor-pointer"
+            className="inline-flex items-center gap-1 text-xs text-amber-200/75 hover:text-amber-100 transition-colors shrink-0 cursor-pointer"
           >
             <RefreshCw className="w-3.5 h-3.5" />
             {t.swapMissionBtn}
           </button>
         </div>
 
-        <p className="text-sm text-amber-100/80 leading-relaxed">
+        <p className="text-sm text-amber-100/85 leading-relaxed">
           {localizedMission.desc}
         </p>
 
@@ -246,41 +317,52 @@ export function BreakView({
             durationSeconds={60}
             onComplete={() => setMissionDone(true)}
           />
-        ) : mission.type === 'eye_rest' ? (
-          <div className="flex items-center justify-between pt-1">
-            {eyeCountdown !== null ? (
-              <span className="font-timer text-sm text-amber-200">
-                {t.eyeCountdownPrefix} {eyeCountdown}s
-              </span>
-            ) : missionDone ? (
-              <span className="inline-flex items-center gap-1.5 text-xs font-medium text-emerald-300">
-                <Check className="w-4 h-4" /> {t.eyeRestDone}
-              </span>
-            ) : (
+        ) : (
+          <div className="flex flex-wrap items-center justify-between gap-2 pt-1">
+            <div className="flex flex-wrap items-center gap-2">
+              {guideCountdown !== null ? (
+                <span className="font-timer text-xs text-amber-200">
+                  {missionPack.timerRunningLabel(guideCountdown)}
+                </span>
+              ) : (
+                <button
+                  type="button"
+                  onClick={() => {
+                    setMissionDone(false);
+                    setGuideCountdown(mission.durationSeconds);
+                  }}
+                  className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-medium bg-amber-400/20 hover:bg-amber-400/30 border border-amber-400/40 text-amber-100 transition-colors cursor-pointer"
+                >
+                  <Timer className="w-3.5 h-3.5" />
+                  {missionPack.startTimerBtn(mission.durationSeconds)}
+                </button>
+              )}
+
               <button
                 type="button"
-                onClick={() => setEyeCountdown(20)}
-                className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg text-xs font-medium bg-amber-400/20 hover:bg-amber-400/30 border border-amber-400/40 text-amber-100 transition-colors cursor-pointer"
+                onClick={() => {
+                  setGuideCountdown(null);
+                  setMissionDone((d) => !d);
+                }}
+                className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-medium transition-colors cursor-pointer border ${
+                  missionDone
+                    ? 'bg-emerald-500/20 border-emerald-400/40 text-emerald-200'
+                    : 'bg-amber-950/40 hover:bg-amber-900/40 border-amber-400/25 text-amber-100/85'
+                }`}
               >
-                <Eye className="w-3.5 h-3.5" /> {t.eyeRestStartBtn}
+                <Check className="w-3.5 h-3.5" />
+                {missionDone ? t.missionDoneLabel : t.missionMarkDoneBtn}
               </button>
-            )}
+            </div>
           </div>
-        ) : (
-          <div className="flex items-center justify-between pt-1">
-            <button
-              type="button"
-              onClick={() => setMissionDone((d) => !d)}
-              className={`inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg text-xs font-medium transition-colors cursor-pointer border ${
-                missionDone
-                  ? 'bg-emerald-500/20 border-emerald-400/40 text-emerald-200'
-                  : 'bg-amber-400/15 hover:bg-amber-400/25 border-amber-400/35 text-amber-100'
-              }`}
-            >
-              <Check className="w-3.5 h-3.5" />
-              {missionDone ? t.missionDoneLabel : t.missionMarkDoneBtn}
-            </button>
-          </div>
+        )}
+
+        {(mission.category === 'hands' ||
+          mission.category === 'arms' ||
+          mission.category === 'stand') && (
+          <p className="text-[11px] text-amber-200/55 pt-1 border-t border-amber-400/10">
+            {missionPack.ergonomicTip}
+          </p>
         )}
       </div>
 
