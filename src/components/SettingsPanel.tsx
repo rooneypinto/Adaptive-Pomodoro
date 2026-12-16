@@ -1,11 +1,16 @@
 import {
+  AlertTriangle,
+  CheckCircle2,
   Circle,
   Download,
   ExternalLink,
   Globe,
+  Keyboard,
   Minimize2,
   Orbit,
+  RefreshCw,
   SlidersHorizontal,
+  Sparkles,
   Volume2,
   VolumeX,
 } from 'lucide-react';
@@ -13,16 +18,41 @@ import { CUSTOM_DURATION_CHOICES } from '../domain/energyRules';
 import type { LayoutMode } from '../domain/types';
 import { useI18n } from '../i18n/I18nContext';
 import { LOCALE_OPTIONS, type Locale } from '../i18n/translations';
+import {
+  APP_VERSION,
+  DEFAULT_PARKING_LOT_SHORTCUT,
+  PARKING_LOT_SHORTCUT_PRESETS,
+  formatShortcutForDisplay,
+  type AppUpdateInfo,
+  type GlobalShortcutStatus,
+  type PlatformOS,
+  type UpdaterProgress,
+} from '../services/desktopBridge';
+
+const RELEASES_URL = 'https://github.com/rooneypinto/Adaptive-Pomodoro/releases';
 
 interface SettingsPanelProps {
   layoutMode: LayoutMode;
   customFocusMinutes: number;
   soundEnabled: boolean;
   canInstallPWA: boolean;
+  desktopMode?: boolean;
+  desktopVersion?: string;
+  desktopOs?: PlatformOS;
+  shortcutStatus?: GlobalShortcutStatus;
+  shortcutBusy?: boolean;
+  updateInfo?: AppUpdateInfo | null;
+  updateBusy?: boolean;
+  updateProgress?: UpdaterProgress | null;
+  restarting?: boolean;
   onSelectLayout: (mode: LayoutMode) => void;
   onSelectCustomMinutes: (mins: number) => void;
   onToggleSound: () => void;
   onInstallPWA: () => void;
+  onToggleGlobalShortcut?: (enabled: boolean) => void;
+  onChangeGlobalShortcut?: (shortcut: string) => void;
+  onCheckUpdate?: () => void;
+  onInstallUpdate?: () => void;
 }
 
 const LAYOUT_MODES: { id: LayoutMode; icon: typeof Circle }[] = [
@@ -36,12 +66,34 @@ export function SettingsPanel({
   customFocusMinutes,
   soundEnabled,
   canInstallPWA,
+  desktopMode = false,
+  desktopVersion,
+  desktopOs,
+  shortcutStatus,
+  shortcutBusy = false,
+  updateInfo = null,
+  updateBusy = false,
+  updateProgress = null,
+  restarting = false,
   onSelectLayout,
   onSelectCustomMinutes,
   onToggleSound,
   onInstallPWA,
+  onToggleGlobalShortcut,
+  onChangeGlobalShortcut,
+  onCheckUpdate,
+  onInstallUpdate,
 }: SettingsPanelProps) {
   const { locale, t, setLocale } = useI18n();
+  const displayVersion = desktopVersion || APP_VERSION;
+  const currentShortcut = shortcutStatus?.shortcut || DEFAULT_PARKING_LOT_SHORTCUT;
+  const shortcutEnabled = shortcutStatus?.enabled ?? true;
+  const shortcutRegistered = shortcutStatus?.registered ?? true;
+
+  const progressPercent =
+    updateProgress && updateProgress.total && updateProgress.total > 0
+      ? Math.min(100, Math.round((updateProgress.downloaded / updateProgress.total) * 100))
+      : null;
 
   return (
     <section className="w-full space-y-3.5 text-left py-1">
@@ -149,6 +201,207 @@ export function SettingsPanel({
         </div>
       </div>
 
+      {/* Desktop App & Updates (Tauri Desktop Only) */}
+      {desktopMode && (
+        <div
+          data-testid="desktop-settings-card"
+          className="rounded-2xl bg-slate-950/40 border border-slate-700/45 p-4 space-y-3.5"
+        >
+          <div className="flex items-center justify-between">
+            <span className="inline-flex items-center gap-1.5 text-xs font-medium text-slate-200">
+              <Sparkles className="w-3.5 h-3.5 text-teal-300" />
+              {t.desktopSectionTitle}
+            </span>
+            <span className="text-[11px] font-timer text-slate-400">
+              v{displayVersion}
+            </span>
+          </div>
+
+          {/* Global Shortcut Config */}
+          <div className="space-y-2.5 pt-2 border-t border-slate-800/80">
+            <div className="flex items-start justify-between gap-2">
+              <div className="space-y-0.5">
+                <div className="inline-flex items-center gap-1.5 text-xs font-medium text-slate-200">
+                  <Keyboard className="w-3.5 h-3.5 text-sky-300" />
+                  <span>{t.globalShortcutLabel}</span>
+                </div>
+                <p className="text-[11px] text-slate-400 leading-snug">
+                  {t.globalShortcutDesc}
+                </p>
+              </div>
+              <button
+                type="button"
+                data-testid="global-shortcut-toggle"
+                disabled={shortcutBusy}
+                onClick={() => onToggleGlobalShortcut?.(!shortcutEnabled)}
+                aria-pressed={shortcutEnabled}
+                className={`shrink-0 px-2.5 py-1 rounded-xl text-[11px] font-medium border transition-colors cursor-pointer disabled:opacity-50 ${
+                  shortcutEnabled
+                    ? 'bg-teal-400/20 border-teal-400/45 text-teal-100'
+                    : 'bg-slate-900/70 border-slate-700/60 text-slate-400 hover:text-slate-200'
+                }`}
+              >
+                {shortcutEnabled ? t.globalShortcutActive : t.globalShortcutDisabled}
+              </button>
+            </div>
+
+            <div className="flex flex-wrap items-center gap-1.5">
+              {PARKING_LOT_SHORTCUT_PRESETS.map((preset) => {
+                const active = currentShortcut === preset;
+                return (
+                  <button
+                    key={preset}
+                    type="button"
+                    disabled={shortcutBusy}
+                    onClick={() => onChangeGlobalShortcut?.(preset)}
+                    className={`px-2.5 py-1 rounded-lg text-[11px] font-mono border transition-colors cursor-pointer disabled:opacity-50 ${
+                      active
+                        ? 'bg-sky-400/20 border-sky-400/45 text-sky-100'
+                        : 'bg-slate-900/60 border-slate-800 text-slate-400 hover:text-slate-200'
+                    }`}
+                  >
+                    {formatShortcutForDisplay(preset, desktopOs)}
+                  </button>
+                );
+              })}
+            </div>
+
+            {shortcutEnabled && !shortcutRegistered && (
+              <div
+                role="status"
+                className="flex items-start gap-2 rounded-xl bg-amber-500/10 border border-amber-400/35 px-3 py-2 text-[11px] text-amber-200"
+              >
+                <AlertTriangle className="w-3.5 h-3.5 shrink-0 mt-0.5 text-amber-300" />
+                <div className="space-y-0.5">
+                  <p>{t.globalShortcutConflict}</p>
+                  {shortcutStatus?.error && (
+                    <p className="text-[10px] text-amber-300/80 break-all">
+                      {shortcutStatus.error}
+                    </p>
+                  )}
+                </div>
+              </div>
+            )}
+          </div>
+
+          {/* App Auto-Updater */}
+          <div className="space-y-2.5 pt-2.5 border-t border-slate-800/80">
+            <div className="flex items-center justify-between gap-2">
+              <div className="space-y-0.5">
+                <div className="text-xs font-medium text-slate-200">
+                  {t.appUpdatesLabel}
+                </div>
+                <div className="text-[11px] text-slate-400">
+                  {t.currentVersionLabel}: v{displayVersion}
+                </div>
+              </div>
+
+              <button
+                type="button"
+                data-testid="check-updates-btn"
+                disabled={updateBusy || restarting}
+                onClick={() => onCheckUpdate?.()}
+                className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-medium bg-slate-900/75 hover:bg-slate-800 border border-slate-700/60 text-slate-200 transition-colors cursor-pointer disabled:opacity-50"
+              >
+                <RefreshCw
+                  className={`w-3.5 h-3.5 ${updateBusy && !updateProgress ? 'animate-spin text-sky-300' : ''}`}
+                />
+                <span>{updateBusy && !updateProgress ? t.checkingUpdates : t.checkUpdatesBtn}</span>
+              </button>
+            </div>
+
+            {restarting && (
+              <div className="rounded-xl bg-teal-400/15 border border-teal-400/40 px-3 py-2 text-xs text-teal-100 flex items-center gap-2">
+                <RefreshCw className="w-3.5 h-3.5 animate-spin text-teal-300" />
+                <span>{t.restartingApp}</span>
+              </div>
+            )}
+
+            {!restarting && updateBusy && updateProgress && (
+              <div className="space-y-1.5 rounded-xl bg-slate-900/70 border border-slate-700/60 p-3">
+                <div className="flex items-center justify-between text-[11px] text-slate-300">
+                  <span>{t.downloadingUpdate}</span>
+                  <span className="font-timer text-sky-300">
+                    {progressPercent !== null
+                      ? `${progressPercent}%`
+                      : `${(updateProgress.downloaded / (1024 * 1024)).toFixed(1)} MB`}
+                  </span>
+                </div>
+                <div className="h-1.5 w-full rounded-full bg-slate-800 overflow-hidden">
+                  <div
+                    className="h-full bg-teal-400 transition-all duration-200"
+                    style={{ width: `${progressPercent ?? 45}%` }}
+                  />
+                </div>
+              </div>
+            )}
+
+            {!restarting && updateInfo?.status === 'available' && (
+              <div className="rounded-xl bg-teal-400/10 border border-teal-400/35 p-3 space-y-2.5">
+                <div className="flex items-center justify-between gap-2">
+                  <span className="text-xs font-medium text-teal-100">
+                    {t.updateAvailableLabel}: v{updateInfo.latestVersion}
+                  </span>
+                  {updateInfo.date && (
+                    <span className="text-[10px] text-slate-400">
+                      {updateInfo.date.slice(0, 10)}
+                    </span>
+                  )}
+                </div>
+                {updateInfo.notes && (
+                  <p className="text-[11px] text-slate-300 whitespace-pre-line max-h-24 overflow-y-auto leading-relaxed">
+                    {updateInfo.notes}
+                  </p>
+                )}
+                <button
+                  type="button"
+                  data-testid="install-update-btn"
+                  disabled={updateBusy}
+                  onClick={() => onInstallUpdate?.()}
+                  className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-medium bg-teal-400/20 hover:bg-teal-400/30 border border-teal-400/45 text-teal-100 transition-colors cursor-pointer disabled:opacity-50"
+                >
+                  <Download className="w-3.5 h-3.5" />
+                  <span>{t.downloadRestartBtn}</span>
+                </button>
+              </div>
+            )}
+
+            {!restarting && updateInfo?.status === 'up-to-date' && (
+              <div className="inline-flex items-center gap-1.5 text-[11px] text-teal-300">
+                <CheckCircle2 className="w-3.5 h-3.5" />
+                <span>{t.upToDateLabel}</span>
+              </div>
+            )}
+
+            {!restarting &&
+              (updateInfo?.status === 'unconfigured' ||
+                updateInfo?.status === 'unavailable' ||
+                updateInfo?.status === 'error') && (
+                <div className="rounded-xl bg-slate-900/60 border border-slate-800 px-3 py-2 space-y-1 text-[11px] text-slate-400">
+                  <p>
+                    {updateInfo.status === 'error'
+                      ? t.updaterCheckError
+                      : t.updaterUnconfigured}
+                  </p>
+                  {updateInfo.status === 'error' && updateInfo.error && (
+                    <p className="text-[10px] text-slate-500 break-all">
+                      {updateInfo.error}
+                    </p>
+                  )}
+                  <a
+                    href={RELEASES_URL}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="inline-flex items-center gap-1 text-sky-300 hover:text-sky-200 hover:underline"
+                  >
+                    {t.openReleasesLink} <ExternalLink className="w-3 h-3" />
+                  </a>
+                </div>
+              )}
+          </div>
+        </div>
+      )}
+
       {/* Install & About */}
       <div className="flex flex-wrap items-center justify-between gap-2 px-1 text-xs">
         {canInstallPWA ? (
@@ -159,6 +412,15 @@ export function SettingsPanel({
           >
             <Download className="w-3.5 h-3.5" /> {t.installApp}
           </button>
+        ) : desktopMode ? (
+          <a
+            href={RELEASES_URL}
+            target="_blank"
+            rel="noreferrer"
+            className="inline-flex items-center gap-1 text-sky-300 hover:text-sky-200 hover:underline"
+          >
+            {t.openReleasesLink} <ExternalLink className="w-3 h-3" />
+          </a>
         ) : (
           <a
             href="/about.html"
@@ -167,7 +429,7 @@ export function SettingsPanel({
             Overview &amp; Install <ExternalLink className="w-3 h-3" />
           </a>
         )}
-        <span className="text-[11px] text-slate-500">v1.1.0 • Local-First</span>
+        <span className="text-[11px] text-slate-500">v{displayVersion} • Local-First</span>
       </div>
     </section>
   );

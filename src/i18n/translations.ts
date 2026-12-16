@@ -174,6 +174,30 @@ export interface TranslationDictionary {
   copilotBurnoutMsg: string;
   copilotPeakTitle: string;
   copilotPeakMsg: (avgFlowMin: number, ctxLabel: string, slotLabel: string, rangeLabel: string) => string;
+
+  // Desktop App, Global Shortcut & Updater
+  desktopSectionTitle: string;
+  globalShortcutLabel: string;
+  globalShortcutDesc: string;
+  globalShortcutActive: string;
+  globalShortcutDisabled: string;
+  globalShortcutConflict: string;
+  appUpdatesLabel: string;
+  currentVersionLabel: string;
+  checkUpdatesBtn: string;
+  checkingUpdates: string;
+  upToDateLabel: string;
+  updateAvailableLabel: string;
+  downloadRestartBtn: string;
+  downloadingUpdate: string;
+  restartingApp: string;
+  updaterUnconfigured: string;
+  updaterCheckError: string;
+  openReleasesLink: string;
+  compactModeLabel: string;
+  expandModeLabel: string;
+  pinOnTopLabel: string;
+  pinnedOnTopLabel: string;
 }
 
 export const TRANSLATIONS: Record<Locale, TranslationDictionary> = {
@@ -359,6 +383,29 @@ export const TRANSLATIONS: Record<Locale, TranslationDictionary> = {
     copilotPeakTitle: 'Janela de pico de flow detectada',
     copilotPeakMsg: (m, c, s, r) =>
       `Você costuma estender +${m} min de flow em ${c} no período da ${s.toLowerCase()} (${r}). Um bloco de 35 min combina com seu ritmo agora.`,
+
+    desktopSectionTitle: 'App Desktop & Atualizações',
+    globalShortcutLabel: 'Atalho global (Estacionamento)',
+    globalShortcutDesc: 'Traz o app para frente e abre o Estacionamento Mental de qualquer lugar.',
+    globalShortcutActive: 'Ativo',
+    globalShortcutDisabled: 'Desativado',
+    globalShortcutConflict: 'Atalho indisponível — outro app já usa esta combinação. Escolha outro atalho.',
+    appUpdatesLabel: 'Atualizações do app',
+    currentVersionLabel: 'Versão atual',
+    checkUpdatesBtn: 'Buscar atualizações',
+    checkingUpdates: 'Verificando...',
+    upToDateLabel: 'Você está na versão mais recente.',
+    updateAvailableLabel: 'Nova versão disponível',
+    downloadRestartBtn: 'Baixar e reiniciar',
+    downloadingUpdate: 'Baixando atualização...',
+    restartingApp: 'Reiniciando...',
+    updaterUnconfigured: 'Atualizações automáticas inativas nesta compilação local.',
+    updaterCheckError: 'Não foi possível verificar atualizações agora.',
+    openReleasesLink: 'Ver lançamentos no GitHub',
+    compactModeLabel: 'Modo compacto',
+    expandModeLabel: 'Expandir janela',
+    pinOnTopLabel: 'Fixar no topo',
+    pinnedOnTopLabel: 'Fixado',
   },
 
   en: {
@@ -543,6 +590,29 @@ export const TRANSLATIONS: Record<Locale, TranslationDictionary> = {
     copilotPeakTitle: 'Peak flow window detected',
     copilotPeakMsg: (m, c, s, r) =>
       `You typically extend +${m} min of flow in ${c} during the ${s.toLowerCase()} (${r}). A 35m block fits your rhythm now.`,
+
+    desktopSectionTitle: 'Desktop App & Updates',
+    globalShortcutLabel: 'Global shortcut (Parking Lot)',
+    globalShortcutDesc: 'Summons the window and focuses the Thought Parking Lot from anywhere.',
+    globalShortcutActive: 'Active',
+    globalShortcutDisabled: 'Paused',
+    globalShortcutConflict: 'Shortcut conflict — another app claimed this combination. Try a preset below.',
+    appUpdatesLabel: 'App updates',
+    currentVersionLabel: 'Current version',
+    checkUpdatesBtn: 'Check for updates',
+    checkingUpdates: 'Checking...',
+    upToDateLabel: 'You are on the latest version.',
+    updateAvailableLabel: 'Update available',
+    downloadRestartBtn: 'Download & Restart',
+    downloadingUpdate: 'Downloading update...',
+    restartingApp: 'Restarting...',
+    updaterUnconfigured: 'In-app auto-updates are disabled in this local build.',
+    updaterCheckError: 'Could not check for updates right now.',
+    openReleasesLink: 'View GitHub Releases',
+    compactModeLabel: 'Compact mode',
+    expandModeLabel: 'Expand window',
+    pinOnTopLabel: 'Pin on top',
+    pinnedOnTopLabel: 'Pinned',
   },
 
   fr: {
@@ -727,6 +797,29 @@ export const TRANSLATIONS: Record<Locale, TranslationDictionary> = {
     copilotPeakTitle: 'Fenêtre de pic de flow détectée',
     copilotPeakMsg: (m, c, s, r) =>
       `Vous prolongez souvent +${m} min en ${c} le ${s.toLowerCase()} (${r}). Un bloc de 35 min correspond à votre rythme.`,
+
+    desktopSectionTitle: 'App Desktop & Mises à jour',
+    globalShortcutLabel: 'Raccourci global (Parking Mental)',
+    globalShortcutDesc: 'Affiche la fenêtre et ouvre le Parking Mental depuis n’importe où.',
+    globalShortcutActive: 'Actif',
+    globalShortcutDisabled: 'Désactivé',
+    globalShortcutConflict: 'Conflit de raccourci — une autre app utilise déjà cette combinaison.',
+    appUpdatesLabel: 'Mises à jour',
+    currentVersionLabel: 'Version actuelle',
+    checkUpdatesBtn: 'Vérifier les mises à jour',
+    checkingUpdates: 'Vérification...',
+    upToDateLabel: 'Vous utilisez la dernière version.',
+    updateAvailableLabel: 'Mise à jour disponible',
+    downloadRestartBtn: 'Télécharger et redémarrer',
+    downloadingUpdate: 'Téléchargement...',
+    restartingApp: 'Redémarrage...',
+    updaterUnconfigured: 'Mises à jour automatiques inactives dans cette version locale.',
+    updaterCheckError: 'Impossible de vérifier les mises à jour.',
+    openReleasesLink: 'Voir les versions sur GitHub',
+    compactModeLabel: 'Mode compact',
+    expandModeLabel: 'Agrandir la fenêtre',
+    pinOnTopLabel: 'Épingler',
+    pinnedOnTopLabel: 'Épinglé',
   },
 
   es: {
@@ -911,6 +1004,29 @@ export const TRANSLATIONS: Record<Locale, TranslationDictionary> = {
     copilotPeakTitle: 'Ventana pico de flow detectada',
     copilotPeakMsg: (m, c, s, r) =>
       `Sueles extender +${m} min de flow en ${c} durante la ${s.toLowerCase()} (${r}). Un bloque de 35 min encaja bien ahora.`,
+
+    desktopSectionTitle: 'App de Escritorio y Actualizaciones',
+    globalShortcutLabel: 'Atajo global (Estacionamiento)',
+    globalShortcutDesc: 'Trae la ventana al frente y abre el Estacionamiento Mental desde cualquier lugar.',
+    globalShortcutActive: 'Activo',
+    globalShortcutDisabled: 'Desactivado',
+    globalShortcutConflict: 'Conflicto de atajo — otra app ya usa esta combinación.',
+    appUpdatesLabel: 'Actualizaciones',
+    currentVersionLabel: 'Versión actual',
+    checkUpdatesBtn: 'Buscar actualizaciones',
+    checkingUpdates: 'Comprobando...',
+    upToDateLabel: 'Tienes la versión más reciente.',
+    updateAvailableLabel: 'Actualización disponible',
+    downloadRestartBtn: 'Descargar y reiniciar',
+    downloadingUpdate: 'Descargando actualización...',
+    restartingApp: 'Reiniciando...',
+    updaterUnconfigured: 'Las actualizaciones automáticas están desactivadas en esta compilación local.',
+    updaterCheckError: 'No se pudieron comprobar las actualizaciones ahora.',
+    openReleasesLink: 'Ver lanzamientos en GitHub',
+    compactModeLabel: 'Modo compacto',
+    expandModeLabel: 'Ampliar ventana',
+    pinOnTopLabel: 'Fijar arriba',
+    pinnedOnTopLabel: 'Fijado',
   },
 
   de: {
@@ -1095,6 +1211,29 @@ export const TRANSLATIONS: Record<Locale, TranslationDictionary> = {
     copilotPeakTitle: 'Flow-Hochphase erkannt',
     copilotPeakMsg: (m, c, s, r) =>
       `Bei ${c} am ${s} (${r}) verlängerst du oft um +${m} Min. Ein 35-Min.-Block passt jetzt gut.`,
+
+    desktopSectionTitle: 'Desktop-App & Updates',
+    globalShortcutLabel: 'Globales Kürzel (Gedanken-Parkplatz)',
+    globalShortcutDesc: 'Holt das Fenster nach vorn und öffnet den Gedanken-Parkplatz überall.',
+    globalShortcutActive: 'Aktiv',
+    globalShortcutDisabled: 'Pausiert',
+    globalShortcutConflict: 'Kürzelkonflikt — eine andere App nutzt diese Kombination bereits.',
+    appUpdatesLabel: 'App-Updates',
+    currentVersionLabel: 'Aktuelle Version',
+    checkUpdatesBtn: 'Nach Updates suchen',
+    checkingUpdates: 'Suche...',
+    upToDateLabel: 'Du nutzt die neueste Version.',
+    updateAvailableLabel: 'Update verfügbar',
+    downloadRestartBtn: 'Laden & neu starten',
+    downloadingUpdate: 'Update wird geladen...',
+    restartingApp: 'Neustart...',
+    updaterUnconfigured: 'Automatische Updates sind in diesem lokalen Build deaktiviert.',
+    updaterCheckError: 'Updates konnten derzeit nicht geprüft werden.',
+    openReleasesLink: 'GitHub Releases öffnen',
+    compactModeLabel: 'Kompaktmodus',
+    expandModeLabel: 'Fenster vergrößern',
+    pinOnTopLabel: 'Oben anheften',
+    pinnedOnTopLabel: 'Angeheftet',
   },
 
   lb: {
@@ -1279,6 +1418,29 @@ export const TRANSLATIONS: Record<Locale, TranslationDictionary> = {
     copilotPeakTitle: 'Flow-Héichphase erkannt',
     copilotPeakMsg: (m, c, s, r) =>
       `Bei ${c} ${s.toLowerCase()} (${r}) verlängers du dacks ëm +${m} Min. E 35-Min.-Block passt elo gutt.`,
+
+    desktopSectionTitle: 'Desktop-App & Updates',
+    globalShortcutLabel: 'Global Ofkierzung (Gedanke-Parking)',
+    globalShortcutDesc: 'Bréngt d’Fënster no vir an mécht de Gedanke-Parking vun iwwerall op.',
+    globalShortcutActive: 'Aktiv',
+    globalShortcutDisabled: 'Pauséiert',
+    globalShortcutConflict: 'Ofkierzungskonflikt — eng aner App benotzt dës Kombinatioun schonn.',
+    appUpdatesLabel: 'App-Updates',
+    currentVersionLabel: 'Aktuell Versioun',
+    checkUpdatesBtn: 'No Updates sichen',
+    checkingUpdates: 'Sicht...',
+    upToDateLabel: 'Du hues déi neist Versioun.',
+    updateAvailableLabel: 'Update disponibel',
+    downloadRestartBtn: 'Eroflueden & nei starten',
+    downloadingUpdate: 'Update gëtt erofgelueden...',
+    restartingApp: 'Start nei...',
+    updaterUnconfigured: 'Automatesch Updates sinn an dësem lokale Build deaktivéiert.',
+    updaterCheckError: 'Konnt elo net no Updates sichen.',
+    openReleasesLink: 'GitHub Releases opmaachen',
+    compactModeLabel: 'Kompaktmodus',
+    expandModeLabel: 'Fënster vergréisseren',
+    pinOnTopLabel: 'Uewen fixéieren',
+    pinnedOnTopLabel: 'Fixéiert',
   },
 };
 

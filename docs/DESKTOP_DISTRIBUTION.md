@@ -135,7 +135,37 @@ end
 
 ---
 
-## 4. Triggering a Release
+## 4. Phase 2 Desktop Features & In-App Auto-Updater (`tauri-plugin-updater`)
+
+### Desktop Integrations
+
+- **Global System-Wide Shortcut**: Configured via `tauri-plugin-global-shortcut` (default `CommandOrControl+Shift+P`, with selectable presets in Settings). Pressing the shortcut restores/focuses the main window and opens the Thought Parking Lot across any timer phase. Registration failures (e.g., shortcut already claimed by another OS app) are surfaced in Settings without blocking app startup.
+- **Native macOS Overlay Titlebar**: Configured in `src-tauri/tauri.conf.json` (`titleBarStyle: "Overlay"`, `hiddenTitle: true`, `trafficLightPosition: { x: 16, y: 20 }`, `decorations: true`) with `core:window:allow-start-dragging` in `src-tauri/capabilities/default.json` and `pl-20` traffic-light clearance in the desktop header.
+
+### Updater Signing Setup (Minisign — $0 Across All Platforms)
+
+`tauri-plugin-updater` verifies every downloaded update bundle using Tauri's built-in minisign signature (`.sig` files) and `latest.json` served from GitHub Releases (`https://github.com/rooneypinto/Adaptive-Pomodoro/releases/latest/download/latest.json`).
+
+1. Generate a minisign keypair once locally:
+   ```bash
+   npx tauri signer generate -w ~/.tauri/adaptive-pomodoro.key
+   ```
+2. Add the following GitHub Actions secrets in **Settings → Secrets and variables → Actions**:
+
+   | GitHub Secret | Value |
+   | --- | --- |
+   | `TAURI_SIGNING_PRIVATE_KEY` | Contents of `~/.tauri/adaptive-pomodoro.key` |
+   | `TAURI_SIGNING_PRIVATE_KEY_PASSWORD` | Password used when generating the key (if any) |
+   | `TAURI_SIGNING_PUBLIC_KEY` | Public key string from `~/.tauri/adaptive-pomodoro.key.pub` (alternatively committed to `src-tauri/tauri.conf.json` under `plugins.updater.pubkey`) |
+
+3. **How CI handles signed vs. local/unsigned builds**:
+   - `src-tauri/tauri.conf.json` keeps `bundle.createUpdaterArtifacts: false` and `plugins.updater.pubkey: ""` by default so local `npm run desktop:build` and unsigned draft builds succeed without signing keys. When `pubkey` is empty, the Rust backend leaves `tauri-plugin-updater` uninitialized and `check_for_app_update` returns `status: "unconfigured"`.
+   - In `.github/workflows/release.yml`, when both `TAURI_SIGNING_PRIVATE_KEY` and an effective public key (`TAURI_SIGNING_PUBLIC_KEY` or `plugins.updater.pubkey`) are configured, CI generates a temporary `--config` overlay enabling `bundle.createUpdaterArtifacts: true`, signs updater archives (`.app.tar.gz.sig`, `-setup.exe.sig`, `.AppImage.sig`), and runs `node scripts/generate-updater-manifest.mjs release-artifacts` to normalize artifact filenames and emit `latest.json` alongside `SHA256SUMS.txt` and SLSA attestations.
+   - **Windows ($0 Trust Policy)**: No paid Microsoft OV/EV certificate is required. Initial downloads are verified via `SHA256SUMS.txt`, SLSA attestations, SignPath, or Microsoft Store MSIX, while in-app updates are cryptographically verified by `tauri-plugin-updater` against the minisign `.sig` signature (`installMode: "passive"`).
+
+---
+
+## 5. Triggering a Release
 
 1. Ensure version numbers match across `package.json`, `src-tauri/Cargo.toml`, and `src-tauri/tauri.conf.json`.
 2. Tag and push:
