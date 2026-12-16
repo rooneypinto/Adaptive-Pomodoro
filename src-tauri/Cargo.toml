@@ -1,7 +1,7 @@
 [package]
 name = "adaptive-pomodoro"
 version = "1.3.0"
-description = "Adaptive Pomodoro — Free, privacy-first, multiplatform Flow & Energy Copilot"
+description = "Adaptive Pomodoro — Free, privacy-first, multiplatform Calm Focus & Energy Companion"
 authors = ["Rooney Pinto"]
 license = "MIT"
 edition = "2021"

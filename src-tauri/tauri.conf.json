@@ -14,7 +14,7 @@
     "windows": [
       {
         "label": "main",
-        "title": "Adaptive Pomodoro — Flow Copilot",
+        "title": "Adaptive Pomodoro — Calm Focus Companion",
         "width": 980,
         "height": 740,
         "minWidth": 420,
@@ -46,7 +46,7 @@
       "icons/icon.ico"
     ],
     "category": "Productivity",
-    "shortDescription": "Energy-aware Pomodoro Copilot with silent flow overtime and offline nature audio.",
+    "shortDescription": "Energy-aware Pomodoro Companion with silent flow overtime and offline nature audio.",
     "macOS": {
       "entitlements": "entitlements.plist",
       "minimumSystemVersion": "12.0",

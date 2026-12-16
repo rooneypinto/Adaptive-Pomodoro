@@ -14,10 +14,10 @@ export default defineConfig({
       includeAssets: ['favicon.svg', 'icons/icon.svg', 'icons/icon-192.png', 'icons/icon-512.png'],
       manifest: {
         id: '/',
-        name: 'Adaptive Pomodoro — Flow Copilot',
+        name: 'Adaptive Pomodoro — Calm Focus Companion',
         short_name: 'Adaptive Pomodoro',
         description:
-          'Free, privacy-first Adaptive Pomodoro Copilot with energy check-ins, silent flow overtime, reactive rain audio, and active guided breaks.',
+          'Free, privacy-first Adaptive Pomodoro Companion with energy check-ins, silent flow overtime, reactive rain audio, and active guided breaks.',
         theme_color: '#0b1120',
         background_color: '#0b1120',
         display: 'standalone',
