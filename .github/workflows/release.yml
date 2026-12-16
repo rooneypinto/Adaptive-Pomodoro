@@ -192,6 +192,7 @@ jobs:
           cat SHA256SUMS.txt
 
       - name: Attest build provenance for all release bundles
+        if: github.event.repository.private == false
         uses: actions/attest-build-provenance@v2
         with:
           subject-path: "release-artifacts/*"
