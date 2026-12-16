@@ -1,0 +1,98 @@
+import { Brain, CornerDownLeft, X } from 'lucide-react';
+import { useEffect, useRef, useState } from 'react';
+
+interface ParkingLotModalProps {
+  open: boolean;
+  onClose: () => void;
+  onCapture: (text: string) => void;
+}
+
+export function ParkingLotModal({
+  open,
+  onClose,
+  onCapture,
+}: ParkingLotModalProps) {
+  const [value, setValue] = useState('');
+  const inputRef = useRef<HTMLInputElement | null>(null);
+
+  useEffect(() => {
+    if (open) {
+      setValue('');
+      window.setTimeout(() => inputRef.current?.focus(), 20);
+    }
+  }, [open]);
+
+  useEffect(() => {
+    if (!open) return;
+    const handleKey = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') {
+        onClose();
+      }
+    };
+    window.addEventListener('keydown', handleKey);
+    return () => window.removeEventListener('keydown', handleKey);
+  }, [open, onClose]);
+
+  if (!open) return null;
+
+  const handleSubmit = (e: React.FormEvent) => {
+    e.preventDefault();
+    if (!value.trim()) return;
+    onCapture(value);
+    setValue('');
+    onClose();
+  };
+
+  return (
+    <div
+      className="fixed inset-0 z-50 flex items-start justify-center pt-[18vh] px-4 bg-slate-950/65 backdrop-blur-sm"
+      role="dialog"
+      aria-modal="true"
+      aria-label="Estacionamento Mental"
+      onClick={(e) => {
+        if (e.target === e.currentTarget) onClose();
+      }}
+    >
+      <form
+        onSubmit={handleSubmit}
+        className="w-full max-w-lg rounded-2xl bg-slate-900/95 border border-sky-400/30 shadow-2xl shadow-slate-950/70 p-4 space-y-3"
+      >
+        <div className="flex items-center justify-between text-xs text-slate-400">
+          <span className="inline-flex items-center gap-1.5 text-sky-300 font-medium">
+            <Brain className="w-3.5 h-3.5" />
+            Estacionamento Mental
+          </span>
+          <button
+            type="button"
+            onClick={onClose}
+            aria-label="Fechar"
+            className="p-1 rounded-lg hover:bg-slate-800 text-slate-400 hover:text-slate-200 cursor-pointer"
+          >
+            <X className="w-3.5 h-3.5" />
+          </button>
+        </div>
+
+        <input
+          ref={inputRef}
+          type="text"
+          data-testid="parking-lot-input"
+          value={value}
+          onChange={(e) => setValue(e.target.value)}
+          placeholder="Despeje o pensamento aqui e volte ao flow..."
+          className="w-full bg-slate-950/70 border border-slate-700/60 focus:border-sky-400/60 rounded-xl px-4 py-3 text-sm text-slate-100 placeholder:text-slate-500 focus:outline-none"
+        />
+
+        <div className="flex items-center justify-between text-[11px] text-slate-400">
+          <span>Ele reaparecerá somente na sua próxima pausa.</span>
+          <button
+            type="submit"
+            disabled={!value.trim()}
+            className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-sky-400/20 hover:bg-sky-400/30 disabled:opacity-40 border border-sky-400/40 text-sky-100 font-medium cursor-pointer"
+          >
+            Salvar <CornerDownLeft className="w-3 h-3" />
+          </button>
+        </div>
+      </form>
+    </div>
+  );
+}

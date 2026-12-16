@@ -8,6 +8,7 @@ export interface TimerState {
   phase: TimerPhase;
   energy: EnergyLevel;
   context: ContextTag;
+  intention: string;
   plannedFocusSeconds: number;
   /** Elapsed focus seconds (including both planned & flow overtime) */
   elapsedFocusSeconds: number;
@@ -39,6 +40,7 @@ export type TimerAction =
       context: ContextTag;
       nowMs: number;
       customFocusMinutes?: number;
+      intention?: string;
     }
   | { type: 'TICK'; nowMs: number }
   | { type: 'TOGGLE_PAUSE'; nowMs: number }
@@ -54,6 +56,7 @@ export function createInitialTimerState(defaultContext: ContextTag = 'code'): Ti
     phase: 'IDLE',
     energy: 'medium',
     context: defaultContext,
+    intention: '',
     plannedFocusSeconds: 25 * 60,
     elapsedFocusSeconds: 0,
     flowOvertimeSeconds: 0,
@@ -102,6 +105,7 @@ export function timerReducer(state: TimerState, action: TimerAction): TimerState
         phase: 'FOCUSING',
         energy: action.energy,
         context: action.context,
+        intention: action.intention?.trim() ?? '',
         plannedFocusSeconds: focusSeconds,
         elapsedFocusSeconds: 0,
         flowOvertimeSeconds: 0,
@@ -251,6 +255,7 @@ export function timerReducer(state: TimerState, action: TimerAction): TimerState
         id: action.sessionId,
         categoria: state.context,
         energia_inicial: state.energy,
+        ...(state.intention ? { intencao: state.intention } : {}),
         duracao_planejada: state.plannedFocusSeconds,
         duracao_real: totalFocusSeconds,
         tempo_flow_extra: flowExtra,

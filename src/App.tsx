@@ -1,23 +1,38 @@
-import { History, Sparkles, Volume2, VolumeX } from 'lucide-react';
-import { useState } from 'react';
+import { BatteryCharging, History, Volume2, VolumeX } from 'lucide-react';
+import { useEffect, useMemo, useState } from 'react';
 import { BreakView } from './components/BreakView';
 import { EnergyCheckIn } from './components/EnergyCheckIn';
+import { ParkingLotModal } from './components/ParkingLotModal';
 import { SessionHistoryDrawer } from './components/SessionHistoryDrawer';
 import { TimerDisplay } from './components/TimerDisplay';
+import {
+  getCognitiveBattery,
+  getCopilotSuggestion,
+} from './domain/copilotInsights';
+import { useMiniTimerPiP } from './hooks/useMiniTimerPiP';
+import { useParkingLot } from './hooks/useParkingLot';
 import { usePomodoro } from './hooks/usePomodoro';
 import { useSessionHistory } from './hooks/useSessionHistory';
 
 export function App() {
   const [historyOpen, setHistoryOpen] = useState(false);
+  const [parkingModalOpen, setParkingModalOpen] = useState(false);
 
   const {
     sessions,
-    todayStats,
     recordSession,
     updateSessionFeeling,
     updateSessionBreakDuration,
     clearHistory,
   } = useSessionHistory();
+
+  const {
+    thoughts,
+    pendingCount,
+    addThought,
+    toggleThought,
+    removeThought,
+  } = useParkingLot();
 
   const {
     state,
@@ -31,6 +46,8 @@ export function App() {
     cancelToIdle,
     toggleSound,
     setCustomFocusMinutes,
+    setSoundscape,
+    setSoundscapeVolume,
   } = usePomodoro({
     onSessionCompleted: (session) => {
       void recordSession(session);
@@ -39,6 +56,36 @@ export function App() {
       void updateSessionBreakDuration(sessionId, breakSeconds);
     },
   });
+
+  const { isSupported: pipSupported, isOpen: pipOpen, togglePiP } =
+    useMiniTimerPiP({
+      state,
+      onTogglePause: togglePause,
+      onPrimaryAction:
+        state.phase === 'BREAK' ? finishBreak : finishFocusAndTakeBreak,
+    });
+
+  const battery = useMemo(() => getCognitiveBattery(sessions), [sessions]);
+  const copilotSuggestion = useMemo(
+    () => getCopilotSuggestion(sessions, state.context),
+    [sessions, state.context],
+  );
+
+  // Global Cmd/Ctrl + K hotkey to open Distraction Parking Lot during focus
+  useEffect(() => {
+    const isFocusPhase =
+      state.phase === 'FOCUSING' || state.phase === 'FLOW_OVERTIME';
+    if (!isFocusPhase) return;
+
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') {
+        e.preventDefault();
+        setParkingModalOpen((open) => !open);
+      }
+    };
+    window.addEventListener('keydown', handleKeyDown);
+    return () => window.removeEventListener('keydown', handleKeyDown);
+  }, [state.phase]);
 
   const themeClass =
     state.phase === 'FOCUSING'
@@ -63,22 +110,38 @@ export function App() {
         </div>
 
         <div className="flex items-center gap-2">
-          {todayStats.count > 0 && (
-            <div className="hidden sm:flex items-center gap-2 px-3 py-1.5 rounded-full bg-slate-900/50 border border-slate-700/40 text-xs text-slate-300">
-              <span>Hoje: {todayStats.totalFocusMinutes} min</span>
-              {todayStats.totalFlowMinutes > 0 && (
-                <span className="inline-flex items-center gap-1 text-teal-300">
-                  <Sparkles className="w-3 h-3" />+{todayStats.totalFlowMinutes}m flow
-                </span>
-              )}
-            </div>
-          )}
+          {/* Sustainable Daily Cognitive Battery Pill */}
+          <button
+            type="button"
+            onClick={() => setHistoryOpen(true)}
+            title={`Bateria Cognitiva: ${battery.remainingPercent}% (${battery.label})`}
+            className="hidden sm:inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-slate-900/50 hover:bg-slate-800/60 border border-slate-700/40 text-xs text-slate-300 transition-colors cursor-pointer"
+          >
+            <BatteryCharging
+              className={`w-3.5 h-3.5 ${
+                battery.tone === 'fresh'
+                  ? 'text-teal-300'
+                  : battery.tone === 'balanced'
+                    ? 'text-sky-300'
+                    : 'text-amber-300'
+              }`}
+            />
+            <span className="font-timer">{battery.remainingPercent}%</span>
+          </button>
 
           <button
             type="button"
             onClick={toggleSound}
-            title={prefs.soundEnabled ? 'Silenciar sinais sonoros' : 'Ativar sinais sonoros'}
-            aria-label={prefs.soundEnabled ? 'Silenciar sinais sonoros' : 'Ativar sinais sonoros'}
+            title={
+              prefs.soundEnabled
+                ? 'Silenciar sinais sonoros'
+                : 'Ativar sinais sonoros'
+            }
+            aria-label={
+              prefs.soundEnabled
+                ? 'Silenciar sinais sonoros'
+                : 'Ativar sinais sonoros'
+            }
             className="p-2 rounded-xl text-slate-400 hover:text-slate-100 hover:bg-slate-800/50 transition-colors cursor-pointer"
           >
             {prefs.soundEnabled ? (
@@ -91,11 +154,11 @@ export function App() {
           <button
             type="button"
             onClick={() => setHistoryOpen(true)}
-            aria-label="Abrir histórico de sessões"
+            aria-label="Abrir histórico e mapa cognitivo"
             className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-medium text-slate-300 hover:text-slate-100 bg-slate-900/45 hover:bg-slate-800/60 border border-slate-700/40 transition-colors cursor-pointer"
           >
             <History className="w-3.5 h-3.5" />
-            <span>Histórico</span>
+            <span>Insights</span>
             {sessions.length > 0 && (
               <span className="font-timer text-[11px] px-1.5 py-0.5 rounded-md bg-slate-800 text-slate-300">
                 {sessions.length}
@@ -106,21 +169,35 @@ export function App() {
       </header>
 
       {/* Primary Calm Tech Workspace */}
-      <main className="flex-1 flex items-center justify-center px-5 py-8">
+      <main className="flex-1 flex items-center justify-center px-5 py-6">
         {(state.phase === 'IDLE' || state.phase === 'CHECK_IN') && (
           <EnergyCheckIn
             selectedContext={state.context}
             customFocusMinutes={prefs.customFocusMinutes}
             useCustomForStandard={prefs.useCustomForStandard}
+            soundscape={prefs.soundscape}
+            suggestion={copilotSuggestion}
             onSelectContext={selectContext}
             onSelectCustomMinutes={setCustomFocusMinutes}
-            onStartSession={(energy) => startSession(energy)}
+            onSelectSoundscape={setSoundscape}
+            onStartSession={(energy, options) => startSession(energy, options)}
           />
         )}
 
         {(state.phase === 'FOCUSING' || state.phase === 'FLOW_OVERTIME') && (
           <TimerDisplay
             state={state}
+            soundscape={prefs.soundscape}
+            soundscapeVolume={prefs.soundscapeVolume}
+            parkedCount={pendingCount}
+            pipSupported={pipSupported}
+            pipOpen={pipOpen}
+            onSelectSoundscape={setSoundscape}
+            onChangeVolume={setSoundscapeVolume}
+            onOpenParkingLot={() => setParkingModalOpen(true)}
+            onTogglePiP={() => {
+              void togglePiP();
+            }}
             onTogglePause={togglePause}
             onFinishFocus={finishFocusAndTakeBreak}
             onCancel={cancelToIdle}
@@ -130,6 +207,9 @@ export function App() {
         {state.phase === 'BREAK' && (
           <BreakView
             state={state}
+            parkedThoughts={thoughts}
+            onToggleThought={toggleThought}
+            onRemoveThought={removeThought}
             onTogglePause={togglePause}
             onAdjustBreak={adjustBreak}
             onFinishBreak={finishBreak}
@@ -142,13 +222,20 @@ export function App() {
 
       {/* Subtle Footer */}
       <footer className="w-full max-w-4xl mx-auto px-5 py-4 flex items-center justify-between text-[11px] text-slate-500">
-        <span>Copiloto de Energia &amp; Flow • Local-First</span>
-        <span>Sem alarmes intrusivos</span>
+        <span>Copiloto de Energia &amp; Flow • 100% Local-First</span>
+        <span>Sem vigilância • Sem alarmes intrusivos</span>
       </footer>
+
+      <ParkingLotModal
+        open={parkingModalOpen}
+        onClose={() => setParkingModalOpen(false)}
+        onCapture={addThought}
+      />
 
       <SessionHistoryDrawer
         open={historyOpen}
         sessions={sessions}
+        battery={battery}
         onClose={() => setHistoryOpen(false)}
         onClear={() => {
           void clearHistory();

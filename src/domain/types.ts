@@ -11,11 +11,21 @@ export type TimerPhase =
   | 'FLOW_OVERTIME'
   | 'BREAK';
 
+export type SoundscapeMode = 'off' | 'brown' | 'pink' | 'drone';
+
+export interface ParkedThought {
+  id: string;
+  text: string;
+  done: boolean;
+  createdAt: string;
+}
+
 export interface Session {
   id: string;
   categoria: ContextTag;
   energia_inicial: EnergyLevel;
   energia_final?: PostSessionFeeling;
+  intencao?: string;
   duracao_planejada: number; // seconds
   duracao_real: number;      // seconds (total focused time)
   tempo_flow_extra: number;  // seconds spent in FLOW_OVERTIME
@@ -53,6 +63,8 @@ export interface BreakMission {
 export interface UserPreferences {
   lastContext: ContextTag;
   soundEnabled: boolean;
+  soundscape: SoundscapeMode;
+  soundscapeVolume: number; // 0..1
   customFocusMinutes: number; // used when user customizes Medium/High duration
   useCustomForStandard: boolean;
 }
