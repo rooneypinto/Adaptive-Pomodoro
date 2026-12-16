@@ -95,7 +95,7 @@ export function AppInfoModal({
           )}
 
           <a
-            href="https://github.com/rooneypinto/Pomodoro-Adaptativo"
+            href="https://github.com/rooneypinto/Adaptive-Pomodoro"
             target="_blank"
             rel="noopener noreferrer"
             className="inline-flex items-center gap-1 text-xs text-slate-400 hover:text-slate-200"
