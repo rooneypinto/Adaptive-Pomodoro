@@ -9,8 +9,8 @@
       content="Discover Adaptive Pomodoro: energy-aware focus cycles, silent flow overtime, 12 ergonomic breaks, offline nature audio, 6 languages, and 100% local-first privacy."
     />
     <meta property="og:title" content="About Adaptive Pomodoro — Flow &amp; Energy Copilot" />
-    <meta property="og:image" content="/assets/social-preview.png" />
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta property="og:image" content="./assets/social-preview.png" />
+    <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
     <title>About — Adaptive Pomodoro Flow Copilot</title>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -225,24 +225,49 @@
         color: var(--amber);
         border-color: rgba(252, 211, 77, 0.35);
       }
+      .gallery-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+        gap: 14px;
+      }
       .gallery-card {
         background: var(--surface);
         border: 1px solid var(--border);
-        border-radius: 14px;
-        padding: 10px;
-        overflow: hidden;
+        border-radius: 16px;
+        padding: 14px 12px 12px;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: space-between;
+        backdrop-filter: blur(14px);
       }
       .gallery-card img {
         width: 100%;
+        max-width: 240px;
         height: auto;
-        border-radius: 10px;
+        border-radius: 16px;
         display: block;
+        filter: drop-shadow(0 12px 24px rgba(0, 0, 0, 0.38));
       }
       .gallery-card figcaption {
-        margin-top: 8px;
+        margin-top: 10px;
         font-size: 12px;
         color: var(--muted);
         text-align: center;
+      }
+      .dl-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+        gap: 12px;
+        margin-bottom: 14px;
+      }
+      .dl-btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 6px;
+        margin-top: 10px;
+        width: 100%;
       }
       .install-banner {
         display: flex;
@@ -318,13 +343,13 @@
           >
             GitHub
           </a>
-          <a class="btn btn-primary" href="/" data-i18n="launchApp">Launch App →</a>
+          <a class="btn btn-primary" href="./" data-i18n="launchApp">Launch App →</a>
         </div>
       </header>
 
       <div class="hero-wrap">
         <img
-          src="/assets/hero-banner.svg"
+          src="./assets/hero-banner.svg"
           alt="Adaptive Pomodoro — Energy and Flow Copilot"
           class="hero-img"
         />
@@ -337,8 +362,8 @@
           Free, 100% private, and ready to install in one tap on computers, tablets, and smartphones—with zero accounts and zero ads.
         </p>
         <div style="display: flex; justify-content: center; gap: 10px; flex-wrap: wrap;">
-          <a class="btn btn-primary" href="/" data-i18n="startCta">Start Focusing Now →</a>
-          <a class="btn btn-ghost" href="#install" data-i18n="installNav">Install App</a>
+          <a class="btn btn-primary" href="#install" data-i18n="installNav">Download Desktop App</a>
+          <a class="btn btn-ghost" href="./" data-i18n="startCta">Try in Browser →</a>
         </div>
       </section>
 
@@ -375,21 +400,21 @@
       <!-- Real App Views Gallery -->
       <section class="section">
         <h2 data-i18n="viewsTitle">Inside the App</h2>
-        <div class="grid-2">
+        <div class="gallery-grid">
           <figure class="gallery-card" style="margin: 0;">
-            <img src="/assets/screenshots/view-home-dial.png" alt="Home Dial and Energy Check-in" loading="lazy" />
+            <img src="./assets/screenshots/view-home-dial.png" alt="Home Dial and Energy Check-in" loading="lazy" />
             <figcaption data-i18n="view1Cap">Home Dial &amp; 1-Click Energy Check-in</figcaption>
           </figure>
           <figure class="gallery-card" style="margin: 0;">
-            <img src="/assets/screenshots/view-orbital-focus.png" alt="Peaceful Orbital HUD Focus View" loading="lazy" />
+            <img src="./assets/screenshots/view-orbital-focus.png" alt="Peaceful Orbital HUD Focus View" loading="lazy" />
             <figcaption data-i18n="view2Cap">Peaceful Orbital HUD (Focus Mode)</figcaption>
           </figure>
           <figure class="gallery-card" style="margin: 0;">
-            <img src="/assets/screenshots/view-guided-break.png" alt="Warm Amber Active Guided Break" loading="lazy" />
+            <img src="./assets/screenshots/view-guided-break.png" alt="Warm Amber Active Guided Break" loading="lazy" />
             <figcaption data-i18n="view3Cap">Warm Amber Active Guided Break</figcaption>
           </figure>
           <figure class="gallery-card" style="margin: 0;">
-            <img src="/assets/screenshots/view-audio-panel.png" alt="Offline Nature Audio, Free Radio and Spotify" loading="lazy" />
+            <img src="./assets/screenshots/view-audio-panel.png" alt="Offline Nature Audio, Free Radio and Spotify" loading="lazy" />
             <figcaption data-i18n="view4Cap">Offline Nature Audio, Free Radio &amp; Spotify</figcaption>
           </figure>
         </div>
@@ -433,9 +458,47 @@
         </div>
       </section>
 
-      <!-- Ultra-Simple 1-Tap Installation -->
+      <!-- Standalone Desktop Downloads & Mobile Install -->
       <section id="install" class="section">
-        <h2 data-i18n="installTitle">Install in Seconds (No App Store Needed)</h2>
+        <h2 data-i18n="installTitle">Download Standalone Desktop App (v1.3.0)</h2>
+
+        <div class="dl-grid">
+          <div class="card card-featured">
+            <span class="tag tag-teal">macOS • Universal (6.0 MB)</span>
+            <h3>Apple Silicon &amp; Intel</h3>
+            <p>Native menu bar timer, overlay titlebar, Always-on-Top &amp; global ⌘⇧P Parking Lot.</p>
+            <a
+              class="btn btn-primary dl-btn"
+              href="https://github.com/rooneypinto/Adaptive-Pomodoro/releases/download/v1.3.0/Adaptive.Pomodoro_1.3.0_universal.dmg"
+            >
+              Download macOS .dmg
+            </a>
+          </div>
+
+          <div class="card card-featured">
+            <span class="tag">Windows • 64-bit (2.3 MB)</span>
+            <h3>Windows 10 &amp; 11</h3>
+            <p>Lightweight native installer with system tray timer &amp; Always-on-Top window.</p>
+            <a
+              class="btn btn-primary dl-btn"
+              href="https://github.com/rooneypinto/Adaptive-Pomodoro/releases/download/v1.3.0/Adaptive.Pomodoro_1.3.0_x64-setup.exe"
+            >
+              Download Windows .exe
+            </a>
+          </div>
+
+          <div class="card card-featured">
+            <span class="tag tag-amber">Linux • x86_64 (3.1 MB)</span>
+            <h3>Ubuntu, Debian &amp; Fedora</h3>
+            <p>Native desktop package with system tray integration and zero telemetry.</p>
+            <a
+              class="btn btn-primary dl-btn"
+              href="https://github.com/rooneypinto/Adaptive-Pomodoro/releases/download/v1.3.0/Adaptive.Pomodoro_1.3.0_amd64.deb"
+            >
+              Download Linux .deb
+            </a>
+          </div>
+        </div>
 
         <div id="one-click-install-bar" class="install-banner" style="display: none;">
           <p data-i18n="installReadyMsg">Ready to install directly on this device for offline use.</p>
@@ -446,10 +509,11 @@
 
         <div class="grid-3">
           <div class="card">
-            <span class="tag" data-i18n="instDeskTag">Computer</span>
-            <h3 data-i18n="instDeskTitle">macOS, Windows &amp; Linux</h3>
+            <span class="tag" data-i18n="instDeskTag">All Releases</span>
+            <h3 data-i18n="instDeskTitle">MSI, RPM, AppImage &amp; SHA-256</h3>
             <p data-i18n="instDeskDesc">
-              Click the install icon in your address bar (or "Install app" inside the app) to add it to your Dock or Start Menu. Works offline.
+              Need .msi, .rpm, .AppImage, or SHA256SUMS.txt? Grab any format from the
+              <a href="https://github.com/rooneypinto/Adaptive-Pomodoro/releases/tag/v1.3.0" style="color: var(--teal);">v1.3.0 GitHub Release</a>.
             </p>
           </div>
 
@@ -477,13 +541,13 @@
         <p data-i18n="ctaDesc">
           Your history stays on your device, your hearing is protected with soft cues, and you can start your first cycle in one click.
         </p>
-        <a class="btn btn-primary" href="/" data-i18n="ctaBtn">Open Adaptive Pomodoro →</a>
+        <a class="btn btn-primary" href="./" data-i18n="ctaBtn">Open Adaptive Pomodoro →</a>
       </section>
 
       <footer>
         <span data-i18n="footerBrand">Adaptive Pomodoro — Flow &amp; Energy Copilot (MIT License)</span>
         <span>
-          <a href="/" data-i18n="footerApp">App</a> ·
+          <a href="./" data-i18n="footerApp">App</a> ·
           <a
             href="https://github.com/rooneypinto/Adaptive-Pomodoro/blob/main/docs/SAFETY_AND_ETHICS.md"
             target="_blank"
