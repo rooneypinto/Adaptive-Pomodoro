@@ -2,6 +2,15 @@
 
 All notable changes to **Adaptive Pomodoro** are documented in this file.
 
+## [0.8.0] — 2026-12-16
+### Added
+- **12 Evidence-Based Ergonomic Micro-Break Exercises** across 4 categories, translated into all 6 languages (`EN`, `PT`, `FR`, `ES`, `DE`, `LB`):
+  - **Hands & Wrists:** Wrist & Forearm Release, Prayer Palm Press, Finger Spread & Hand Shakeout.
+  - **Arms & Neck:** Scapular Squeeze & Shoulder Rolls, Interlaced Overhead Reach, Neck & Shoulder Release.
+  - **Stand & Move:** Stand Up & Full-Body Reset, Standing Calf Pumps & Short Walk, Stand Up & Hydrate.
+  - **Eyes & Calm:** Guided Breathing (60s), 20-20-20 Eye Rule, Jaw, Brow & Face Softening.
+- **Smart Non-Repeating Rotation & Category Filter Pills** on the Break screen, plus an interactive countdown guide timer for every stretch and a gentle ergonomic safety note.
+
 ## [0.7.0] — 2026-12-16
 ### Added
 - **Standalone Product Explainer Webpage (`about.html`):** Clean Calm Tech landing page explaining why Adaptive Pomodoro is different from traditional timers and surveillance trackers, highlighting its 6 core daily benefits, privacy/ethics promise, and direct launch CTA (bundled via Vite multi-page build and linked from the app footer).

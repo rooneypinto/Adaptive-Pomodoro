@@ -67,11 +67,21 @@ export interface ContextOption {
   shortHint: string;
 }
 
-export type BreakMissionType = 'breathing' | 'eye_rest' | 'hydration' | 'stretch' | 'posture';
+export type BreakMissionType =
+  | 'breathing'
+  | 'eye_rest'
+  | 'hydration'
+  | 'hands'
+  | 'arms'
+  | 'stand'
+  | 'relax';
+
+export type BreakMissionCategory = 'all' | 'hands' | 'arms' | 'stand' | 'mind';
 
 export interface BreakMission {
   id: string;
   type: BreakMissionType;
+  category: Exclude<BreakMissionCategory, 'all'>;
   title: string;
   description: string;
   durationSeconds: number;
