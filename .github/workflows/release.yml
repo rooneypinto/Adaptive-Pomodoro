@@ -16,7 +16,7 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - platform: macos-14
+          - platform: macos-15
             args: "--target universal-apple-darwin"
             artifact_name: adaptive-pomodoro-macos
             bundle_paths: |
