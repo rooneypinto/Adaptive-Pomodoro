@@ -2,7 +2,7 @@
 
 ## Our Pledge
 
-We pledge to make participation in **Pomodoro Adaptativo** a harassment-free, welcoming, and respectful experience for everyone, regardless of background, identity, language, or experience level.
+We pledge to make participation in **Adaptive Pomodoro** a harassment-free, welcoming, and respectful experience for everyone, regardless of background, identity, language, or experience level.
 
 ## Our Standards
 

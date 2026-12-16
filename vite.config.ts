@@ -1,3 +1,4 @@
+import { resolve } from 'node:path';
 import { defineConfig } from 'vitest/config';
 import react from '@vitejs/plugin-react';
 import tailwindcss from '@tailwindcss/vite';
@@ -12,8 +13,8 @@ export default defineConfig({
       includeAssets: ['favicon.svg', 'icons/icon.svg', 'icons/icon-192.png', 'icons/icon-512.png'],
       manifest: {
         id: '/',
-        name: 'Pomodoro Adaptativo — Flow Copilot',
-        short_name: 'Pomodoro Copilot',
+        name: 'Adaptive Pomodoro — Flow Copilot',
+        short_name: 'Adaptive Pomodoro',
         description:
           'Free, privacy-first Adaptive Pomodoro Copilot with energy check-ins, silent flow overtime, reactive rain audio, and active guided breaks.',
         theme_color: '#0b1120',
@@ -47,6 +48,14 @@ export default defineConfig({
       },
     }),
   ],
+  build: {
+    rollupOptions: {
+      input: {
+        main: resolve(__dirname, 'index.html'),
+        about: resolve(__dirname, 'about.html'),
+      },
+    },
+  },
   test: {
     environment: 'node',
     globals: true,

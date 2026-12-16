@@ -1,8 +1,8 @@
 <p align="center">
-  <img src="./public/assets/hero-banner.svg" alt="Pomodoro Adaptativo — Energy and Flow Copilot" width="100%" />
+  <img src="./public/assets/hero-banner.svg" alt="Adaptive Pomodoro — Energy and Flow Copilot" width="100%" />
 </p>
 
-# Pomodoro Adaptativo — Flow & Energy Copilot
+# Adaptive Pomodoro — Flow & Energy Copilot
 
 > **A free, open-source, privacy-first, multiplatform Adaptive Pomodoro Copilot** that replaces rigid timers and jarring alarms with energy-aware cycles, silent flow overtime, dynamic offline nature soundscapes, free focus radio & Spotify embeds, and active restorative breaks.
 
@@ -50,7 +50,9 @@ Full UI localization with automatic browser language detection and instant top-b
 
 ## Installing on Computer, Tablet & Smartphone
 
-Pomodoro Adaptativo is an **installable offline-first PWA** today, with a clean architecture ready for native desktop (Tauri v2) and mobile store builds (Capacitor) — see [docs/MULTIPLATFORM_ROADMAP.md](./docs/MULTIPLATFORM_ROADMAP.md).
+Adaptive Pomodoro is an **installable offline-first PWA** today, with a clean architecture ready for native desktop (Tauri v2) and mobile store builds (Capacitor) — see [docs/MULTIPLATFORM_ROADMAP.md](./docs/MULTIPLATFORM_ROADMAP.md).
+
+Explore the [Product Overview Webpage](./about.html) (`/about.html` when running locally) for a visual walkthrough of why Adaptive Pomodoro is different.
 
 * **macOS / Windows / Linux (Chrome, Edge, Brave, Arc):** Click **"Install app"** in the top bar (or the install icon in the address bar).
 * **iPhone & iPad (Safari):** Tap **Share → Add to Home Screen**.
