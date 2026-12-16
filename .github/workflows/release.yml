@@ -134,6 +134,11 @@ jobs:
       - name: Build Tauri desktop bundles
         shell: bash
         run: |
+          for var in APPLE_CERTIFICATE APPLE_CERTIFICATE_PASSWORD APPLE_SIGNING_IDENTITY APPLE_API_ISSUER APPLE_API_KEY TAURI_SIGNING_PRIVATE_KEY TAURI_SIGNING_PRIVATE_KEY_PASSWORD TAURI_SIGNING_PUBLIC_KEY; do
+            if [ -z "${!var:-}" ]; then
+              unset "$var"
+            fi
+          done
           if [ -n "${TAURI_UPDATER_CONFIG:-}" ]; then
             npx tauri build ${{ matrix.args }} --config "$TAURI_UPDATER_CONFIG"
           else
