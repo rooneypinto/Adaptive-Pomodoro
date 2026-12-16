@@ -96,3 +96,76 @@
 .animate-gentle-pulse {
   animation: gentle-pulse 4.5s ease-in-out infinite;
 }
+
+/* Peaceful Jarvis Orbital HUD Animations */
+@keyframes orbit-cw {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes orbit-ccw {
+  from {
+    transform: rotate(360deg);
+  }
+  to {
+    transform: rotate(0deg);
+  }
+}
+
+@keyframes hud-breathe {
+  0%, 100% {
+    opacity: 0.35;
+    transform: scale(0.985);
+  }
+  50% {
+    opacity: 0.75;
+    transform: scale(1.015);
+  }
+}
+
+.hud-spin-slow {
+  transform-origin: center;
+  animation: orbit-cw 58s linear infinite;
+}
+
+.hud-spin-reverse {
+  transform-origin: center;
+  animation: orbit-ccw 38s linear infinite;
+}
+
+.hud-spin-inner {
+  transform-origin: center;
+  animation: orbit-cw 26s linear infinite;
+}
+
+.hud-paused {
+  animation-play-state: paused !important;
+}
+
+.hud-breathe {
+  transform-origin: center;
+  animation: hud-breathe 5.5s ease-in-out infinite;
+}
+
+.hud-grid-bg {
+  background-image:
+    radial-gradient(circle at 50% 42%, var(--orb-1), transparent 58%),
+    linear-gradient(to right, rgba(125, 211, 252, 0.03) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(125, 211, 252, 0.03) 1px, transparent 1px),
+    linear-gradient(155deg, var(--bg-from), var(--bg-to));
+  background-size: 100% 100%, 42px 42px, 42px 42px, 100% 100%;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hud-spin-slow,
+  .hud-spin-reverse,
+  .hud-spin-inner,
+  .hud-breathe,
+  .animate-gentle-pulse {
+    animation: none !important;
+  }
+}

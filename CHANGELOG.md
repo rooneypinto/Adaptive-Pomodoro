@@ -2,6 +2,13 @@
 
 All notable changes to **Pomodoro Adaptativo** are documented in this file.
 
+## [0.4.0] — 2026-12-16
+### Added
+- **3 Switchable Layout Modes** persisted locally and translated across all 6 languages:
+  - **Calm:** Minimalist single-ring Calm Tech interface.
+  - **Orbital HUD (Peaceful Jarvis):** Dynamic concentric holographic SVG core with counter-rotating telemetry rings, 60-tick precision dial, subtle grid backdrop, and peaceful cyan / bioluminescent teal / warm amber palettes (with `prefers-reduced-motion` support).
+  - **Zen:** Ultra-minimal distraction-free typography-only focus mode.
+
 ## [0.3.0] — 2026-12-16
 ### Added
 - **3 Reactive Rain Soundscapes** synthesized offline via Web Audio API: *Light Rain* (with delicate droplets), *Heavy Rain* (dual-layer downpour), and *Rain & Distant Thunder*.

@@ -1,8 +1,11 @@
 import {
   BatteryCharging,
+  Circle,
   Download,
   Globe,
   History,
+  Minimize2,
+  Orbit,
   Volume2,
   VolumeX,
 } from 'lucide-react';
@@ -23,6 +26,13 @@ import { usePomodoro } from './hooks/usePomodoro';
 import { useSessionHistory } from './hooks/useSessionHistory';
 import { useI18n } from './i18n/I18nContext';
 import { LOCALE_OPTIONS, type Locale } from './i18n/translations';
+import type { LayoutMode } from './domain/types';
+
+const LAYOUT_MODES: { id: LayoutMode; icon: typeof Circle }[] = [
+  { id: 'calm', icon: Circle },
+  { id: 'jarvis', icon: Orbit },
+  { id: 'zen', icon: Minimize2 },
+];
 
 export function App() {
   const { locale, t, setLocale } = useI18n();
@@ -63,6 +73,7 @@ export function App() {
     setSoundscapeVolume,
     setRadioStation,
     setRadioVolume,
+    setLayoutMode,
   } = usePomodoro({
     onSessionCompleted: (session) => {
       void recordSession(session);
@@ -111,12 +122,22 @@ export function App() {
           ? 'theme-break'
           : 'theme-idle';
 
+  const isZenActive =
+    prefs.layoutMode === 'zen' &&
+    (state.phase === 'FOCUSING' || state.phase === 'FLOW_OVERTIME');
+
   return (
     <div
-      className={`min-h-screen calm-canvas flex flex-col justify-between ${themeClass}`}
+      className={`min-h-screen flex flex-col justify-between ${
+        prefs.layoutMode === 'jarvis' ? 'hud-grid-bg' : 'calm-canvas'
+      } ${themeClass}`}
     >
       {/* Minimalist Top Bar */}
-      <header className="w-full max-w-4xl mx-auto px-5 py-4 flex flex-wrap items-center justify-between gap-2">
+      <header
+        className={`w-full max-w-4xl mx-auto px-5 py-4 flex flex-wrap items-center justify-between gap-2 transition-opacity duration-500 ${
+          isZenActive ? 'opacity-25 hover:opacity-100' : 'opacity-100'
+        }`}
+      >
         <div className="flex items-center gap-2.5">
           <div className="w-2.5 h-2.5 rounded-full bg-[var(--accent)] shadow-[0_0_12px_var(--accent)] transition-colors duration-700" />
           <span className="text-sm font-medium tracking-tight text-slate-200">
@@ -125,6 +146,34 @@ export function App() {
         </div>
 
         <div className="flex items-center gap-1.5 sm:gap-2">
+          {/* 3-Mode Layout Switcher: Calm | Orbital HUD (Peaceful Jarvis) | Zen */}
+          <div
+            role="group"
+            aria-label={t.layoutLabel}
+            className="inline-flex items-center p-0.5 rounded-xl bg-slate-900/55 border border-slate-700/45"
+          >
+            {LAYOUT_MODES.map(({ id, icon: Icon }) => {
+              const active = prefs.layoutMode === id;
+              return (
+                <button
+                  key={id}
+                  type="button"
+                  data-testid={`layout-${id}`}
+                  onClick={() => setLayoutMode(id)}
+                  title={t.layouts[id]}
+                  aria-pressed={active}
+                  className={`inline-flex items-center gap-1 px-2 py-1 rounded-lg text-[11px] font-medium transition-colors cursor-pointer ${
+                    active
+                      ? 'bg-sky-400/20 text-sky-100 border border-sky-400/40'
+                      : 'text-slate-400 hover:text-slate-200 border border-transparent'
+                  }`}
+                >
+                  <Icon className="w-3.5 h-3.5" />
+                  <span className="hidden md:inline">{t.layouts[id]}</span>
+                </button>
+              );
+            })}
+          </div>
           {/* 1-Click Install App Button (Desktop / Android / Tablet PWA) */}
           {canInstall && (
             <button
@@ -232,6 +281,7 @@ export function App() {
         {(state.phase === 'FOCUSING' || state.phase === 'FLOW_OVERTIME') && (
           <TimerDisplay
             state={state}
+            layoutMode={prefs.layoutMode}
             soundscape={prefs.soundscape}
             soundscapeVolume={prefs.soundscapeVolume}
             radioStation={prefs.radioStation}
@@ -257,6 +307,7 @@ export function App() {
         {state.phase === 'BREAK' && (
           <BreakView
             state={state}
+            layoutMode={prefs.layoutMode}
             parkedThoughts={thoughts}
             onToggleThought={toggleThought}
             onRemoveThought={removeThought}
@@ -271,7 +322,11 @@ export function App() {
       </main>
 
       {/* Subtle Footer */}
-      <footer className="w-full max-w-4xl mx-auto px-5 py-4 flex items-center justify-between text-[11px] text-slate-500">
+      <footer
+        className={`w-full max-w-4xl mx-auto px-5 py-4 flex items-center justify-between text-[11px] text-slate-500 transition-opacity duration-500 ${
+          isZenActive ? 'opacity-20 hover:opacity-100' : 'opacity-100'
+        }`}
+      >
         <span>{t.footerLeft}</span>
         <span>{t.footerRight}</span>
       </footer>
