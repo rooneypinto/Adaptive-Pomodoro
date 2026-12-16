@@ -117,61 +117,176 @@ class AmbientAudioEngine {
   }
 
   /**
-   * Synthesizes gentle stereo-panned forest birdsong chirps & melodic warbles.
+   * Synthesizes a dynamic, multi-species forest dawn chorus with stereo depth,
+   * gentle canopy echo, and 4 distinct organic vocalization archetypes:
+   * 1) FM Songbird Trill  2) Two-Tone Forest Whistle  3) Melodic Thrush Phrase  4) Soft Distant Dove
    */
   private scheduleBirdsong(ctx: AudioContext, destination: AudioNode): void {
-    const triggerChirp = () => {
-      if (!this.isPlaying || this.currentMode !== 'birds') return;
+    // Subtle canopy delay for airy natural forest acoustics
+    const delay = ctx.createDelay(0.5);
+    delay.delayTime.setValueAtTime(0.24, ctx.currentTime);
+    const delayGain = ctx.createGain();
+    delayGain.gain.setValueAtTime(0.18, ctx.currentTime);
+    delay.connect(delayGain);
+    delayGain.connect(destination);
+    this.activeNodes.push(delay, delayGain);
 
-      const now = ctx.currentTime;
+    const createVoiceBus = (now: number, distance: number): AudioNode => {
+      const distFilter = ctx.createBiquadFilter();
+      distFilter.type = 'lowpass';
+      // Farther birds have softer high frequencies
+      distFilter.frequency.setValueAtTime(4800 - distance * 2400, now);
+
+      const distGain = ctx.createGain();
+      distGain.gain.setValueAtTime(1 - distance * 0.55, now);
+
       const panner =
         typeof ctx.createStereoPanner === 'function'
           ? ctx.createStereoPanner()
           : null;
       if (panner) {
-        panner.pan.setValueAtTime((Math.random() - 0.5) * 1.4, now);
+        panner.pan.setValueAtTime((Math.random() - 0.5) * 1.65, now);
+        distFilter.connect(distGain);
+        distGain.connect(panner);
         panner.connect(destination);
+        panner.connect(delay);
+      } else {
+        distFilter.connect(distGain);
+        distGain.connect(destination);
+        distGain.connect(delay);
       }
-      const target = panner ?? destination;
+      return distFilter;
+    };
 
-      // Choose 2 to 4 gentle notes per phrase
-      const noteCount = 2 + Math.floor(Math.random() * 3);
-      const baseFreq = 2100 + Math.random() * 1400;
+    const playSongbirdTrill = (now: number, target: AudioNode) => {
+      const carrier = ctx.createOscillator();
+      const lfo = ctx.createOscillator();
+      const lfoGain = ctx.createGain();
+      const gain = ctx.createGain();
+      const dur = 0.28 + Math.random() * 0.22;
+      const base = 2700 + Math.random() * 1100;
+
+      carrier.type = 'sine';
+      carrier.frequency.setValueAtTime(base, now);
+      carrier.frequency.exponentialRampToValueAtTime(base * 1.12, now + dur * 0.6);
+      carrier.frequency.exponentialRampToValueAtTime(base * 0.94, now + dur);
+
+      lfo.type = 'sine';
+      lfo.frequency.setValueAtTime(22 + Math.random() * 14, now);
+      lfoGain.gain.setValueAtTime(140 + Math.random() * 110, now);
+      lfo.connect(lfoGain);
+      lfoGain.connect(carrier.frequency);
+
+      gain.gain.setValueAtTime(0.0001, now);
+      gain.gain.exponentialRampToValueAtTime(0.032, now + 0.04);
+      gain.gain.exponentialRampToValueAtTime(0.0001, now + dur);
+
+      carrier.connect(gain);
+      gain.connect(target);
+      carrier.start(now);
+      lfo.start(now);
+      carrier.stop(now + dur + 0.02);
+      lfo.stop(now + dur + 0.02);
+    };
+
+    const playForestWhistle = (now: number, target: AudioNode) => {
+      const base = 2400 + Math.random() * 900;
+      const notes = [
+        { f0: base * 1.18, f1: base * 1.15, dur: 0.14, gap: 0.07 },
+        { f0: base * 0.92, f1: base * 0.88, dur: 0.22, gap: 0.0 },
+      ];
       let offset = 0;
-
-      for (let i = 0; i < noteCount; i++) {
+      for (const n of notes) {
         const osc = ctx.createOscillator();
         const gain = ctx.createGain();
-        const noteStart = now + offset;
-        const noteDur = 0.08 + Math.random() * 0.09;
-        const startFreq = baseFreq * (0.9 + Math.random() * 0.28);
-        const endFreq = startFreq * (Math.random() > 0.45 ? 1.24 : 0.82);
-
+        const t0 = now + offset;
         osc.type = 'sine';
-        osc.frequency.setValueAtTime(startFreq, noteStart);
-        osc.frequency.exponentialRampToValueAtTime(endFreq, noteStart + noteDur);
-
-        gain.gain.setValueAtTime(0.0001, noteStart);
-        gain.gain.exponentialRampToValueAtTime(
-          0.032 + Math.random() * 0.018,
-          noteStart + noteDur * 0.25,
-        );
-        gain.gain.exponentialRampToValueAtTime(0.0001, noteStart + noteDur);
-
+        osc.frequency.setValueAtTime(n.f0, t0);
+        osc.frequency.exponentialRampToValueAtTime(n.f1, t0 + n.dur);
+        gain.gain.setValueAtTime(0.0001, t0);
+        gain.gain.exponentialRampToValueAtTime(0.034, t0 + 0.025);
+        gain.gain.exponentialRampToValueAtTime(0.0001, t0 + n.dur);
         osc.connect(gain);
         gain.connect(target);
-        osc.start(noteStart);
-        osc.stop(noteStart + noteDur + 0.02);
+        osc.start(t0);
+        osc.stop(t0 + n.dur + 0.02);
+        offset += n.dur + n.gap;
+      }
+    };
 
-        offset += noteDur + 0.05 + Math.random() * 0.07;
+    const playThrushPhrase = (now: number, target: AudioNode) => {
+      const count = 3 + Math.floor(Math.random() * 3);
+      const base = 2050 + Math.random() * 1150;
+      let offset = 0;
+      for (let i = 0; i < count; i++) {
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        const t0 = now + offset;
+        const dur = 0.07 + Math.random() * 0.08;
+        const f0 = base * (0.86 + Math.random() * 0.34);
+        const f1 = f0 * (i % 2 === 0 ? 1.26 : 0.78);
+        osc.type = 'triangle';
+        osc.frequency.setValueAtTime(f0, t0);
+        osc.frequency.exponentialRampToValueAtTime(f1, t0 + dur);
+        gain.gain.setValueAtTime(0.0001, t0);
+        gain.gain.exponentialRampToValueAtTime(0.024, t0 + dur * 0.25);
+        gain.gain.exponentialRampToValueAtTime(0.0001, t0 + dur);
+        osc.connect(gain);
+        gain.connect(target);
+        osc.start(t0);
+        osc.stop(t0 + dur + 0.02);
+        offset += dur + 0.045 + Math.random() * 0.055;
+      }
+    };
+
+    const playDistantDove = (now: number, target: AudioNode) => {
+      const pulses = [0, 0.32, 0.58];
+      const base = 520 + Math.random() * 75;
+      for (const p of pulses) {
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        const t0 = now + p;
+        const dur = p === 0 ? 0.24 : 0.18;
+        osc.type = 'sine';
+        osc.frequency.setValueAtTime(base, t0);
+        osc.frequency.exponentialRampToValueAtTime(base * 0.91, t0 + dur);
+        gain.gain.setValueAtTime(0.0001, t0);
+        gain.gain.exponentialRampToValueAtTime(0.022, t0 + 0.05);
+        gain.gain.exponentialRampToValueAtTime(0.0001, t0 + dur);
+        osc.connect(gain);
+        gain.connect(target);
+        osc.start(t0);
+        osc.stop(t0 + dur + 0.02);
+      }
+    };
+
+    const triggerBird = () => {
+      if (!this.isPlaying || this.currentMode !== 'birds') return;
+      const now = ctx.currentTime;
+      const distance = Math.random() * 0.75; // 0 = near, 0.75 = distant canopy
+      const target = createVoiceBus(now, distance);
+      const roll = Math.random();
+
+      if (roll < 0.30) {
+        playSongbirdTrill(now, target);
+      } else if (roll < 0.58) {
+        playForestWhistle(now, target);
+      } else if (roll < 0.85) {
+        playThrushPhrase(now, target);
+      } else {
+        playDistantDove(now, target);
       }
 
-      const nextMs = 1800 + Math.random() * 4200;
-      const timerId = window.setTimeout(triggerChirp, nextMs);
+      // Organic conversational rhythm: occasional quick reply from another bird
+      const isQuickReply = Math.random() < 0.28;
+      const nextMs = isQuickReply
+        ? 450 + Math.random() * 750
+        : 1600 + Math.random() * 3800;
+      const timerId = window.setTimeout(triggerBird, nextMs);
       this.activeTimers.push(timerId);
     };
 
-    const initial = window.setTimeout(triggerChirp, 600);
+    const initial = window.setTimeout(triggerBird, 450);
     this.activeTimers.push(initial);
   }
 
