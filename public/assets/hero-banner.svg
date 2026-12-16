@@ -89,7 +89,7 @@
         <text x="328" y="19" fill="#fef3c7" text-anchor="middle">6 Languages</text>
 
         <rect x="398" y="0" width="134" height="30" rx="15" fill="rgba(15,23,42,0.52)" stroke="rgba(186,230,253,0.3)" />
-        <text x="465" y="19" fill="#e2e8f0" text-anchor="middle">Installable PWA</text>
+        <text x="465" y="19" fill="#e2e8f0" text-anchor="middle">Desktop &amp; Web</text>
       </g>
     </g>
 
