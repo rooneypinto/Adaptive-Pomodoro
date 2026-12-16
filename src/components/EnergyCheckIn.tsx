@@ -273,7 +273,7 @@ export function EnergyCheckIn({
             <div className="pt-2.5 border-t border-slate-700/40 space-y-2">
               <span className="inline-flex items-center gap-1.5 text-xs text-slate-300">
                 <Radio className="w-3.5 h-3.5 text-teal-300" />
-                {t.freeRadioLabel} (SomaFM):
+                {t.freeRadioLabel}:
               </span>
               <div className="flex flex-wrap items-center gap-1.5">
                 <button

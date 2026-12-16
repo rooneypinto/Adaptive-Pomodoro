@@ -187,6 +187,9 @@ export function usePomodoro({
       if (prefs.soundEnabled) {
         soundEngine.playStartCue();
       }
+      if (prefs.radioStation !== 'off') {
+        radioPlayer.play(prefs.radioStation, prefs.radioVolume);
+      }
       setPrefs((prev) => ({ ...prev, lastContext: contextToUse }));
       const resolvedCustom =
         options?.customMinutesOverride ??
@@ -200,7 +203,14 @@ export function usePomodoro({
         intention: options?.intention,
       });
     },
-    [state.context, prefs.soundEnabled, prefs.useCustomForStandard, prefs.customFocusMinutes],
+    [
+      state.context,
+      prefs.soundEnabled,
+      prefs.useCustomForStandard,
+      prefs.customFocusMinutes,
+      prefs.radioStation,
+      prefs.radioVolume,
+    ],
   );
 
   const togglePause = useCallback(() => {
@@ -257,9 +267,21 @@ export function usePomodoro({
     setPrefs((prev) => ({ ...prev, soundscapeVolume }));
   }, []);
 
-  const setRadioStation = useCallback((radioStation: RadioStationId) => {
-    setPrefs((prev) => ({ ...prev, radioStation }));
-  }, []);
+  const setRadioStation = useCallback(
+    (radioStation: RadioStationId) => {
+      setPrefs((prev) => ({ ...prev, radioStation }));
+      // Trigger playback directly in the click handler to satisfy browser autoplay rules
+      const isFocusActive =
+        (state.phase === 'FOCUSING' || state.phase === 'FLOW_OVERTIME') &&
+        !state.isPaused;
+      if (radioStation === 'off') {
+        radioPlayer.stop();
+      } else if (isFocusActive) {
+        radioPlayer.play(radioStation, prefs.radioVolume);
+      }
+    },
+    [state.phase, state.isPaused, prefs.radioVolume],
+  );
 
   const setRadioVolume = useCallback((radioVolume: number) => {
     setPrefs((prev) => ({ ...prev, radioVolume }));

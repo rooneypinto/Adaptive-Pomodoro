@@ -15,6 +15,7 @@ export type LayoutMode = 'calm' | 'jarvis' | 'zen';
 
 export type SoundscapeMode =
   | 'off'
+  | 'birds'
   | 'rain_light'
   | 'rain_heavy'
   | 'rain_storm'
@@ -24,9 +25,11 @@ export type SoundscapeMode =
 
 export type RadioStationId =
   | 'off'
+  | 'fluxfm_chillhop'
+  | 'france_classique'
   | 'somafm_groovesalad'
   | 'somafm_dronezone'
-  | 'somafm_deepspace';
+  | 'radioparadise_mellow';
 
 export interface ParkedThought {
   id: string;

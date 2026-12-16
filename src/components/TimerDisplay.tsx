@@ -495,7 +495,7 @@ export function TimerDisplay({
           <div className="flex items-center justify-between text-[11px] text-slate-400">
             <span className="inline-flex items-center gap-1.5">
               <Radio className="w-3.5 h-3.5 text-teal-300" />
-              {t.freeRadioLabel} (SomaFM)
+              {t.freeRadioLabel}
             </span>
             <div className="flex items-center gap-2">
               {radioStation !== 'off' && (
@@ -549,6 +549,7 @@ export function TimerDisplay({
                   key={st.id}
                   type="button"
                   data-testid={`radio-${st.id}`}
+                  title={`${st.provider} — ${st.genre}`}
                   onClick={() => onSelectRadioStation(st.id)}
                   className={`px-2 py-1 rounded-lg text-[11px] font-medium transition-colors cursor-pointer ${
                     active
