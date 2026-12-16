@@ -1,0 +1,140 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 380" width="1200" height="380" role="img" aria-label="Pomodoro Adaptativo — Energy and Flow Copilot">
+  <defs>
+    <linearGradient id="canvasBg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#121e30" />
+      <stop offset="55%" stop-color="#152a3d" />
+      <stop offset="100%" stop-color="#163238" />
+    </linearGradient>
+
+    <radialGradient id="mistSky" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#7dd3fc" stop-opacity="0.24" />
+      <stop offset="100%" stop-color="#7dd3fc" stop-opacity="0" />
+    </radialGradient>
+
+    <radialGradient id="mistSage" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#5eead4" stop-opacity="0.22" />
+      <stop offset="100%" stop-color="#5eead4" stop-opacity="0" />
+    </radialGradient>
+
+    <radialGradient id="mistWarm" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#fde68a" stop-opacity="0.14" />
+      <stop offset="100%" stop-color="#fde68a" stop-opacity="0" />
+    </radialGradient>
+
+    <linearGradient id="ringGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#7dd3fc" />
+      <stop offset="100%" stop-color="#5eead4" />
+    </linearGradient>
+
+    <clipPath id="roundedFrame">
+      <rect width="1200" height="380" rx="24" />
+    </clipPath>
+  </defs>
+
+  <g clip-path="url(#roundedFrame)">
+    <!-- Base Calm Gradient -->
+    <rect width="1200" height="380" fill="url(#canvasBg)" />
+
+    <!-- Subtle Coordinate Grid -->
+    <g stroke="rgba(186,230,253,0.045)" stroke-width="1">
+      <path d="M0 95 H1200 M0 190 H1200 M0 285 H1200" />
+      <path d="M200 0 V380 M400 0 V380 M600 0 V380 M800 0 V380 M1000 0 V380" />
+    </g>
+
+    <!-- Drifting Relaxed Mist Orbs (SMIL animated for GitHub & browser compatibility) -->
+    <circle cx="240" cy="95" r="240" fill="url(#mistSky)">
+      <animate attributeName="cx" values="220;290;220" dur="18s" repeatCount="indefinite" />
+      <animate attributeName="cy" values="90;125;90" dur="14s" repeatCount="indefinite" />
+    </circle>
+
+    <circle cx="940" cy="210" r="260" fill="url(#mistSage)">
+      <animate attributeName="cx" values="950;890;950" dur="22s" repeatCount="indefinite" />
+      <animate attributeName="cy" values="200;165;200" dur="16s" repeatCount="indefinite" />
+    </circle>
+
+    <circle cx="620" cy="310" r="210" fill="url(#mistWarm)">
+      <animate attributeName="cx" values="600;660;600" dur="20s" repeatCount="indefinite" />
+    </circle>
+
+    <!-- Soft Horizon Waves -->
+    <path d="M0,310 C280,255 560,350 860,290 C1020,258 1120,285 1200,270 L1200,380 L0,380 Z" fill="rgba(125,211,252,0.06)" />
+    <path d="M0,335 C340,295 660,365 980,315 C1090,298 1155,315 1200,305 L1200,380 L0,380 Z" fill="rgba(94,234,212,0.06)" />
+
+    <!-- Left Typography & Feature Pills -->
+    <g transform="translate(80, 92)">
+      <circle cx="6" cy="6" r="5" fill="#5eead4">
+        <animate attributeName="opacity" values="0.6;1;0.6" dur="4s" repeatCount="indefinite" />
+      </circle>
+      <text x="22" y="10" fill="#7dd3fc" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="13" font-weight="600" letter-spacing="3">
+        CALM TECH • LOCAL-FIRST
+      </text>
+
+      <text x="0" y="68" fill="#f1f5f9" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="48" font-weight="300" letter-spacing="-1">
+        Pomodoro Adaptativo
+      </text>
+
+      <text x="0" y="108" fill="#cbd5e1" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="19" font-weight="400">
+        Energy-aware cycles, silent flow overtime &amp; restorative breaks.
+      </text>
+
+      <!-- Subtle Pills -->
+      <g transform="translate(0, 142)" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="12" font-weight="500">
+        <rect x="0" y="0" width="114" height="30" rx="15" fill="rgba(15,23,42,0.52)" stroke="rgba(125,211,252,0.35)" />
+        <text x="57" y="19" fill="#e0f2fe" text-anchor="middle">Silent Flow</text>
+
+        <rect x="126" y="0" width="132" height="30" rx="15" fill="rgba(15,23,42,0.52)" stroke="rgba(94,234,212,0.35)" />
+        <text x="192" y="19" fill="#ccfbf1" text-anchor="middle">Offline Nature</text>
+
+        <rect x="270" y="0" width="116" height="30" rx="15" fill="rgba(15,23,42,0.52)" stroke="rgba(253,230,138,0.35)" />
+        <text x="328" y="19" fill="#fef3c7" text-anchor="middle">6 Languages</text>
+
+        <rect x="398" y="0" width="134" height="30" rx="15" fill="rgba(15,23,42,0.52)" stroke="rgba(186,230,253,0.3)" />
+        <text x="465" y="19" fill="#e2e8f0" text-anchor="middle">Installable PWA</text>
+      </g>
+    </g>
+
+    <!-- Right Animated Peaceful Jarvis Orbital Core -->
+    <g transform="translate(955, 190)">
+      <!-- Breathing Aura -->
+      <circle r="118" fill="rgba(94,234,212,0.09)">
+        <animate attributeName="r" values="112;124;112" dur="5.5s" repeatCount="indefinite" />
+        <animate attributeName="opacity" values="0.5;0.9;0.5" dur="5.5s" repeatCount="indefinite" />
+      </circle>
+
+      <!-- Outer Rotating Dashed Ring (CW) -->
+      <g>
+        <animateTransform attributeName="transform" type="rotate" from="0 0 0" to="360 0 0" dur="50s" repeatCount="indefinite" />
+        <circle r="126" fill="none" stroke="rgba(125,211,252,0.28)" stroke-width="1.5" stroke-dasharray="3 9" />
+      </g>
+
+      <!-- Counter-Rotating Segmented Telemetry Arc (CCW) -->
+      <g>
+        <animateTransform attributeName="transform" type="rotate" from="360 0 0" to="0 0 0" dur="34s" repeatCount="indefinite" />
+        <circle r="108" fill="none" stroke="rgba(94,234,212,0.42)" stroke-width="2" stroke-dasharray="62 36 22 34 86 44" stroke-linecap="round" />
+        <circle cx="0" cy="-108" r="3.2" fill="#7dd3fc" />
+        <circle cx="0" cy="108" r="2.5" fill="#5eead4" />
+      </g>
+
+      <!-- Core Progress Ring -->
+      <circle r="88" fill="none" stroke="rgba(148,163,184,0.16)" stroke-width="4.5" />
+      <circle r="88" fill="none" stroke="url(#ringGrad)" stroke-width="4.5" stroke-linecap="round" stroke-dasharray="440 553" transform="rotate(-90)" />
+
+      <!-- Inner Delicate Ring -->
+      <circle r="72" fill="none" stroke="rgba(186,230,253,0.18)" stroke-width="1" stroke-dasharray="4 8" />
+
+      <!-- Center Readout -->
+      <text x="0" y="-22" fill="#94a3b8" font-family="Inter, -apple-system, sans-serif" font-size="10" font-weight="500" letter-spacing="2.2" text-anchor="middle">
+        FLOW OVERTIME
+      </text>
+      <text x="0" y="14" fill="#99f6e4" font-family="'JetBrains Mono', ui-monospace, monospace" font-size="34" font-weight="300" text-anchor="middle">
+        +04:12
+      </text>
+      <text x="0" y="38" fill="#cbd5e1" font-family="'JetBrains Mono', ui-monospace, monospace" font-size="10" opacity="0.8" text-anchor="middle">
+        5:1 BREAK • 6 MIN
+      </text>
+    </g>
+
+    <!-- Subtle Frame Border -->
+    <rect x="0.5" y="0.5" width="1199" height="379" rx="23.5" fill="none" stroke="rgba(186,230,253,0.14)" />
+  </g>
+</svg>

@@ -22,56 +22,98 @@
   font-variant-numeric: tabular-nums;
 }
 
-/* Calm Tech Adaptive State Themes */
+/* Calm Tech Adaptive State Themes — Relaxed, uplifting, low-saturation */
 .theme-idle {
-  --bg-from: #0b1120;
-  --bg-to: #11192c;
-  --orb-1: rgba(56, 189, 248, 0.10);
-  --orb-2: rgba(99, 102, 241, 0.08);
-  --accent: #38bdf8;
-  --accent-soft: rgba(56, 189, 248, 0.14);
-  --surface: rgba(15, 23, 42, 0.62);
-  --border: rgba(148, 163, 184, 0.15);
+  --bg-from: #121e30;
+  --bg-to: #192a3e;
+  --orb-1: rgba(125, 211, 252, 0.16);
+  --orb-2: rgba(167, 243, 208, 0.12);
+  --orb-3: rgba(254, 243, 199, 0.08);
+  --accent: #7dd3fc;
+  --accent-soft: rgba(125, 211, 252, 0.15);
+  --surface: rgba(20, 33, 52, 0.56);
+  --border: rgba(186, 230, 253, 0.16);
 }
 
 .theme-focusing {
-  --bg-from: #09131f;
-  --bg-to: #0f2133;
-  --orb-1: rgba(56, 189, 248, 0.14);
-  --orb-2: rgba(14, 165, 233, 0.08);
+  --bg-from: #102132;
+  --bg-to: #162e42;
+  --orb-1: rgba(125, 211, 252, 0.18);
+  --orb-2: rgba(153, 246, 228, 0.12);
+  --orb-3: rgba(224, 242, 254, 0.07);
   --accent: #7dd3fc;
-  --accent-soft: rgba(125, 211, 252, 0.14);
-  --surface: rgba(12, 26, 42, 0.68);
-  --border: rgba(125, 211, 252, 0.18);
+  --accent-soft: rgba(125, 211, 252, 0.16);
+  --surface: rgba(16, 35, 54, 0.58);
+  --border: rgba(125, 211, 252, 0.20);
 }
 
 .theme-flow {
-  --bg-from: #08181a;
-  --bg-to: #0d2629;
-  --orb-1: rgba(45, 212, 191, 0.16);
-  --orb-2: rgba(16, 185, 129, 0.10);
+  --bg-from: #10272a;
+  --bg-to: #17373a;
+  --orb-1: rgba(94, 234, 212, 0.19);
+  --orb-2: rgba(167, 243, 208, 0.14);
+  --orb-3: rgba(186, 230, 253, 0.08);
   --accent: #5eead4;
-  --accent-soft: rgba(94, 234, 212, 0.15);
-  --surface: rgba(11, 32, 35, 0.68);
-  --border: rgba(94, 234, 212, 0.22);
+  --accent-soft: rgba(94, 234, 212, 0.16);
+  --surface: rgba(15, 41, 44, 0.58);
+  --border: rgba(94, 234, 212, 0.24);
 }
 
 .theme-break {
-  --bg-from: #1b130c;
-  --bg-to: #2a1c10;
-  --orb-1: rgba(251, 191, 36, 0.15);
-  --orb-2: rgba(245, 158, 11, 0.09);
+  --bg-from: #271e16;
+  --bg-to: #34271b;
+  --orb-1: rgba(253, 224, 155, 0.18);
+  --orb-2: rgba(253, 186, 116, 0.13);
+  --orb-3: rgba(254, 249, 195, 0.08);
   --accent: #fcd34d;
-  --accent-soft: rgba(252, 211, 77, 0.15);
-  --surface: rgba(38, 26, 16, 0.68);
-  --border: rgba(252, 211, 77, 0.20);
+  --accent-soft: rgba(252, 211, 77, 0.16);
+  --surface: rgba(45, 33, 22, 0.58);
+  --border: rgba(252, 211, 77, 0.22);
 }
 
 .calm-canvas {
-  background: radial-gradient(circle at 20% 20%, var(--orb-1), transparent 45%),
-    radial-gradient(circle at 80% 80%, var(--orb-2), transparent 50%),
-    linear-gradient(155deg, var(--bg-from), var(--bg-to));
+  background: linear-gradient(155deg, var(--bg-from), var(--bg-to));
   transition: background 900ms ease, color 600ms ease;
+}
+
+/* Living Ambient Mist Drift Animations */
+@keyframes mist-drift-a {
+  0%, 100% {
+    transform: translate3d(-4%, -3%, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(6%, 5%, 0) scale(1.08);
+  }
+}
+
+@keyframes mist-drift-b {
+  0%, 100% {
+    transform: translate3d(5%, 4%, 0) scale(1.04);
+  }
+  50% {
+    transform: translate3d(-6%, -5%, 0) scale(0.95);
+  }
+}
+
+@keyframes mist-drift-c {
+  0%, 100% {
+    transform: translate3d(0%, 3%, 0) scale(0.96);
+  }
+  50% {
+    transform: translate3d(4%, -6%, 0) scale(1.07);
+  }
+}
+
+.animate-mist-a {
+  animation: mist-drift-a 26s ease-in-out infinite;
+}
+
+.animate-mist-b {
+  animation: mist-drift-b 34s ease-in-out infinite;
+}
+
+.animate-mist-c {
+  animation: mist-drift-c 30s ease-in-out infinite;
 }
 
 .calm-card {
@@ -165,7 +207,10 @@
   .hud-spin-reverse,
   .hud-spin-inner,
   .hud-breathe,
-  .animate-gentle-pulse {
+  .animate-gentle-pulse,
+  .animate-mist-a,
+  .animate-mist-b,
+  .animate-mist-c {
     animation: none !important;
   }
 }

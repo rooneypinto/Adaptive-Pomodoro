@@ -11,6 +11,7 @@ import {
 } from 'lucide-react';
 import { useEffect, useMemo, useState } from 'react';
 import { BreakView } from './components/BreakView';
+import { DynamicBackground } from './components/DynamicBackground';
 import { EnergyCheckIn } from './components/EnergyCheckIn';
 import { ParkingLotModal } from './components/ParkingLotModal';
 import { SessionHistoryDrawer } from './components/SessionHistoryDrawer';
@@ -128,10 +129,13 @@ export function App() {
 
   return (
     <div
-      className={`min-h-screen flex flex-col justify-between ${
-        prefs.layoutMode === 'jarvis' ? 'hud-grid-bg' : 'calm-canvas'
-      } ${themeClass}`}
+      className={`relative isolate min-h-screen flex flex-col justify-between calm-canvas ${themeClass}`}
     >
+      <DynamicBackground
+        layoutMode={prefs.layoutMode}
+        isPaused={state.isPaused}
+      />
+
       {/* Minimalist Top Bar */}
       <header
         className={`w-full max-w-4xl mx-auto px-5 py-4 flex flex-wrap items-center justify-between gap-2 transition-opacity duration-500 ${
@@ -139,8 +143,34 @@ export function App() {
         }`}
       >
         <div className="flex items-center gap-2.5">
-          <div className="w-2.5 h-2.5 rounded-full bg-[var(--accent)] shadow-[0_0_12px_var(--accent)] transition-colors duration-700" />
-          <span className="text-sm font-medium tracking-tight text-slate-200">
+          {/* Dynamic mini orbital brand emblem */}
+          <svg
+            width="22"
+            height="22"
+            viewBox="0 0 24 24"
+            aria-hidden="true"
+            className="shrink-0"
+          >
+            <circle
+              cx="12"
+              cy="12"
+              r="9.5"
+              fill="none"
+              stroke="var(--accent)"
+              strokeOpacity="0.45"
+              strokeWidth="1.4"
+              strokeDasharray="16 8 6 8"
+              className={`hud-spin-slow ${state.isPaused ? 'hud-paused' : ''}`}
+            />
+            <circle
+              cx="12"
+              cy="12"
+              r="3.2"
+              fill="var(--accent)"
+              className="animate-gentle-pulse"
+            />
+          </svg>
+          <span className="text-sm font-medium tracking-tight text-slate-100">
             {t.appName}
           </span>
         </div>

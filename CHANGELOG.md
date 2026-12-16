@@ -2,6 +2,11 @@
 
 All notable changes to **Pomodoro Adaptativo** are documented in this file.
 
+## [0.6.0] — 2026-12-16
+### Added
+- **Living Ambient Mist Dynamic Background:** GPU-accelerated, slow-drifting low-saturation light clouds and soft horizon waves in relaxed, uplifting palettes (morning sky mist, coastal focus, eucalyptus flow, sunlit sand break) with `prefers-reduced-motion` compliance.
+- **Animated SVG Hero Banner & Brand Emblem:** Added `public/assets/hero-banner.svg` with SMIL-animated drifting mist and orbiting Peaceful Jarvis core for both the GitHub `README.md` and website OpenGraph metadata, plus a live mini-orbital emblem in the app header.
+
 ## [0.5.0] — 2026-12-16
 ### Added
 - **Dynamic Multi-Species Forest Birdsong:** Upgraded `birds` synthesis to 4 organic vocalization archetypes (FM songbird trill, two-tone forest whistle, melodic thrush phrase, distant dove) with stereo distance filtering and subtle canopy echo.

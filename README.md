@@ -1,3 +1,7 @@
+<p align="center">
+  <img src="./public/assets/hero-banner.svg" alt="Pomodoro Adaptativo — Energy and Flow Copilot" width="100%" />
+</p>
+
 # Pomodoro Adaptativo — Flow & Energy Copilot
 
 > **A free, open-source, privacy-first, multiplatform Adaptive Pomodoro Copilot** that replaces rigid timers and jarring alarms with energy-aware cycles, silent flow overtime, dynamic offline nature soundscapes, free focus radio & Spotify embeds, and active restorative breaks.
@@ -93,6 +97,7 @@ npm run build
 │   ├── SAFETY_AND_ETHICS.md       # Hearing safety, music licensing & privacy ethics
 │   └── ci.yml.template            # GitHub Actions CI workflow template
 ├── public/
+│   ├── assets/hero-banner.svg     # Animated SVG hero banner (README & OpenGraph)
 │   ├── favicon.svg
 │   └── icons/                     # 192px, 512px & SVG multiplatform app icons
 ├── src/
