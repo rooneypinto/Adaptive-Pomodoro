@@ -6,8 +6,8 @@
 
 > **A free, open-source, privacy-first, multiplatform Adaptive Pomodoro Copilot** that replaces rigid timers and jarring alarms with energy-aware cycles, silent flow overtime, dynamic offline nature soundscapes, free focus radio & Spotify embeds, and active restorative breaks.
 
-[![Release](https://img.shields.io/github/v/release/rooneypinto/Adaptive-Pomodoro?display_name=tag&color=10b981)](https://github.com/rooneypinto/Adaptive-Pomodoro/releases)
-[![PWA Ready](https://img.shields.io/badge/PWA-Installable-5eead4.svg)](#installing-on-computer-tablet--smartphone)
+[![Release v1.3.0](https://img.shields.io/badge/Release-v1.3.0-10b981.svg)](https://github.com/rooneypinto/Adaptive-Pomodoro/releases/latest)
+[![Desktop App](https://img.shields.io/badge/Desktop_App-macOS_%7C_Win_%7C_Linux-5eead4.svg)](#installing-on-computer-tablet--smartphone)
 [![Languages: 6](https://img.shields.io/badge/Languages-PT%20%7C%20EN%20%7C%20FR%20%7C%20ES%20%7C%20DE%20%7C%20LB-a78bfa.svg)](#multilingual-support)
 [![Local-First](https://img.shields.io/badge/Privacy-100%25%20Local--First-34d399.svg)](./docs/SAFETY_AND_ETHICS.md)
 [![Node.js >= 20](https://img.shields.io/badge/node-%3E%3D20-339933?logo=node.js&logoColor=white)](./package.json)
@@ -68,20 +68,21 @@ Full UI localization with automatic browser language detection and instant top-b
 
 ### Standalone Desktop App (Recommended — macOS, Windows, Linux)
 
-Download the latest native standalone installer (~10 MB, built with **Tauri v2**, zero browser chrome) from [**GitHub Releases**](https://github.com/rooneypinto/Adaptive-Pomodoro/releases/latest):
+Download the latest native standalone installer (~6 MB on macOS, ~2.3 MB on Windows, built with **Tauri v2**, zero browser chrome):
 
-* **macOS (Apple Silicon & Intel):** Download the universal `.dmg`, drag **Adaptive Pomodoro** into **Applications**.
-  * *First-launch note for open-source macOS builds:* Because this free open-source project is built transparently on GitHub Actions without a paid Apple Developer certificate yet, macOS Gatekeeper may prompt once on first open. Open **System Settings → Privacy & Security → Open Anyway**, or run:
+| Platform | Direct Download (v1.3.0) | Size |
+| :--- | :--- | :---: |
+| **macOS** *(Apple Silicon & Intel)* | [**Download Universal `.dmg`**](https://github.com/rooneypinto/Adaptive-Pomodoro/releases/download/v1.3.0/Adaptive.Pomodoro_1.3.0_universal.dmg) | 6.0 MB |
+| **Windows** *(64-bit)* | [**Download `.exe` Installer**](https://github.com/rooneypinto/Adaptive-Pomodoro/releases/download/v1.3.0/Adaptive.Pomodoro_1.3.0_x64-setup.exe) · [`.msi`](https://github.com/rooneypinto/Adaptive-Pomodoro/releases/download/v1.3.0/Adaptive.Pomodoro_1.3.0_x64_en-US.msi) | 2.3 MB |
+| **Linux** *(x86\_64)* | [**Download `.deb`**](https://github.com/rooneypinto/Adaptive-Pomodoro/releases/download/v1.3.0/Adaptive.Pomodoro_1.3.0_amd64.deb) · [`.rpm`](https://github.com/rooneypinto/Adaptive-Pomodoro/releases/download/v1.3.0/Adaptive.Pomodoro-1.3.0-1.x86_64.rpm) · [`.AppImage`](https://github.com/rooneypinto/Adaptive-Pomodoro/releases/download/v1.3.0/Adaptive.Pomodoro_1.3.0_amd64.AppImage) | 3.1 MB |
+| **Verification** | [**`SHA256SUMS.txt`**](https://github.com/rooneypinto/Adaptive-Pomodoro/releases/download/v1.3.0/SHA256SUMS.txt) · [All Releases](https://github.com/rooneypinto/Adaptive-Pomodoro/releases/latest) | — |
+
+* **macOS Install:** Open the downloaded `.dmg` and drag **Adaptive Pomodoro** into **Applications**.
+  * *First-launch note:* Because this free open-source build is not yet signed with a paid Apple Developer Program certificate, macOS Gatekeeper may prompt once on first open. Go to **System Settings → Privacy & Security → Open Anyway**, or run:
     ```bash
     xattr -dr com.apple.quarantine "/Applications/Adaptive Pomodoro.app"
     ```
-* **Windows:** Download the `.exe` (NSIS) or `.msi` installer.
-* **Linux:** Download the `.AppImage` or `.deb` package.
-
-**Verify any download (zero-trust supply-chain proof):** Every release is built reproducibly on GitHub-hosted runners with `SHA256SUMS.txt` and **SLSA Build Provenance Attestations**:
-```bash
-gh attestation verify <downloaded-file> --repo rooneypinto/Adaptive-Pomodoro
-```
+* **Windows / Linux Install:** Run the downloaded `.exe` / `.msi` / `.deb` / `.AppImage` directly.
 
 ### Web & Mobile (Offline-First PWA)
 
