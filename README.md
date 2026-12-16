@@ -6,10 +6,14 @@
 
 > **A free, open-source, privacy-first, multiplatform Adaptive Pomodoro Copilot** that replaces rigid timers and jarring alarms with energy-aware cycles, silent flow overtime, dynamic offline nature soundscapes, free focus radio & Spotify embeds, and active restorative breaks.
 
-[![License: MIT](https://img.shields.io/badge/License-MIT-38bdf8.svg)](./LICENSE)
+[![Release](https://img.shields.io/github/v/release/rooneypinto/Adaptive-Pomodoro?display_name=tag&color=10b981)](https://github.com/rooneypinto/Adaptive-Pomodoro/releases)
 [![PWA Ready](https://img.shields.io/badge/PWA-Installable-5eead4.svg)](#installing-on-computer-tablet--smartphone)
 [![Languages: 6](https://img.shields.io/badge/Languages-PT%20%7C%20EN%20%7C%20FR%20%7C%20ES%20%7C%20DE%20%7C%20LB-a78bfa.svg)](#multilingual-support)
 [![Local-First](https://img.shields.io/badge/Privacy-100%25%20Local--First-34d399.svg)](./docs/SAFETY_AND_ETHICS.md)
+[![Node.js >= 20](https://img.shields.io/badge/node-%3E%3D20-339933?logo=node.js&logoColor=white)](./package.json)
+[![License: MIT](https://img.shields.io/badge/License-MIT-38bdf8.svg)](./LICENSE)
+
+> *Made using Google Antigravity agents, supervised by [Rooney Pinto](https://github.com/rooneypinto).*
 
 ---
 
@@ -109,9 +113,14 @@ See [docs/MULTIPLATFORM_ROADMAP.md](./docs/MULTIPLATFORM_ROADMAP.md) and [docs/r
 │   ├── SAFETY_AND_ETHICS.md       # Hearing safety, music licensing & privacy ethics
 │   └── ci.yml.template            # GitHub Actions CI workflow template
 ├── public/
-│   ├── assets/hero-banner.svg     # Animated SVG hero banner (README & OpenGraph)
+│   ├── assets/
+│   │   ├── hero-banner.svg        # Animated SVG hero banner (README)
+│   │   └── social-preview.png     # 1280x640 PNG OpenGraph & social card
 │   ├── favicon.svg
 │   └── icons/                     # 192px, 512px & SVG multiplatform app icons
+├── src-tauri/                     # Native Desktop App (Tauri v2: macOS, Win, Linux)
+├── capacitor.config.ts            # Native Mobile/Tablet config (Capacitor: iOS, Android)
+├── ROADMAP.md                     # Product & multiplatform roadmap
 ├── src/
 │   ├── domain/                    # Pure TypeScript state machine, rules & insights
 │   ├── i18n/                      # 6-language typed dictionary (PT, EN, FR, ES, DE, LB)
