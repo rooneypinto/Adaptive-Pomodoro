@@ -4,12 +4,14 @@ import {
   Download,
   Globe,
   History,
+  Info,
   Minimize2,
   Orbit,
   Volume2,
   VolumeX,
 } from 'lucide-react';
 import { useEffect, useMemo, useState } from 'react';
+import { AppInfoModal } from './components/AppInfoModal';
 import { BreakView } from './components/BreakView';
 import { DynamicBackground } from './components/DynamicBackground';
 import { EnergyCheckIn } from './components/EnergyCheckIn';
@@ -39,6 +41,7 @@ export function App() {
   const { locale, t, setLocale } = useI18n();
   const [historyOpen, setHistoryOpen] = useState(false);
   const [parkingModalOpen, setParkingModalOpen] = useState(false);
+  const [infoModalOpen, setInfoModalOpen] = useState(false);
   const { canInstall, promptInstall } = useInstallPrompt();
 
   const {
@@ -243,6 +246,16 @@ export function App() {
           {/* Sustainable Daily Cognitive Battery Pill */}
           <button
             type="button"
+            onClick={() => setInfoModalOpen(true)}
+            title="About & Install"
+            aria-label="About and install"
+            className="p-2 rounded-xl text-slate-400 hover:text-slate-100 hover:bg-slate-800/50 transition-colors cursor-pointer"
+          >
+            <Info className="w-4 h-4" />
+          </button>
+
+          <button
+            type="button"
             onClick={() => setHistoryOpen(true)}
             title={`${t.batteryTitle}: ${battery.remainingPercent}%`}
             className="hidden sm:inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl bg-slate-900/50 hover:bg-slate-800/60 border border-slate-700/40 text-xs text-slate-300 transition-colors cursor-pointer"
@@ -271,6 +284,16 @@ export function App() {
             ) : (
               <VolumeX className="w-4 h-4" />
             )}
+          </button>
+
+          <button
+            type="button"
+            onClick={() => setInfoModalOpen(true)}
+            title="About & Install"
+            aria-label="About and install"
+            className="p-2 rounded-xl text-slate-400 hover:text-slate-100 hover:bg-slate-800/50 transition-colors cursor-pointer"
+          >
+            <Info className="w-4 h-4" />
           </button>
 
           <button
@@ -351,23 +374,24 @@ export function App() {
         )}
       </main>
 
-      {/* Subtle Footer */}
+      {/* Minimal App Status Bar */}
       <footer
-        className={`w-full max-w-4xl mx-auto px-5 py-4 flex items-center justify-between text-[11px] text-slate-400/80 transition-opacity duration-500 ${
+        className={`w-full max-w-4xl mx-auto px-5 py-3 flex items-center justify-between text-[11px] text-slate-400/75 transition-opacity duration-500 ${
           isZenActive ? 'opacity-20 hover:opacity-100' : 'opacity-100'
         }`}
       >
         <span>{t.footerLeft}</span>
-        <div className="flex items-center gap-3">
-          <span className="hidden sm:inline">{t.footerRight}</span>
-          <a
-            href="/about.html"
-            className="text-sky-300/85 hover:text-sky-200 underline-offset-2 hover:underline"
-          >
-            About
-          </a>
-        </div>
+        <span className="hidden sm:inline">{t.footerRight}</span>
       </footer>
+
+      <AppInfoModal
+        open={infoModalOpen}
+        canInstallPWA={canInstall}
+        onInstallPWA={() => {
+          void promptInstall();
+        }}
+        onClose={() => setInfoModalOpen(false)}
+      />
 
       <ParkingLotModal
         open={parkingModalOpen}

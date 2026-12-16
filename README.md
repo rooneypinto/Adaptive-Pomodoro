@@ -72,21 +72,31 @@ Read the full policy in [docs/SAFETY_AND_ETHICS.md](./docs/SAFETY_AND_ETHICS.md)
 
 ---
 
-## Quick Start (Local Development)
+## Building Native Apps (Desktop, Tablet & Smartphone)
+
+Adaptive Pomodoro runs as an installable PWA **and** includes first-class native packaging for **Tauri v2 (Desktop)** and **Capacitor (iOS & Android)**:
 
 ```bash
-# 1. Install dependencies (Node.js >= 20)
+# Install dependencies (Node.js >= 20)
 npm install
 
-# 2. Start local dev server (http://localhost:5173)
+# Run web dev server (http://localhost:5173)
 npm run dev
 
-# 3. Run unit tests (Vitest)
-npm test
+# Run unit tests & production build
+npm test && npm run build
 
-# 4. Type-check & build production PWA bundle
-npm run build
+# Native Desktop App (requires Rust/Cargo: https://rustup.rs)
+npm run desktop:dev       # Launch native desktop window
+npm run desktop:build     # Build .dmg (macOS), .msi (Windows), .AppImage (Linux)
+
+# Native iOS & Android Mobile/Tablet Apps (Capacitor)
+npm run mobile:add:ios     # Generate native Xcode project (macOS)
+npm run mobile:add:android # Generate native Android Studio project
+npm run mobile:sync        # Build & sync web assets to native projects
 ```
+
+See [docs/MULTIPLATFORM_ROADMAP.md](./docs/MULTIPLATFORM_ROADMAP.md) and [docs/release.yml.template](./docs/release.yml.template) for automated multi-OS release builds.
 
 ---
 

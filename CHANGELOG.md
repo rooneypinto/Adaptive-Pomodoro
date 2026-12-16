@@ -2,6 +2,13 @@
 
 All notable changes to **Adaptive Pomodoro** are documented in this file.
 
+## [1.0.0] — 2026-12-16
+### Added
+- **Native Desktop App Project (Tauri v2):** Complete `src-tauri/` Rust project (`Cargo.toml`, `tauri.conf.json`, minimal capabilities, app icon) for building lightweight native macOS (`.dmg`/`.app`), Windows (`.msi`), and Linux (`.AppImage`/`.deb`) installers via `npm run desktop:build`.
+- **Native Mobile & Tablet Project (Capacitor):** Added `capacitor.config.ts` and scripts (`mobile:add:ios`, `mobile:add:android`, `mobile:sync`, `mobile:ios`, `mobile:android`) for native iOS/iPadOS and Android builds.
+- **Automated Multiplatform Release Workflow Template:** Added `docs/release.yml.template` for GitHub Actions matrix desktop builds.
+- **In-App Info & Install Modal (`AppInfoModal`):** Clean native-feeling app sheet accessible from the top bar.
+
 ## [0.8.0] — 2026-12-16
 ### Added
 - **12 Evidence-Based Ergonomic Micro-Break Exercises** across 4 categories, translated into all 6 languages (`EN`, `PT`, `FR`, `ES`, `DE`, `LB`):
