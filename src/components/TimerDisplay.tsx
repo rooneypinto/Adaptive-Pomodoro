@@ -3,6 +3,7 @@ import {
   Brain,
   CheckCircle2,
   ExternalLink,
+  Music2,
   Pause,
   PictureInPicture2,
   Play,
@@ -10,6 +11,7 @@ import {
   Sparkles,
   X,
 } from 'lucide-react';
+import { useState } from 'react';
 import {
   calculateProportionalBreakSeconds,
   ENERGY_PRESETS,
@@ -35,6 +37,7 @@ import {
   type RadioPlaybackState,
 } from '../services/radioPlayer';
 import { JarvisOrbitalRing } from './JarvisOrbitalRing';
+import { SpotifyEmbedPanel } from './SpotifyEmbedPanel';
 
 interface TimerDisplayProps {
   state: TimerState;
@@ -80,6 +83,7 @@ export function TimerDisplay({
   onCancel,
 }: TimerDisplayProps) {
   const { t } = useI18n();
+  const [spotifyOpen, setSpotifyOpen] = useState(false);
   const isFlow = state.phase === 'FLOW_OVERTIME';
   const remaining = getFocusRemainingSeconds(state);
   const isClosingWindow = !isFlow && remaining <= 120 && remaining > 0;
@@ -563,22 +567,42 @@ export function TimerDisplay({
             })}
           </div>
 
-          <div className="flex flex-wrap items-center gap-2 text-[10px] text-slate-400">
-            <span>{t.jangoLabel}</span>
-            {JANGO_QUICK_STATIONS.map((j) => (
-              <a
-                key={j.id}
-                href={j.url}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center gap-0.5 text-sky-300/80 hover:text-sky-200 hover:underline"
-              >
-                {j.label}
-                <ExternalLink className="w-2.5 h-2.5" />
-              </a>
-            ))}
+          <div className="flex flex-wrap items-center justify-between gap-2 text-[10px] text-slate-400">
+            <div className="flex flex-wrap items-center gap-2">
+              <span>{t.jangoLabel}</span>
+              {JANGO_QUICK_STATIONS.map((j) => (
+                <a
+                  key={j.id}
+                  href={j.url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-0.5 text-sky-300/80 hover:text-sky-200 hover:underline"
+                >
+                  {j.label}
+                  <ExternalLink className="w-2.5 h-2.5" />
+                </a>
+              ))}
+            </div>
+
+            <button
+              type="button"
+              data-testid="toggle-spotify-btn"
+              onClick={() => setSpotifyOpen((v) => !v)}
+              className={`inline-flex items-center gap-1 px-2 py-0.5 rounded-lg text-[11px] font-medium transition-colors cursor-pointer border ${
+                spotifyOpen
+                  ? 'bg-emerald-400/20 border-emerald-400/40 text-emerald-200'
+                  : 'bg-slate-900/60 hover:bg-slate-800 border-slate-700/50 text-emerald-300/90'
+              }`}
+            >
+              <Music2 className="w-3 h-3" />
+              Spotify
+            </button>
           </div>
         </div>
+
+        {spotifyOpen && (
+          <SpotifyEmbedPanel onClose={() => setSpotifyOpen(false)} />
+        )}
       </div>
     </section>
   );

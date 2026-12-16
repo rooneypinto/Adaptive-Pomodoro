@@ -2,6 +2,15 @@
 
 All notable changes to **Pomodoro Adaptativo** are documented in this file.
 
+## [0.5.0] — 2026-12-16
+### Added
+- **Dynamic Multi-Species Forest Birdsong:** Upgraded `birds` synthesis to 4 organic vocalization archetypes (FM songbird trill, two-tone forest whistle, melodic thrush phrase, distant dove) with stereo distance filtering and subtle canopy echo.
+- **Official Spotify Focus Embed Player:** Compact dark Spotify embed with curated focus playlists (*Deep Focus*, *Lo-Fi Beats*, *Peaceful Piano*, *Ambient Chill*) and strictly validated custom `open.spotify.com` URL support (with unit tests).
+- **Safety, Ethics & Governance Docs:** Added `docs/SAFETY_AND_ETHICS.md` (hearing safety, audio/music copyright ethics, privacy, cognitive wellbeing), `SECURITY.md`, and `CODE_OF_CONDUCT.md`.
+
+### Removed
+- Removed internal planning specification file (`SPEC_POMODORO_COPILOT.md`) for a clean, public-ready repository.
+
 ## [0.4.1] — 2026-12-16
 ### Added
 - **Birdsong Soundscape (`birds`):** Offline Web Audio API synthesized stereo-panned morning forest birdsong over a soft breeze bed, translated across all 6 languages (`Pássaros`, `Birdsong`, `Oiseaux`, `Pájaros`, `Vogelgesang`, `Vullgesank`).
