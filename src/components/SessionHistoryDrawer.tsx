@@ -12,6 +12,7 @@ import { useI18n } from '../i18n/I18nContext';
 
 interface SessionHistoryDrawerProps {
   open: boolean;
+  embedded?: boolean;
   sessions: Session[];
   battery: CognitiveBatteryStatus;
   onClose: () => void;
@@ -20,6 +21,7 @@ interface SessionHistoryDrawerProps {
 
 export function SessionHistoryDrawer({
   open,
+  embedded = false,
   sessions,
   battery,
   onClose,
@@ -52,18 +54,16 @@ export function SessionHistoryDrawer({
 
   const dateLocale = locale === 'lb' ? 'de-LU' : locale;
 
-  return (
+  const content = (
     <div
-      className="fixed inset-0 z-50 flex justify-end bg-slate-950/60 backdrop-blur-xs"
-      role="dialog"
-      aria-modal="true"
-      aria-label={t.drawerTitle}
-      onClick={(e) => {
-        if (e.target === e.currentTarget) onClose();
-      }}
+      className={
+        embedded
+          ? 'w-full flex flex-col justify-between space-y-4 text-left'
+          : 'w-full max-w-md h-full bg-slate-900/95 border-l border-slate-700/60 p-6 flex flex-col justify-between overflow-hidden'
+      }
     >
-      <div className="w-full max-w-md h-full bg-slate-900/95 border-l border-slate-700/60 p-6 flex flex-col justify-between overflow-hidden">
-        <div className="space-y-4 pb-4 border-b border-slate-800">
+      <div className="space-y-3.5 pb-3 border-b border-slate-800">
+        {!embedded && (
           <div className="flex items-center justify-between">
             <div>
               <h2 className="text-base font-medium text-slate-100">
@@ -80,6 +80,7 @@ export function SessionHistoryDrawer({
               <X className="w-4 h-4" />
             </button>
           </div>
+        )}
 
           {/* Sustainable Daily Cognitive Battery */}
           <div className="rounded-xl bg-slate-800/60 border border-slate-700/50 p-3.5 space-y-2">
@@ -284,7 +285,7 @@ export function SessionHistoryDrawer({
         </div>
 
         {sessions.length > 0 && tab === 'history' && (
-          <div className="pt-4 border-t border-slate-800 flex justify-end">
+          <div className="pt-3 border-t border-slate-800 flex justify-end">
             <button
               type="button"
               onClick={onClear}
@@ -294,7 +295,22 @@ export function SessionHistoryDrawer({
             </button>
           </div>
         )}
-      </div>
+    </div>
+  );
+
+  if (embedded) return content;
+
+  return (
+    <div
+      className="fixed inset-0 z-50 flex justify-end bg-slate-950/60 backdrop-blur-xs"
+      role="dialog"
+      aria-modal="true"
+      aria-label={t.drawerTitle}
+      onClick={(e) => {
+        if (e.target === e.currentTarget) onClose();
+      }}
+    >
+      {content}
     </div>
   );
 }
