@@ -2,6 +2,11 @@
 
 All notable changes to **Adaptive Pomodoro** are documented in this file.
 
+## [1.2.0] — 2026-12-16
+### Added
+- **Resizable Native App Frame:** Drag-to-resize right edge & bottom-right corner handles (double-click to reset) plus a 1-click top-bar size toggle (`Compact` · `Medium` · `Wide` · `Full`), persisted locally.
+- **App Views Screenshot Gallery:** Captured live screenshots of 4 core views (`Home Dial`, `Peaceful Orbital HUD Focus`, `Active Guided Break`, and `Audio & Soundscapes`) and embedded them in `README.md` and `about.html` (with 6-language captions).
+
 ## [1.1.0] — 2026-12-16
 ### Changed
 - **Native App Shell Redesign:** Replaced the webpage-style header, 3-card landing screen, and website footer with a compact, tactile glassmorphic App Frame (`460px` native desktop window / full-screen mobile app), a live Timer/Orbital Dial front-and-center from launch, and a **4-tab Bottom App Dock** (`Focus` · `Audio` · `Insights` · `Settings`).

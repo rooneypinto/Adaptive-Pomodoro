@@ -17,6 +17,18 @@
 
 ---
 
+## App Views
+
+| Home Dial & Energy Check-in | Peaceful Orbital HUD (Focus) |
+| :---: | :---: |
+| ![Home Dial](./public/assets/screenshots/view-home-dial.png) | ![Orbital HUD Focus](./public/assets/screenshots/view-orbital-focus.png) |
+
+| Active Guided Break (12 Exercises) | Nature Audio, Radio & Spotify |
+| :---: | :---: |
+| ![Active Guided Break](./public/assets/screenshots/view-guided-break.png) | ![Audio Panel](./public/assets/screenshots/view-audio-panel.png) |
+
+---
+
 ## Highlights
 
 * **1–2 Click Energy Check-in:** Pick your context (`Code`, `Study`, `Writing`, `Admin/Meetings`) and energy (`Low ~30%`, `Medium ~70%`, `High 100%`). Low energy automatically suggests a gentle **10m / 3m Micro-Pomodoro**.
