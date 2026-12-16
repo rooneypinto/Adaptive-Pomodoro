@@ -1,5 +1,6 @@
 import {
   ArrowRight,
+  Brain,
   Check,
   Droplets,
   Eye,
@@ -9,6 +10,7 @@ import {
   Plus,
   RefreshCw,
   StretchHorizontal,
+  Trash2,
   Wind,
 } from 'lucide-react';
 import { useEffect, useMemo, useState } from 'react';
@@ -20,11 +22,18 @@ import {
   getBreakRemainingSeconds,
   type TimerState,
 } from '../domain/timerEngine';
-import type { BreakMissionType, PostSessionFeeling } from '../domain/types';
+import type {
+  BreakMissionType,
+  ParkedThought,
+  PostSessionFeeling,
+} from '../domain/types';
 import { BreathingGuide } from './BreathingGuide';
 
 interface BreakViewProps {
   state: TimerState;
+  parkedThoughts: ParkedThought[];
+  onToggleThought: (id: string) => void;
+  onRemoveThought: (id: string) => void;
   onTogglePause: () => void;
   onAdjustBreak: (deltaSeconds: number) => void;
   onFinishBreak: () => void;
@@ -47,6 +56,9 @@ const FEELING_OPTIONS: { id: PostSessionFeeling; label: string }[] = [
 
 export function BreakView({
   state,
+  parkedThoughts,
+  onToggleThought,
+  onRemoveThought,
   onTogglePause,
   onAdjustBreak,
   onFinishBreak,
@@ -69,7 +81,6 @@ export function BreakView({
   const contextLabel =
     CONTEXT_OPTIONS.find((c) => c.id === state.context)?.label ?? state.context;
 
-  // 20-second countdown helper for 20-20-20 eye rest
   useEffect(() => {
     if (eyeCountdown === null) return;
     if (eyeCountdown <= 0) {
@@ -185,7 +196,6 @@ export function BreakView({
           {mission.description}
         </p>
 
-        {/* Interactive Widget per Mission Type */}
         {mission.type === 'breathing' ? (
           <BreathingGuide
             durationSeconds={60}
@@ -228,6 +238,66 @@ export function BreakView({
           </div>
         )}
       </div>
+
+      {/* Resurfaced Parked Thoughts (Estacionamento Mental) */}
+      {parkedThoughts.length > 0 && (
+        <div
+          data-testid="break-parking-lot"
+          className="calm-card rounded-2xl p-4 w-full text-left space-y-2.5"
+        >
+          <div className="flex items-center justify-between text-xs text-amber-200/85">
+            <span className="inline-flex items-center gap-1.5 font-medium">
+              <Brain className="w-3.5 h-3.5" />
+              Estacionamento Mental ({parkedThoughts.filter((t) => !t.done).length})
+            </span>
+            <span className="text-[11px] text-amber-100/60">
+              Capturados durante o foco
+            </span>
+          </div>
+
+          <ul className="space-y-1.5">
+            {parkedThoughts.map((thought) => (
+              <li
+                key={thought.id}
+                className="flex items-center justify-between gap-2 rounded-xl bg-amber-950/35 border border-amber-400/15 px-3 py-2 text-xs"
+              >
+                <button
+                  type="button"
+                  onClick={() => onToggleThought(thought.id)}
+                  className="flex items-center gap-2 text-left flex-1 cursor-pointer"
+                >
+                  <span
+                    className={`w-4 h-4 rounded-md border flex items-center justify-center shrink-0 ${
+                      thought.done
+                        ? 'bg-emerald-500/30 border-emerald-400/50 text-emerald-200'
+                        : 'border-amber-300/40'
+                    }`}
+                  >
+                    {thought.done && <Check className="w-3 h-3" />}
+                  </span>
+                  <span
+                    className={
+                      thought.done
+                        ? 'line-through text-amber-100/45'
+                        : 'text-amber-50'
+                    }
+                  >
+                    {thought.text}
+                  </span>
+                </button>
+                <button
+                  type="button"
+                  onClick={() => onRemoveThought(thought.id)}
+                  aria-label="Remover nota"
+                  className="p-1 text-amber-200/50 hover:text-rose-300 cursor-pointer"
+                >
+                  <Trash2 className="w-3.5 h-3.5" />
+                </button>
+              </li>
+            ))}
+          </ul>
+        </div>
+      )}
 
       {/* Optional 1-Tap Post-Session Energy Reflection */}
       {state.activeSession && (

@@ -1,4 +1,13 @@
-import { CheckCircle2, Pause, Play, Sparkles, X } from 'lucide-react';
+import {
+  AudioLines,
+  Brain,
+  CheckCircle2,
+  Pause,
+  PictureInPicture2,
+  Play,
+  Sparkles,
+  X,
+} from 'lucide-react';
 import {
   calculateProportionalBreakSeconds,
   CONTEXT_OPTIONS,
@@ -12,9 +21,20 @@ import {
   getFocusRemainingSeconds,
   type TimerState,
 } from '../domain/timerEngine';
+import type { SoundscapeMode } from '../domain/types';
+import { SOUNDSCAPE_OPTIONS } from '../services/ambientAudio';
 
 interface TimerDisplayProps {
   state: TimerState;
+  soundscape: SoundscapeMode;
+  soundscapeVolume: number;
+  parkedCount: number;
+  pipSupported: boolean;
+  pipOpen: boolean;
+  onSelectSoundscape: (mode: SoundscapeMode) => void;
+  onChangeVolume: (volume: number) => void;
+  onOpenParkingLot: () => void;
+  onTogglePiP: () => void;
   onTogglePause: () => void;
   onFinishFocus: () => void;
   onCancel: () => void;
@@ -22,12 +42,22 @@ interface TimerDisplayProps {
 
 export function TimerDisplay({
   state,
+  soundscape,
+  soundscapeVolume,
+  parkedCount,
+  pipSupported,
+  pipOpen,
+  onSelectSoundscape,
+  onChangeVolume,
+  onOpenParkingLot,
+  onTogglePiP,
   onTogglePause,
   onFinishFocus,
   onCancel,
 }: TimerDisplayProps) {
   const isFlow = state.phase === 'FLOW_OVERTIME';
   const remaining = getFocusRemainingSeconds(state);
+  const isClosingWindow = !isFlow && remaining <= 120 && remaining > 0;
   const progress = isFlow
     ? 1
     : Math.min(1, state.elapsedFocusSeconds / Math.max(1, state.plannedFocusSeconds));
@@ -37,7 +67,10 @@ export function TimerDisplay({
   const energyPreset = ENERGY_PRESETS[state.energy];
 
   const projectedBreakSeconds = calculateProportionalBreakSeconds(
-    Math.max(state.elapsedFocusSeconds, isFlow ? state.elapsedFocusSeconds : state.plannedFocusSeconds),
+    Math.max(
+      state.elapsedFocusSeconds,
+      isFlow ? state.elapsedFocusSeconds : state.plannedFocusSeconds,
+    ),
     state.energy,
   );
   const currentEarnedBreakSeconds = calculateProportionalBreakSeconds(
@@ -48,28 +81,35 @@ export function TimerDisplay({
   const softCeilingReached =
     isFlow && state.flowOvertimeSeconds >= FLOW_SOFT_CEILING_SECONDS;
 
-  // SVG Ring geometry
-  const size = 288;
+  const size = 244;
   const strokeWidth = 5;
   const radius = (size - strokeWidth * 2) / 2;
   const circumference = 2 * Math.PI * radius;
   const strokeDashoffset = circumference * (1 - progress);
 
   return (
-    <section className="w-full max-w-lg mx-auto flex flex-col items-center text-center space-y-7">
+    <section className="w-full max-w-xl mx-auto flex flex-col items-center text-center space-y-4">
       {/* Status & Context Pills */}
-      <div className="flex flex-wrap items-center justify-center gap-2">
-        <span className="px-3 py-1 rounded-full text-xs font-medium bg-slate-900/60 border border-slate-700/50 text-slate-300">
-          {contextLabel}
-        </span>
-        <span className="px-3 py-1 rounded-full text-xs font-medium bg-slate-900/60 border border-slate-700/50 text-slate-400">
-          Energia {energyPreset.label} ({energyPreset.percentageLabel})
-        </span>
-        {isFlow && (
-          <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-medium bg-teal-400/15 border border-teal-400/40 text-teal-200">
-            <Sparkles className="w-3.5 h-3.5" />
-            Prorrogação Silenciosa (Flow)
+      <div className="space-y-2">
+        <div className="flex flex-wrap items-center justify-center gap-2">
+          <span className="px-3 py-1 rounded-full text-xs font-medium bg-slate-900/60 border border-slate-700/50 text-slate-300">
+            {contextLabel}
           </span>
+          <span className="px-3 py-1 rounded-full text-xs font-medium bg-slate-900/60 border border-slate-700/50 text-slate-400">
+            Energia {energyPreset.label} ({energyPreset.percentageLabel})
+          </span>
+          {isFlow && (
+            <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-medium bg-teal-400/15 border border-teal-400/40 text-teal-200">
+              <Sparkles className="w-3.5 h-3.5" />
+              Prorrogação Silenciosa (Flow)
+            </span>
+          )}
+        </div>
+
+        {state.intention && (
+          <p className="text-sm text-slate-200/90 font-light max-w-md mx-auto">
+            “{state.intention}”
+          </p>
         )}
       </div>
 
@@ -125,7 +165,9 @@ export function TimerDisplay({
               isFlow ? 'text-teal-200' : 'text-slate-100'
             }`}
           >
-            {isFlow ? formatOvertime(state.flowOvertimeSeconds) : formatTimeMMSS(remaining)}
+            {isFlow
+              ? formatOvertime(state.flowOvertimeSeconds)
+              : formatTimeMMSS(remaining)}
           </div>
 
           <span className="text-xs text-slate-400 mt-3">
@@ -167,8 +209,8 @@ export function TimerDisplay({
         )}
       </div>
 
-      {/* Action Controls */}
-      <div className="flex flex-wrap items-center justify-center gap-3">
+      {/* Primary Action Controls */}
+      <div className="flex flex-wrap items-center justify-center gap-2.5">
         <button
           type="button"
           onClick={onTogglePause}
@@ -208,6 +250,100 @@ export function TimerDisplay({
         >
           <X className="w-4 h-4" />
         </button>
+      </div>
+
+      {/* Flow Copilot Utility Strip: Parking Lot + Reactive Soundscape + PiP */}
+      <div className="calm-card rounded-2xl p-3.5 w-full max-w-lg space-y-2.5">
+        <div className="flex flex-wrap items-center justify-between gap-2">
+          <button
+            type="button"
+            data-testid="open-parking-lot-btn"
+            onClick={onOpenParkingLot}
+            className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-medium bg-slate-900/60 hover:bg-slate-800/80 border border-slate-700/50 text-slate-200 transition-colors cursor-pointer"
+          >
+            <Brain className="w-3.5 h-3.5 text-sky-300" />
+            Estacionar pensamento
+            <kbd className="ml-1 px-1.5 py-0.5 text-[10px] rounded bg-slate-800 text-slate-400 font-timer">
+              ⌘K
+            </kbd>
+            {parkedCount > 0 && (
+              <span className="ml-0.5 px-1.5 py-0.5 rounded-full bg-sky-400/20 text-sky-200 font-timer text-[10px]">
+                {parkedCount}
+              </span>
+            )}
+          </button>
+
+          {pipSupported && (
+            <button
+              type="button"
+              data-testid="pip-toggle-btn"
+              onClick={onTogglePiP}
+              className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-medium transition-colors cursor-pointer border ${
+                pipOpen
+                  ? 'bg-teal-400/20 border-teal-400/40 text-teal-200'
+                  : 'bg-slate-900/60 hover:bg-slate-800/80 border-slate-700/50 text-slate-300'
+              }`}
+            >
+              <PictureInPicture2 className="w-3.5 h-3.5" />
+              {pipOpen ? 'Fechar mini-player' : 'Mini-player'}
+            </button>
+          )}
+        </div>
+
+        {/* Reactive Generative Soundscape Bar */}
+        <div className="pt-2.5 border-t border-slate-700/40 flex flex-col gap-2">
+          <div className="flex items-center justify-between text-[11px] text-slate-400">
+            <span className="inline-flex items-center gap-1.5">
+              <AudioLines className="w-3.5 h-3.5 text-sky-300" />
+              Áudio generativo reativo
+            </span>
+            {soundscape !== 'off' && (
+              <span className="text-sky-300/85">
+                {isFlow
+                  ? 'Textura profunda (Flow)'
+                  : isClosingWindow
+                    ? 'Sinal suave de encerramento'
+                    : 'Ativo'}
+              </span>
+            )}
+          </div>
+
+          <div className="flex flex-wrap items-center justify-between gap-2">
+            <div className="flex flex-wrap items-center gap-1">
+              {SOUNDSCAPE_OPTIONS.map((opt) => {
+                const active = soundscape === opt.id;
+                return (
+                  <button
+                    key={opt.id}
+                    type="button"
+                    data-testid={`soundscape-${opt.id}`}
+                    onClick={() => onSelectSoundscape(opt.id)}
+                    className={`px-2.5 py-1 rounded-lg text-[11px] font-medium transition-colors cursor-pointer ${
+                      active
+                        ? 'bg-sky-400/20 text-sky-200 border border-sky-400/40'
+                        : 'bg-slate-900/50 text-slate-400 hover:text-slate-200 border border-transparent'
+                    }`}
+                  >
+                    {opt.label}
+                  </button>
+                );
+              })}
+            </div>
+
+            {soundscape !== 'off' && (
+              <input
+                type="range"
+                aria-label="Volume do áudio ambiente"
+                min={0.05}
+                max={0.85}
+                step={0.05}
+                value={soundscapeVolume}
+                onChange={(e) => onChangeVolume(parseFloat(e.target.value))}
+                className="w-20 accent-sky-400 cursor-pointer"
+              />
+            )}
+          </div>
+        </div>
       </div>
     </section>
   );

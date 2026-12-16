@@ -8,7 +8,14 @@ import {
   getFocusRemainingSeconds,
   timerReducer,
 } from '../domain/timerEngine';
-import type { ContextTag, EnergyLevel, Session, UserPreferences } from '../domain/types';
+import type {
+  ContextTag,
+  EnergyLevel,
+  Session,
+  SoundscapeMode,
+  UserPreferences,
+} from '../domain/types';
+import { ambientAudio, type SoundscapeDynamics } from '../services/ambientAudio';
 import { soundEngine } from '../services/soundEngine';
 import { loadPreferences, savePreferences } from '../services/storage';
 
@@ -73,6 +80,41 @@ export function usePomodoro({
     }
   }, [state.breakCompleteCueVersion, prefs.soundEnabled]);
 
+  // Reactive generative soundscape synced to focus phase and last 2 minutes
+  useEffect(() => {
+    const isFocusActive =
+      (state.phase === 'FOCUSING' || state.phase === 'FLOW_OVERTIME') &&
+      !state.isPaused;
+
+    if (!isFocusActive || prefs.soundscape === 'off') {
+      ambientAudio.stop();
+      return;
+    }
+
+    const remaining = getFocusRemainingSeconds(state);
+    const dynamics: SoundscapeDynamics =
+      state.phase === 'FLOW_OVERTIME'
+        ? 'flow'
+        : remaining <= 120
+          ? 'closing'
+          : 'focus';
+
+    ambientAudio.start(prefs.soundscape, prefs.soundscapeVolume, dynamics);
+  }, [
+    state.phase,
+    state.isPaused,
+    state.elapsedFocusSeconds,
+    state.plannedFocusSeconds,
+    prefs.soundscape,
+    prefs.soundscapeVolume,
+  ]);
+
+  useEffect(() => {
+    return () => {
+      ambientAudio.stop();
+    };
+  }, []);
+
   // Save completed session once upon entering BREAK
   useEffect(() => {
     if (
@@ -109,20 +151,29 @@ export function usePomodoro({
   }, []);
 
   const startSession = useCallback(
-    (energy: EnergyLevel, contextOverride?: ContextTag) => {
-      const contextToUse = contextOverride ?? state.context;
+    (
+      energy: EnergyLevel,
+      options?: {
+        contextOverride?: ContextTag;
+        customMinutesOverride?: number;
+        intention?: string;
+      },
+    ) => {
+      const contextToUse = options?.contextOverride ?? state.context;
       if (prefs.soundEnabled) {
         soundEngine.playStartCue();
       }
       setPrefs((prev) => ({ ...prev, lastContext: contextToUse }));
+      const resolvedCustom =
+        options?.customMinutesOverride ??
+        (prefs.useCustomForStandard ? prefs.customFocusMinutes : undefined);
       dispatch({
         type: 'START_FOCUS',
         energy,
         context: contextToUse,
         nowMs: Date.now(),
-        customFocusMinutes: prefs.useCustomForStandard
-          ? prefs.customFocusMinutes
-          : undefined,
+        customFocusMinutes: resolvedCustom,
+        intention: options?.intention,
       });
     },
     [state.context, prefs.soundEnabled, prefs.useCustomForStandard, prefs.customFocusMinutes],
@@ -174,6 +225,14 @@ export function usePomodoro({
     }));
   }, []);
 
+  const setSoundscape = useCallback((soundscape: SoundscapeMode) => {
+    setPrefs((prev) => ({ ...prev, soundscape }));
+  }, []);
+
+  const setSoundscapeVolume = useCallback((soundscapeVolume: number) => {
+    setPrefs((prev) => ({ ...prev, soundscapeVolume }));
+  }, []);
+
   return {
     state,
     prefs,
@@ -186,5 +245,7 @@ export function usePomodoro({
     cancelToIdle,
     toggleSound,
     setCustomFocusMinutes,
+    setSoundscape,
+    setSoundscapeVolume,
   };
 }
