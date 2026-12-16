@@ -2,6 +2,7 @@ import {
   AudioLines,
   BarChart3,
   BatteryCharging,
+  Download,
   Flame,
   Sliders,
 } from 'lucide-react';
@@ -10,6 +11,7 @@ import { AudioPanel } from './components/AudioPanel';
 import { BreakView } from './components/BreakView';
 import { DynamicBackground } from './components/DynamicBackground';
 import { EnergyCheckIn } from './components/EnergyCheckIn';
+import { InstallSheetModal } from './components/InstallSheetModal';
 import { ParkingLotModal } from './components/ParkingLotModal';
 import { SessionHistoryDrawer } from './components/SessionHistoryDrawer';
 import { SettingsPanel } from './components/SettingsPanel';
@@ -31,7 +33,16 @@ export function App() {
   const { t } = useI18n();
   const [activeTab, setActiveTab] = useState<AppTab>('focus');
   const [parkingModalOpen, setParkingModalOpen] = useState(false);
-  const { canInstall, promptInstall } = useInstallPrompt();
+  const [installModalOpen, setInstallModalOpen] = useState(false);
+  const { canInstall, isInstalled, promptInstall } = useInstallPrompt();
+
+  const handleInstallClick = () => {
+    if (canInstall) {
+      void promptInstall();
+    } else {
+      setInstallModalOpen(true);
+    }
+  };
 
   const {
     sessions,
@@ -182,23 +193,38 @@ export function App() {
             </span>
           </div>
 
-          <button
-            type="button"
-            onClick={() => setActiveTab('insights')}
-            title={`${t.batteryTitle}: ${battery.remainingPercent}%`}
-            className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-slate-950/45 border border-slate-700/45 text-[11px] text-slate-300 cursor-pointer"
-          >
-            <BatteryCharging
-              className={`w-3.5 h-3.5 ${
-                battery.tone === 'fresh'
-                  ? 'text-teal-300'
-                  : battery.tone === 'balanced'
-                    ? 'text-sky-300'
-                    : 'text-amber-300'
-              }`}
-            />
-            <span className="font-timer">{battery.remainingPercent}%</span>
-          </button>
+          <div className="flex items-center gap-1.5">
+            {!isInstalled && (
+              <button
+                type="button"
+                data-testid="one-click-install-btn"
+                onClick={handleInstallClick}
+                title={t.installApp}
+                className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-teal-400/15 hover:bg-teal-400/25 border border-teal-400/40 text-[11px] font-medium text-teal-200 transition-colors cursor-pointer"
+              >
+                <Download className="w-3 h-3" />
+                <span>{t.installApp}</span>
+              </button>
+            )}
+
+            <button
+              type="button"
+              onClick={() => setActiveTab('insights')}
+              title={`${t.batteryTitle}: ${battery.remainingPercent}%`}
+              className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-slate-950/45 border border-slate-700/45 text-[11px] text-slate-300 cursor-pointer"
+            >
+              <BatteryCharging
+                className={`w-3.5 h-3.5 ${
+                  battery.tone === 'fresh'
+                    ? 'text-teal-300'
+                    : battery.tone === 'balanced'
+                      ? 'text-sky-300'
+                      : 'text-amber-300'
+                }`}
+              />
+              <span className="font-timer">{battery.remainingPercent}%</span>
+            </button>
+          </div>
         </header>
 
         {/* Scrollable Inner App Viewport */}
@@ -297,13 +323,11 @@ export function App() {
               layoutMode={prefs.layoutMode}
               customFocusMinutes={prefs.customFocusMinutes}
               soundEnabled={prefs.soundEnabled}
-              canInstallPWA={canInstall}
+              canInstallPWA={!isInstalled}
               onSelectLayout={setLayoutMode}
               onSelectCustomMinutes={setCustomFocusMinutes}
               onToggleSound={toggleSound}
-              onInstallPWA={() => {
-                void promptInstall();
-              }}
+              onInstallPWA={handleInstallClick}
             />
           )}
         </main>
@@ -346,6 +370,15 @@ export function App() {
         open={parkingModalOpen}
         onClose={() => setParkingModalOpen(false)}
         onCapture={addThought}
+      />
+
+      <InstallSheetModal
+        open={installModalOpen}
+        canInstallNative={canInstall}
+        onTriggerNativeInstall={() => {
+          void promptInstall();
+        }}
+        onClose={() => setInstallModalOpen(false)}
       />
     </div>
   );
