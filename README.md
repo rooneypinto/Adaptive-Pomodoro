@@ -7,13 +7,15 @@
 > **A free, open-source, privacy-first, multiplatform Adaptive Pomodoro Copilot** that replaces rigid timers and jarring alarms with energy-aware cycles, silent flow overtime, dynamic offline nature soundscapes, free focus radio & Spotify embeds, and active restorative breaks.
 
 [![Release v1.3.0](https://img.shields.io/badge/Release-v1.3.0-10b981.svg)](https://github.com/rooneypinto/Adaptive-Pomodoro/releases/latest)
-[![Desktop App](https://img.shields.io/badge/Desktop_App-macOS_%7C_Win_%7C_Linux-5eead4.svg)](#installing-on-computer-tablet--smartphone)
+[![Desktop App](https://img.shields.io/badge/Desktop_App-macOS_%7C_Win_%7C_Linux-5eead4.svg)](#quick-install-macos-linux--windows)
 [![Languages: 6](https://img.shields.io/badge/Languages-PT%20%7C%20EN%20%7C%20FR%20%7C%20ES%20%7C%20DE%20%7C%20LB-a78bfa.svg)](#multilingual-support)
 [![Local-First](https://img.shields.io/badge/Privacy-100%25%20Local--First-34d399.svg)](./docs/SAFETY_AND_ETHICS.md)
 [![Node.js >= 20](https://img.shields.io/badge/node-%3E%3D20-339933?logo=node.js&logoColor=white)](./package.json)
 [![License: MIT](https://img.shields.io/badge/License-MIT-38bdf8.svg)](./LICENSE)
 
 > *Made using Google Antigravity agents, supervised by [Rooney Pinto](https://github.com/rooneypinto).*
+
+**Website & Live Web App:** https://rooneypinto.github.io/Adaptive-Pomodoro/ · **Source:** [about.html](https://github.com/rooneypinto/Adaptive-Pomodoro/blob/main/about.html)
 
 ---
 
@@ -26,6 +28,26 @@
 | Active Guided Break (12 Exercises) | Nature Audio, Radio & Spotify |
 | :---: | :---: |
 | ![Active Guided Break](./public/assets/screenshots/view-guided-break.png) | ![Audio Panel](./public/assets/screenshots/view-audio-panel.png) |
+
+---
+
+## Quick Install (macOS, Linux & Windows)
+
+Download the standalone native desktop app (~6 MB on macOS, ~2.3 MB on Windows, built with **Tauri v2**, zero browser chrome):
+
+| Platform | Direct Download (v1.3.0) | Size |
+| :--- | :--- | :---: |
+| **macOS** *(Apple Silicon & Intel)* | [**Download Universal `.dmg`**](https://github.com/rooneypinto/Adaptive-Pomodoro/releases/download/v1.3.0/Adaptive.Pomodoro_1.3.0_universal.dmg) | 6.0 MB |
+| **Windows** *(64-bit)* | [**Download `.exe` Installer**](https://github.com/rooneypinto/Adaptive-Pomodoro/releases/download/v1.3.0/Adaptive.Pomodoro_1.3.0_x64-setup.exe) · [`.msi`](https://github.com/rooneypinto/Adaptive-Pomodoro/releases/download/v1.3.0/Adaptive.Pomodoro_1.3.0_x64_en-US.msi) | 2.3 MB |
+| **Linux** *(x86\_64)* | [**Download `.deb`**](https://github.com/rooneypinto/Adaptive-Pomodoro/releases/download/v1.3.0/Adaptive.Pomodoro_1.3.0_amd64.deb) · [`.rpm`](https://github.com/rooneypinto/Adaptive-Pomodoro/releases/download/v1.3.0/Adaptive.Pomodoro-1.3.0-1.x86_64.rpm) · [`.AppImage`](https://github.com/rooneypinto/Adaptive-Pomodoro/releases/download/v1.3.0/Adaptive.Pomodoro_1.3.0_amd64.AppImage) | 3.1 MB |
+| **Verification** | [**`SHA256SUMS.txt`**](https://github.com/rooneypinto/Adaptive-Pomodoro/releases/download/v1.3.0/SHA256SUMS.txt) · [All Releases](https://github.com/rooneypinto/Adaptive-Pomodoro/releases/latest) | — |
+
+* **macOS:** Open the `.dmg` and drag **Adaptive Pomodoro** into **Applications**. On first launch (unsigned open-source build), allow it via **System Settings → Privacy & Security → Open Anyway**, or run:
+  ```bash
+  xattr -dr com.apple.quarantine "/Applications/Adaptive Pomodoro.app"
+  ```
+* **Windows / Linux:** Run the downloaded `.exe`, `.msi`, `.deb`, `.rpm`, or `.AppImage` directly.
+* **Web & Mobile (iOS / Android):** Open the [Live Web App](https://rooneypinto.github.io/Adaptive-Pomodoro/app.html) and tap **Share → Add to Home Screen** (iOS) or **Install app** (Android).
 
 ---
 
@@ -61,36 +83,6 @@ Full UI localization with automatic browser language detection and instant top-b
 | `ES` | Español |
 | `DE` | Deutsch |
 | `LB` | Lëtzebuergesch |
-
----
-
-## Installing on Computer, Tablet & Smartphone
-
-### Standalone Desktop App (Recommended — macOS, Windows, Linux)
-
-Download the latest native standalone installer (~6 MB on macOS, ~2.3 MB on Windows, built with **Tauri v2**, zero browser chrome):
-
-| Platform | Direct Download (v1.3.0) | Size |
-| :--- | :--- | :---: |
-| **macOS** *(Apple Silicon & Intel)* | [**Download Universal `.dmg`**](https://github.com/rooneypinto/Adaptive-Pomodoro/releases/download/v1.3.0/Adaptive.Pomodoro_1.3.0_universal.dmg) | 6.0 MB |
-| **Windows** *(64-bit)* | [**Download `.exe` Installer**](https://github.com/rooneypinto/Adaptive-Pomodoro/releases/download/v1.3.0/Adaptive.Pomodoro_1.3.0_x64-setup.exe) · [`.msi`](https://github.com/rooneypinto/Adaptive-Pomodoro/releases/download/v1.3.0/Adaptive.Pomodoro_1.3.0_x64_en-US.msi) | 2.3 MB |
-| **Linux** *(x86\_64)* | [**Download `.deb`**](https://github.com/rooneypinto/Adaptive-Pomodoro/releases/download/v1.3.0/Adaptive.Pomodoro_1.3.0_amd64.deb) · [`.rpm`](https://github.com/rooneypinto/Adaptive-Pomodoro/releases/download/v1.3.0/Adaptive.Pomodoro-1.3.0-1.x86_64.rpm) · [`.AppImage`](https://github.com/rooneypinto/Adaptive-Pomodoro/releases/download/v1.3.0/Adaptive.Pomodoro_1.3.0_amd64.AppImage) | 3.1 MB |
-| **Verification** | [**`SHA256SUMS.txt`**](https://github.com/rooneypinto/Adaptive-Pomodoro/releases/download/v1.3.0/SHA256SUMS.txt) · [All Releases](https://github.com/rooneypinto/Adaptive-Pomodoro/releases/latest) | — |
-
-* **macOS Install:** Open the downloaded `.dmg` and drag **Adaptive Pomodoro** into **Applications**.
-  * *First-launch note:* Because this free open-source build is not yet signed with a paid Apple Developer Program certificate, macOS Gatekeeper may prompt once on first open. Go to **System Settings → Privacy & Security → Open Anyway**, or run:
-    ```bash
-    xattr -dr com.apple.quarantine "/Applications/Adaptive Pomodoro.app"
-    ```
-* **Windows / Linux Install:** Run the downloaded `.exe` / `.msi` / `.deb` / `.AppImage` directly.
-
-### Web & Mobile (Offline-First PWA)
-
-Explore the [Product Overview Webpage](./about.html) (`/about.html` when running locally) for a visual walkthrough of why Adaptive Pomodoro is different.
-
-* **iPhone & iPad (Safari):** Tap **Share → Add to Home Screen**.
-* **Android (Chrome / Edge):** Tap **"Install app"** in the top bar or **Menu → Install app**.
-* **Desktop Browser Fallback:** Click **"Install app"** in the top bar to download the native app or install as a PWA.
 
 ---
 
