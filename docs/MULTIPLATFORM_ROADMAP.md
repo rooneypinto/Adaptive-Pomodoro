@@ -1,6 +1,6 @@
 # Multiplatform Distribution Roadmap
 
-**Pomodoro Adaptativo** is architected with a clean separation between pure TypeScript domain logic (`src/domain/`), platform services (`src/services/`), and UI (`src/components/`). This allows shipping a single free codebase across **computers, tablets, and smartphones**.
+**Adaptive Pomodoro** is architected with a clean separation between pure TypeScript domain logic (`src/domain/`), platform services (`src/services/`), and UI (`src/components/`). This allows shipping a single free codebase across **computers, tablets, and smartphones**.
 
 ## Stage 1 — Installable Progressive Web App (Current)
 * **Targets:** macOS, Windows, Linux, iPadOS, iOS, Android.

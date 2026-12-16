@@ -1,6 +1,6 @@
-# Contributing to Pomodoro Adaptativo
+# Contributing to Adaptive Pomodoro
 
-Thank you for helping make **Pomodoro Adaptativo** a calm, free, and multiplatform focus copilot!
+Thank you for helping make **Adaptive Pomodoro** a calm, free, and multiplatform focus copilot!
 
 ## Development Workflow
 

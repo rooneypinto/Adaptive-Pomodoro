@@ -353,12 +353,20 @@ export function App() {
 
       {/* Subtle Footer */}
       <footer
-        className={`w-full max-w-4xl mx-auto px-5 py-4 flex items-center justify-between text-[11px] text-slate-500 transition-opacity duration-500 ${
+        className={`w-full max-w-4xl mx-auto px-5 py-4 flex items-center justify-between text-[11px] text-slate-400/80 transition-opacity duration-500 ${
           isZenActive ? 'opacity-20 hover:opacity-100' : 'opacity-100'
         }`}
       >
         <span>{t.footerLeft}</span>
-        <span>{t.footerRight}</span>
+        <div className="flex items-center gap-3">
+          <span className="hidden sm:inline">{t.footerRight}</span>
+          <a
+            href="/about.html"
+            className="text-sky-300/85 hover:text-sky-200 underline-offset-2 hover:underline"
+          >
+            About
+          </a>
+        </div>
       </footer>
 
       <ParkingLotModal

@@ -1283,12 +1283,12 @@ export const TRANSLATIONS: Record<Locale, TranslationDictionary> = {
 };
 
 export function detectInitialLocale(): Locale {
-  if (typeof navigator === 'undefined') return 'pt';
-  const lang = (navigator.language || 'pt').toLowerCase();
+  if (typeof navigator === 'undefined') return 'en';
+  const lang = (navigator.language || 'en').toLowerCase();
+  if (lang.startsWith('pt')) return 'pt';
   if (lang.startsWith('lb')) return 'lb';
   if (lang.startsWith('de')) return 'de';
   if (lang.startsWith('fr')) return 'fr';
   if (lang.startsWith('es')) return 'es';
-  if (lang.startsWith('en')) return 'en';
-  return 'pt';
+  return 'en';
 }

@@ -1,6 +1,6 @@
 # Safety, Ethics & Audio Licensing
 
-**Pomodoro Adaptativo** is designed as a free, Calm Tech tool that respects your **hearing, attention, privacy, and creative rights**. This document outlines the safety and ethical principles governing our audio, music integrations, and behavioral design.
+**Adaptive Pomodoro** is designed as a free, Calm Tech tool that respects your **hearing, attention, privacy, and creative rights**. This document outlines the safety and ethical principles governing our audio, music integrations, and behavioral design.
 
 ---
 
@@ -23,7 +23,7 @@ We strictly respect artists, broadcasters, and platform terms of service:
 
 ## 3. Privacy & Anti-Surveillance Ethics
 * **100% Local-First:** All session history, energy check-ins, intentions, thought parking-lot notes, and preferences stay exclusively on your device (`IndexedDB` and `localStorage`).
-* **Zero Tracking & Zero Window Spying:** Unlike surveillance-based productivity trackers, Pomodoro Adaptativo does not monitor your active windows, keystrokes, or browsing history, and includes zero third-party analytics or ad trackers.
+* **Zero Tracking & Zero Window Spying:** Unlike surveillance-based productivity trackers, Adaptive Pomodoro does not monitor your active windows, keystrokes, or browsing history, and includes zero third-party analytics or ad trackers.
 * **External Network Calls Only When You Ask:** No external audio or media connection is made unless you explicitly select a live radio station, open the Spotify Embed player, or click an external Jango link.
 
 ---

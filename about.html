@@ -1,0 +1,407 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="theme-color" content="#121e30" />
+    <meta
+      name="description"
+      content="Discover why Adaptive Pomodoro is different: energy-aware cycles, silent flow overtime, dynamic offline nature audio, 6 languages, and 100% local-first privacy."
+    />
+    <meta property="og:title" content="About Adaptive Pomodoro — Why It Is Different" />
+    <meta property="og:image" content="/assets/hero-banner.svg" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <title>About — Adaptive Pomodoro Flow Copilot</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        --bg-from: #121e30;
+        --bg-to: #172e3f;
+        --surface: rgba(20, 34, 52, 0.62);
+        --border: rgba(186, 230, 253, 0.16);
+        --text: #f1f5f9;
+        --muted: #cbd5e1;
+        --subtle: #94a3b8;
+        --sky: #7dd3fc;
+        --teal: #5eead4;
+        --amber: #fcd34d;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+        color: var(--text);
+        background: radial-gradient(circle at 18% 12%, rgba(125, 211, 252, 0.15), transparent 42%),
+          radial-gradient(circle at 82% 75%, rgba(94, 234, 212, 0.12), transparent 48%),
+          linear-gradient(155deg, var(--bg-from), var(--bg-to));
+        min-height: 100vh;
+        line-height: 1.6;
+        -webkit-font-smoothing: antialiased;
+      }
+      .container {
+        max-width: 1020px;
+        margin: 0 auto;
+        padding: 28px 20px 64px;
+      }
+      header {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 16px;
+        margin-bottom: 36px;
+      }
+      .brand {
+        display: inline-flex;
+        align-items: center;
+        gap: 10px;
+        color: var(--text);
+        text-decoration: none;
+        font-weight: 500;
+        font-size: 15px;
+      }
+      .dot {
+        width: 10px;
+        height: 10px;
+        border-radius: 999px;
+        background: var(--teal);
+        box-shadow: 0 0 12px var(--teal);
+      }
+      .nav-actions {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+      }
+      .btn {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        padding: 10px 18px;
+        border-radius: 12px;
+        font-size: 13px;
+        font-weight: 500;
+        text-decoration: none;
+        transition: transform 0.18s ease, background 0.2s ease, border-color 0.2s ease;
+      }
+      .btn:hover {
+        transform: translateY(-1px);
+      }
+      .btn-primary {
+        background: rgba(94, 234, 212, 0.18);
+        border: 1px solid rgba(94, 234, 212, 0.45);
+        color: #ccfbf1;
+      }
+      .btn-primary:hover {
+        background: rgba(94, 234, 212, 0.28);
+      }
+      .btn-ghost {
+        background: rgba(15, 23, 42, 0.45);
+        border: 1px solid var(--border);
+        color: var(--muted);
+      }
+      .btn-ghost:hover {
+        color: var(--text);
+        border-color: rgba(186, 230, 253, 0.35);
+      }
+      .hero-img {
+        width: 100%;
+        height: auto;
+        border-radius: 22px;
+        display: block;
+        box-shadow: 0 24px 60px rgba(7, 14, 25, 0.45);
+        margin-bottom: 42px;
+      }
+      .intro {
+        text-align: center;
+        max-width: 740px;
+        margin: 0 auto 52px;
+      }
+      .eyebrow {
+        font-size: 11px;
+        letter-spacing: 0.22em;
+        text-transform: uppercase;
+        color: var(--sky);
+        font-weight: 600;
+        margin-bottom: 10px;
+      }
+      h1 {
+        font-size: clamp(28px, 4.5vw, 42px);
+        font-weight: 300;
+        letter-spacing: -0.02em;
+        margin: 0 0 14px;
+        line-height: 1.18;
+      }
+      .intro p {
+        color: var(--muted);
+        font-size: 16px;
+        margin: 0 0 24px;
+      }
+      h2 {
+        font-size: 22px;
+        font-weight: 400;
+        margin: 0 0 18px;
+        letter-spacing: -0.01em;
+      }
+      .section {
+        margin-bottom: 52px;
+      }
+      .grid-3 {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+        gap: 16px;
+      }
+      .grid-2 {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+        gap: 16px;
+      }
+      .card {
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: 18px;
+        padding: 22px;
+        backdrop-filter: blur(16px);
+      }
+      .card-highlight {
+        border-color: rgba(94, 234, 212, 0.42);
+        background: rgba(16, 42, 46, 0.68);
+      }
+      .card h3 {
+        margin: 0 0 8px;
+        font-size: 16px;
+        font-weight: 500;
+        color: var(--text);
+      }
+      .card p {
+        margin: 0;
+        font-size: 13.5px;
+        color: var(--muted);
+      }
+      .tag {
+        display: inline-block;
+        font-family: 'JetBrains Mono', monospace;
+        font-size: 11px;
+        padding: 3px 9px;
+        border-radius: 999px;
+        margin-bottom: 12px;
+        border: 1px solid var(--border);
+        color: var(--sky);
+        background: rgba(15, 23, 42, 0.5);
+      }
+      .tag-teal {
+        color: var(--teal);
+        border-color: rgba(94, 234, 212, 0.35);
+      }
+      .tag-amber {
+        color: var(--amber);
+        border-color: rgba(252, 211, 77, 0.35);
+      }
+      .cta-box {
+        text-align: center;
+        padding: 36px 24px;
+        border-radius: 22px;
+        background: linear-gradient(145deg, rgba(16, 40, 56, 0.78), rgba(15, 44, 46, 0.72));
+        border: 1px solid rgba(125, 211, 252, 0.25);
+      }
+      .cta-box p {
+        color: var(--muted);
+        max-width: 560px;
+        margin: 0 auto 22px;
+        font-size: 14.5px;
+      }
+      footer {
+        margin-top: 48px;
+        padding-top: 20px;
+        border-top: 1px solid rgba(148, 163, 184, 0.14);
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: space-between;
+        gap: 12px;
+        font-size: 12px;
+        color: var(--subtle);
+      }
+      footer a {
+        color: var(--sky);
+        text-decoration: none;
+      }
+      footer a:hover {
+        text-decoration: underline;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="container">
+      <header>
+        <a class="brand" href="/">
+          <span class="dot"></span>
+          <span>Adaptive Pomodoro</span>
+        </a>
+        <div class="nav-actions">
+          <a
+            class="btn btn-ghost"
+            href="https://github.com/rooneypinto/Pomodoro-Adaptativo"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            GitHub
+          </a>
+          <a class="btn btn-primary" href="/">Launch App →</a>
+        </div>
+      </header>
+
+      <img
+        src="/assets/hero-banner.svg"
+        alt="Adaptive Pomodoro — Energy and Flow Copilot"
+        class="hero-img"
+      />
+
+      <section class="intro">
+        <div class="eyebrow">Calm Tech • Free &amp; Open Source</div>
+        <h1>A Pomodoro that adapts to your energy—instead of breaking your flow.</h1>
+        <p>
+          Human focus is not a rigid 25-minute factory shift. Adaptive Pomodoro is a free,
+          100% local-first focus copilot designed for computers, tablets, and smartphones.
+        </p>
+        <div style="display: flex; justify-content: center; gap: 12px; flex-wrap: wrap;">
+          <a class="btn btn-primary" href="/">Start Focusing Now →</a>
+          <a class="btn btn-ghost" href="#why-different">Why it’s different</a>
+        </div>
+      </section>
+
+      <section id="why-different" class="section">
+        <h2>Why Adaptive Pomodoro Is Different</h2>
+        <div class="grid-3">
+          <div class="card">
+            <span class="tag">Traditional Timers</span>
+            <h3>Rigid &amp; Interruptive</h3>
+            <p>
+              Force identical 25-minute blocks whether you are exhausted or in deep flow, shatter
+              concentration with loud buzzers, and leave breaks as dead countdowns that invite
+              doomscrolling.
+            </p>
+          </div>
+
+          <div class="card">
+            <span class="tag tag-amber">Surveillance Trackers</span>
+            <h3>Invasive &amp; Subscription-Locked</h3>
+            <p>
+              Require OS-level window monitoring, cloud accounts, and monthly fees—turning focus
+              into a stressful productivity score that feels like being watched.
+            </p>
+          </div>
+
+          <div class="card card-highlight">
+            <span class="tag tag-teal">Adaptive Pomodoro</span>
+            <h3>Energy-First, Private &amp; Calm</h3>
+            <p>
+              Starts in 1–2 clicks, protects flow with silent overtime, guides restorative breaks,
+              learns your rhythm locally with zero tracking, and stays 100% free forever.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <section class="section">
+        <h2>What Makes It Useful Every Day</h2>
+        <div class="grid-2">
+          <div class="card">
+            <span class="tag">01 • Energy Check-In</span>
+            <h3>Start Light on Low-Energy Days</h3>
+            <p>
+              Pick your energy (Low ~30%, Medium ~70%, High 100%) and context (Code, Study,
+              Writing, Admin). Low energy automatically offers a gentle 10-minute Micro-Pomodoro to
+              overcome inertia without guilt.
+            </p>
+          </div>
+
+          <div class="card">
+            <span class="tag tag-teal">02 • Flow Protection</span>
+            <h3>Silent Overtime &amp; 5:1 Proportional Breaks</h3>
+            <p>
+              At 00:00, a soft harmonic cue plays and the timer silently counts upward (+00:01...)
+              so you never lose momentum. When you finish, your break scales proportionally (5:1) to
+              your real focused time.
+            </p>
+          </div>
+
+          <div class="card">
+            <span class="tag tag-amber">03 • Active Guided Breaks</span>
+            <h3>Restorative Micro-Missions</h3>
+            <p>
+              Replace phone scrolling with quick, context-aware break rituals: an animated 60-second
+              4-4-6 breathing guide, a 20-20-20 eye-rest countdown, hydration, and neck stretches.
+            </p>
+          </div>
+
+          <div class="card">
+            <span class="tag">04 • Reactive Sound &amp; Free Music</span>
+            <h3>Offline Nature Audio + Radio &amp; Spotify</h3>
+            <p>
+              Synthesize multi-species forest birdsong, 3 rain textures, and brown/pink noise 100%
+              offline—plus commercial-free focus radio (FluxFM, France Musique, SomaFM, Radio
+              Paradise) and an official Spotify Focus embed.
+            </p>
+          </div>
+
+          <div class="card">
+            <span class="tag tag-teal">05 • Cognitive Wellbeing</span>
+            <h3>Thought Parking Lot &amp; Cognitive Battery</h3>
+            <p>
+              Press Cmd/Ctrl + K during focus to park stray thoughts in 2 seconds without leaving
+              flow. Track your sustainable Daily Cognitive Battery and 4×4 Cognitive Heatmap locally
+              instead of toxic hustle streaks.
+            </p>
+          </div>
+
+          <div class="card">
+            <span class="tag">06 • Multiplatform &amp; Multilingual</span>
+            <h3>3 Layouts, 6 Languages &amp; Installable PWA</h3>
+            <p>
+              Switch between Calm, Peaceful Orbital HUD, and Zen layouts. Available in English,
+              Portuguese, French, Spanish, German, and Luxembourgish—installable on computers,
+              tablets, and smartphones.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <section class="cta-box">
+        <div class="eyebrow">100% Local-First • Zero Ads • MIT Licensed</div>
+        <h2 style="margin-bottom: 10px;">Ready for calmer, deeper work?</h2>
+        <p>
+          Your history stays on your device, your hearing is protected with soft volume-capped cues,
+          and you can install the app in one click—no account required.
+        </p>
+        <a class="btn btn-primary" href="/">Open Adaptive Pomodoro →</a>
+      </section>
+
+      <footer>
+        <span>Adaptive Pomodoro — Flow &amp; Energy Copilot (MIT License)</span>
+        <span>
+          <a href="/">App</a> ·
+          <a
+            href="https://github.com/rooneypinto/Pomodoro-Adaptativo/blob/main/docs/SAFETY_AND_ETHICS.md"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            Safety &amp; Ethics
+          </a>
+          ·
+          <a
+            href="https://github.com/rooneypinto/Pomodoro-Adaptativo"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            Source Code
+          </a>
+        </span>
+      </footer>
+    </div>
+  </body>
+</html>

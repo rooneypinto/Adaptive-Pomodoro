@@ -1,6 +1,13 @@
 # Changelog
 
-All notable changes to **Pomodoro Adaptativo** are documented in this file.
+All notable changes to **Adaptive Pomodoro** are documented in this file.
+
+## [0.7.0] — 2026-12-16
+### Added
+- **Standalone Product Explainer Webpage (`about.html`):** Clean Calm Tech landing page explaining why Adaptive Pomodoro is different from traditional timers and surveillance trackers, highlighting its 6 core daily benefits, privacy/ethics promise, and direct launch CTA (bundled via Vite multi-page build and linked from the app footer).
+
+### Changed
+- Standardized all repository documentation, metadata, PWA manifest, and animated hero banner to consistent English (`Adaptive Pomodoro — Flow & Energy Copilot`) while preserving full 6-language UI localization (`PT`, `EN`, `FR`, `ES`, `DE`, `LB`) with English as the default fallback.
 
 ## [0.6.0] — 2026-12-16
 ### Added
