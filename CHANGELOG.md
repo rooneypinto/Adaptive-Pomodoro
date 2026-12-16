@@ -2,6 +2,13 @@
 
 All notable changes to **Adaptive Pomodoro** are documented in this file.
 
+## [1.3.1] — 2026-12-16
+### Added
+- **1-Click Automatic In-App Updates (`tauri-plugin-updater`):** Signed updater public key embedded + calm dismissible **Update & Restart** alert banner on launch so future updates install in one click without re-downloading.
+- **5 Mood & Color Atmosphere Themes:** Switch anytime between **Daylight** (light mode), **Soft Sky** (lighter default), **Forest**, **Sunset**, and **Midnight** via the top-bar Palette button or Settings.
+- **Clear Activity & Energy Labels:** Added **Focus Activity** and **Current Energy Level** headers above the check-in selectors in all 6 languages.
+- **Multilingual Overview Webpage & 4-Step How-to-Use Guide:** Deployed to GitHub Pages with uniform App Views cards and direct standalone desktop downloads.
+
 ## [1.3.0] — 2026-12-16
 ### Added
 - **Standalone Native Desktop App (Tauri v2):** Full native desktop release for macOS (Universal Apple Silicon + Intel `.dmg`), Windows (`.exe` / `.msi`), and Linux (`.AppImage` / `.deb`) with live menu bar / system tray countdown, Always-on-Top pinning, and compact window toggle.

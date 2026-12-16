@@ -9,6 +9,7 @@ import {
   Palette,
   Pin,
   Sliders,
+  X,
 } from 'lucide-react';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { AudioPanel } from './components/AudioPanel';
@@ -172,6 +173,7 @@ export function App() {
   const [shortcutBusy, setShortcutBusy] = useState(false);
   const [updateInfo, setUpdateInfo] = useState<AppUpdateInfo | null>(null);
   const [updateBusy, setUpdateBusy] = useState(false);
+  const [updateBannerDismissed, setUpdateBannerDismissed] = useState(false);
   const [updateProgress, setUpdateProgress] = useState<UpdaterProgress | null>(null);
   const [restarting, setRestarting] = useState(false);
   const updateProgressRef = useRef<UpdaterProgress | null>(null);
@@ -761,6 +763,51 @@ export function App() {
             </button>
           </div>
         </header>
+
+        {/* Calm 1-Click In-App Update Alert Banner (Desktop) */}
+        {desktopMode &&
+          !updateBannerDismissed &&
+          updateInfo?.status === 'available' &&
+          updateInfo.latestVersion && (
+            <div
+              role="status"
+              data-testid="desktop-update-banner"
+              className="mx-5 mb-2 px-3 py-2 rounded-xl bg-teal-500/15 border border-teal-400/40 flex items-center justify-between gap-2 text-xs text-teal-100"
+            >
+              <span className="truncate">
+                <strong>v{updateInfo.latestVersion}</strong> {t.updateAvailableLabel}
+              </span>
+              <div className="flex items-center gap-1.5 shrink-0">
+                <button
+                  type="button"
+                  disabled={updateBusy || restarting}
+                  onClick={() => {
+                    void handleInstallUpdate();
+                  }}
+                  className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-teal-400/25 hover:bg-teal-400/35 border border-teal-300/50 text-[11px] font-medium text-teal-50 transition-colors cursor-pointer disabled:opacity-60"
+                >
+                  <Download className="w-3 h-3" />
+                  <span>
+                    {restarting
+                      ? t.restartingApp
+                      : updateBusy && updateProgress?.total
+                        ? `${Math.min(100, Math.round((updateProgress.downloaded / updateProgress.total) * 100))}%`
+                        : updateBusy
+                          ? t.downloadingUpdate
+                          : t.downloadRestartBtn}
+                  </span>
+                </button>
+                <button
+                  type="button"
+                  aria-label="Dismiss update alert"
+                  onClick={() => setUpdateBannerDismissed(true)}
+                  className="p-1 rounded-lg text-teal-200/75 hover:text-teal-100 hover:bg-teal-400/15 cursor-pointer"
+                >
+                  <X className="w-3.5 h-3.5" />
+                </button>
+              </div>
+            </div>
+          )}
 
         {/* Scrollable Inner App Viewport */}
         <main className="flex-1 overflow-y-auto px-5 py-3 flex flex-col">

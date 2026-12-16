@@ -1,6 +1,6 @@
 [package]
 name = "adaptive-pomodoro"
-version = "1.3.0"
+version = "1.3.1"
 description = "Adaptive Pomodoro — Free, privacy-first, multiplatform Calm Focus & Energy Companion"
 authors = ["Rooney Pinto"]
 license = "MIT"
