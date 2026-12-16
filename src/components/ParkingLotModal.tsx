@@ -1,5 +1,6 @@
 import { Brain, CornerDownLeft, X } from 'lucide-react';
 import { useEffect, useRef, useState } from 'react';
+import { useI18n } from '../i18n/I18nContext';
 
 interface ParkingLotModalProps {
   open: boolean;
@@ -12,6 +13,7 @@ export function ParkingLotModal({
   onClose,
   onCapture,
 }: ParkingLotModalProps) {
+  const { t } = useI18n();
   const [value, setValue] = useState('');
   const inputRef = useRef<HTMLInputElement | null>(null);
 
@@ -48,7 +50,7 @@ export function ParkingLotModal({
       className="fixed inset-0 z-50 flex items-start justify-center pt-[18vh] px-4 bg-slate-950/65 backdrop-blur-sm"
       role="dialog"
       aria-modal="true"
-      aria-label="Estacionamento Mental"
+      aria-label={t.parkingTitle}
       onClick={(e) => {
         if (e.target === e.currentTarget) onClose();
       }}
@@ -60,12 +62,12 @@ export function ParkingLotModal({
         <div className="flex items-center justify-between text-xs text-slate-400">
           <span className="inline-flex items-center gap-1.5 text-sky-300 font-medium">
             <Brain className="w-3.5 h-3.5" />
-            Estacionamento Mental
+            {t.parkingTitle}
           </span>
           <button
             type="button"
             onClick={onClose}
-            aria-label="Fechar"
+            aria-label="Close"
             className="p-1 rounded-lg hover:bg-slate-800 text-slate-400 hover:text-slate-200 cursor-pointer"
           >
             <X className="w-3.5 h-3.5" />
@@ -78,18 +80,18 @@ export function ParkingLotModal({
           data-testid="parking-lot-input"
           value={value}
           onChange={(e) => setValue(e.target.value)}
-          placeholder="Despeje o pensamento aqui e volte ao flow..."
+          placeholder={t.parkingPlaceholder}
           className="w-full bg-slate-950/70 border border-slate-700/60 focus:border-sky-400/60 rounded-xl px-4 py-3 text-sm text-slate-100 placeholder:text-slate-500 focus:outline-none"
         />
 
         <div className="flex items-center justify-between text-[11px] text-slate-400">
-          <span>Ele reaparecerá somente na sua próxima pausa.</span>
+          <span>{t.parkingHint}</span>
           <button
             type="submit"
             disabled={!value.trim()}
             className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-sky-400/20 hover:bg-sky-400/30 disabled:opacity-40 border border-sky-400/40 text-sky-100 font-medium cursor-pointer"
           >
-            Salvar <CornerDownLeft className="w-3 h-3" />
+            {t.parkingSave} <CornerDownLeft className="w-3 h-3" />
           </button>
         </div>
       </form>

@@ -1,5 +1,4 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
-import { CONTEXT_OPTIONS } from '../domain/energyRules';
 import {
   formatOvertime,
   formatTimeMMSS,
@@ -7,6 +6,7 @@ import {
   getFocusRemainingSeconds,
   type TimerState,
 } from '../domain/timerEngine';
+import { useI18n } from '../i18n/I18nContext';
 
 interface DocumentPictureInPictureAPI {
   requestWindow: (options?: {
@@ -27,6 +27,7 @@ export function useMiniTimerPiP({
   onTogglePause,
   onPrimaryAction,
 }: UseMiniTimerPiPOptions) {
+  const { t } = useI18n();
   const pipWindowRef = useRef<Window | null>(null);
   const [isOpen, setIsOpen] = useState(false);
 
@@ -52,8 +53,7 @@ export function useMiniTimerPiP({
 
     const isFlow = current.phase === 'FLOW_OVERTIME';
     const isBreak = current.phase === 'BREAK';
-    const ctxLabel =
-      CONTEXT_OPTIONS.find((c) => c.id === current.context)?.label ?? 'Foco';
+    const ctxLabel = t.contexts[current.context];
 
     const bg = isBreak
       ? 'linear-gradient(155deg,#1b130c,#2a1c10)'
@@ -69,14 +69,18 @@ export function useMiniTimerPiP({
         : formatTimeMMSS(getFocusRemainingSeconds(current));
 
     const phaseText = current.isPaused
-      ? 'Em pausa'
+      ? t.pausedLabel
       : isBreak
-        ? 'Pausa Ativa'
+        ? t.breakBadge
         : isFlow
-          ? 'Flow Silencioso'
+          ? t.flowBadge
           : ctxLabel;
 
-    const primaryLabel = isBreak ? 'Novo ciclo' : isFlow ? 'Encerrar Flow' : 'Descansar';
+    const primaryLabel = isBreak
+      ? t.newCycleBtn
+      : isFlow
+        ? t.finishFlowBtn
+        : t.finishFocusBtn;
 
     doc.body.style.background = bg;
     const badgeEl = doc.getElementById('pip-badge');
@@ -93,14 +97,14 @@ export function useMiniTimerPiP({
       timeEl.style.color = isFlow ? '#99f6e4' : isBreak ? '#fef3c7' : '#f1f5f9';
     }
     if (pauseBtn) {
-      pauseBtn.textContent = current.isPaused ? 'Retomar' : 'Pausar';
+      pauseBtn.textContent = current.isPaused ? t.resumeBtn : t.pauseBtn;
     }
     if (primaryBtn) {
       primaryBtn.textContent = primaryLabel;
       primaryBtn.style.borderColor = `${accent}66`;
       primaryBtn.style.color = accent;
     }
-  }, []);
+  }, [t]);
 
   const openPiP = useCallback(async () => {
     if (!isSupported) return;

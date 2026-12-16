@@ -11,6 +11,8 @@ export const DEFAULT_PREFERENCES: UserPreferences = {
   soundEnabled: true,
   soundscape: 'off',
   soundscapeVolume: 0.35,
+  radioStation: 'off',
+  radioVolume: 0.35,
   customFocusMinutes: 25,
   useCustomForStandard: false,
 };

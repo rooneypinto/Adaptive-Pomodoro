@@ -1,0 +1,1245 @@
+export type Locale = 'pt' | 'en' | 'fr' | 'es' | 'de' | 'lb';
+
+export const LOCALE_OPTIONS: { code: Locale; short: string; name: string }[] = [
+  { code: 'pt', short: 'PT', name: 'Português' },
+  { code: 'en', short: 'EN', name: 'English' },
+  { code: 'fr', short: 'FR', name: 'Français' },
+  { code: 'es', short: 'ES', name: 'Español' },
+  { code: 'de', short: 'DE', name: 'Deutsch' },
+  { code: 'lb', short: 'LB', name: 'Lëtzebuergesch' },
+];
+
+export interface TranslationDictionary {
+  appName: string;
+  tagline: string;
+  footerLeft: string;
+  footerRight: string;
+  installApp: string;
+  insightsBtn: string;
+  muteCues: string;
+  enableCues: string;
+
+  // Check-in
+  checkInEyebrow: string;
+  checkInTitle: string;
+  checkInSubtitle: string;
+  sessionContextLabel: string;
+  customizeBtn: string;
+  cycleShort: string;
+  intentionPlaceholder: string;
+  customDurationHint: string;
+  reactiveAudioLabel: string;
+  freeRadioLabel: string;
+  applySuggestion: string;
+  startCta: string;
+  focusAbbr: string;
+  breakAbbr: string;
+
+  // Contexts
+  contexts: {
+    code: string;
+    study: string;
+    writing: string;
+    admin: string;
+  };
+
+  // Energy
+  energy: {
+    low: { label: string; badge: string; desc: string };
+    medium: { label: string; badge: string; desc: string };
+    high: { label: string; badge: string; desc: string };
+  };
+
+  // Timer
+  energyPrefix: string;
+  flowBadge: string;
+  pausedLabel: string;
+  flowExtraLabel: string;
+  focusingLabel: string;
+  totalFocused: string;
+  goalLabel: string;
+  flowBannerTitle: string;
+  flowBannerBreakPrefix: string;
+  flowSoftCeiling: string;
+  focusBannerPrefix: string;
+  focusBannerSuffix: string;
+  pauseBtn: string;
+  resumeBtn: string;
+  finishFlowBtn: string;
+  finishFocusBtn: string;
+  cancelSessionAria: string;
+  parkThoughtBtn: string;
+  miniPlayerOpen: string;
+  miniPlayerClose: string;
+
+  // Soundscapes & Radio
+  soundscapeStatusFlow: string;
+  soundscapeStatusClosing: string;
+  soundscapeStatusActive: string;
+  soundscapes: {
+    off: string;
+    rain_light: string;
+    rain_heavy: string;
+    rain_storm: string;
+    brown: string;
+    pink: string;
+    drone: string;
+  };
+  radioOff: string;
+  radioConnecting: string;
+  radioPlaying: string;
+  radioError: string;
+  jangoLabel: string;
+
+  // Parking Lot
+  parkingTitle: string;
+  parkingPlaceholder: string;
+  parkingHint: string;
+  parkingSave: string;
+  parkingCapturedHint: string;
+
+  // Break View
+  breakBadge: string;
+  breakSummaryFocused: string;
+  breakSummaryFlow: string;
+  breakSummaryRatio: string;
+  microMissionEyebrow: string;
+  swapMissionBtn: string;
+  eyeCountdownPrefix: string;
+  eyeRestDone: string;
+  eyeRestStartBtn: string;
+  missionDoneLabel: string;
+  missionMarkDoneBtn: string;
+  feelingPrompt: string;
+  feelings: {
+    drained: string;
+    steady: string;
+    energized: string;
+  };
+  resumeBreakBtn: string;
+  newCycleBtn: string;
+
+  // Breathing Guide
+  breathDone: string;
+  breathDoneMsg: string;
+  breathIdleMsg: string;
+  breathInspire: string;
+  breathHold: string;
+  breathExpire: string;
+  breathPause: string;
+  breathContinue: string;
+  breathStart: string;
+  breathReset: string;
+
+  // Break Missions
+  missions: {
+    'eye-20-20-20': { title: string; desc: string };
+    'breathing-60s': { title: string; desc: string };
+    'neck-stretch': { title: string; desc: string };
+    hydrate: { title: string; desc: string };
+    'posture-reset': { title: string; desc: string };
+  };
+
+  // Insights & History Drawer
+  drawerTitle: string;
+  drawerSubtitleSingle: string;
+  drawerSubtitlePlural: string;
+  batteryTitle: string;
+  batteryFresh: string;
+  batteryBalanced: string;
+  batteryRecharge: string;
+  batterySummary: (focusedMin: number, budgetMin: number) => string;
+  tabHistory: string;
+  tabHeatmap: string;
+  emptyHistoryTitle: string;
+  emptyHistoryDesc: string;
+  heatmapIntro: string;
+  clearHistoryBtn: string;
+  timeSlots: {
+    morning: string;
+    afternoon: string;
+    evening: string;
+    night: string;
+  };
+
+  // Copilot Suggestions
+  copilotBurnoutTitle: string;
+  copilotBurnoutMsg: string;
+  copilotPeakTitle: string;
+  copilotPeakMsg: (avgFlowMin: number, ctxLabel: string, slotLabel: string, rangeLabel: string) => string;
+}
+
+export const TRANSLATIONS: Record<Locale, TranslationDictionary> = {
+  pt: {
+    appName: 'Pomodoro Adaptativo',
+    tagline: 'Copiloto de Flow',
+    footerLeft: 'Copiloto de Energia & Flow • 100% Local-First',
+    footerRight: 'Sem vigilância • Sem alarmes intrusivos',
+    installApp: 'Instalar app',
+    insightsBtn: 'Insights',
+    muteCues: 'Silenciar sinais sonoros',
+    enableCues: 'Ativar sinais sonoros',
+
+    checkInEyebrow: 'Check-in de Energia & Contexto',
+    checkInTitle: 'Como está sua energia agora?',
+    checkInSubtitle: 'Escolha o contexto e toque no seu nível de energia para iniciar em 1 clique.',
+    sessionContextLabel: 'Contexto da sessão',
+    customizeBtn: 'Personalizar',
+    cycleShort: 'Ciclo',
+    intentionPlaceholder: 'Intenção opcional para este bloco (ex: refatorar hook de autenticação)...',
+    customDurationHint: 'Duração Média / Alta (Baixa mantém Micro-Pomodoro 10m):',
+    reactiveAudioLabel: 'Áudio generativo reativo',
+    freeRadioLabel: 'Rádio foco gratuita',
+    applySuggestion: 'Aplicar sugestão →',
+    startCta: 'Iniciar →',
+    focusAbbr: 'foco',
+    breakAbbr: 'pausa',
+
+    contexts: {
+      code: 'Código',
+      study: 'Estudo',
+      writing: 'Escrita',
+      admin: 'Reunião/Admin',
+    },
+
+    energy: {
+      low: {
+        label: 'Baixa',
+        badge: 'Micro-Pomodoro',
+        desc: 'Começo leve para vencer a inércia sem sobrecarregar.',
+      },
+      medium: {
+        label: 'Média',
+        badge: 'Ciclo Padrão',
+        desc: 'Ritmo equilibrado para trabalho consistente.',
+      },
+      high: {
+        label: 'Alta',
+        badge: 'Foco Profundo',
+        desc: 'Pronto para mergulhar — a prorrogação silenciosa protege seu flow.',
+      },
+    },
+
+    energyPrefix: 'Energia',
+    flowBadge: 'Prorrogação Silenciosa (Flow)',
+    pausedLabel: 'Em pausa',
+    flowExtraLabel: 'Tempo extra em flow',
+    focusingLabel: 'Em foco',
+    totalFocused: 'Total focado',
+    goalLabel: 'Meta',
+    flowBannerTitle: 'Seu ciclo terminou sem alarmes bruscos para proteger seu estado de flow.',
+    flowBannerBreakPrefix: 'Ao encerrar agora, sua pausa proporcional (5:1) será de',
+    flowSoftCeiling: 'Lembrete gentil: você já está há mais de 30 min em prorrogação — considere uma pausa restauradora em breve.',
+    focusBannerPrefix: 'Ao chegar em 00:00, o modo flow entra silenciosamente. Pausa estimada:',
+    focusBannerSuffix: '',
+    pauseBtn: 'Pausar',
+    resumeBtn: 'Retomar',
+    finishFlowBtn: 'Encerrar Flow e Descansar',
+    finishFocusBtn: 'Concluir e Descansar',
+    cancelSessionAria: 'Cancelar sessão',
+    parkThoughtBtn: 'Estacionar pensamento',
+    miniPlayerOpen: 'Mini-player',
+    miniPlayerClose: 'Fechar mini-player',
+
+    soundscapeStatusFlow: 'Textura profunda (Flow)',
+    soundscapeStatusClosing: 'Sinal suave de encerramento',
+    soundscapeStatusActive: 'Ativo',
+    soundscapes: {
+      off: 'Silêncio',
+      rain_light: 'Chuva Leve',
+      rain_heavy: 'Chuva Forte',
+      rain_storm: 'Chuva & Trovões',
+      brown: 'Ruído Marrom',
+      pink: 'Ruído Rosa',
+      drone: 'Pad Calmo',
+    },
+    radioOff: 'Desligada',
+    radioConnecting: 'Conectando...',
+    radioPlaying: 'No ar',
+    radioError: 'Indisponível offline',
+    jangoLabel: 'Abrir no Jango (grátis):',
+
+    parkingTitle: 'Estacionamento Mental',
+    parkingPlaceholder: 'Despeje o pensamento aqui e volte ao flow...',
+    parkingHint: 'Ele reaparecerá somente na sua próxima pausa.',
+    parkingSave: 'Salvar',
+    parkingCapturedHint: 'Capturados durante o foco',
+
+    breakBadge: 'Pausa Ativa & Restauradora',
+    breakSummaryFocused: 'Você focou por',
+    breakSummaryFlow: 'de flow',
+    breakSummaryRatio: 'Pausa calculada na proporção 5:1.',
+    microMissionEyebrow: 'Micro-missão anti-rolagem',
+    swapMissionBtn: 'Trocar',
+    eyeCountdownPrefix: 'Olhe para longe:',
+    eyeRestDone: 'Visão descansada!',
+    eyeRestStartBtn: 'Contar 20 segundos',
+    missionDoneLabel: 'Missão concluída',
+    missionMarkDoneBtn: 'Marcar como feita',
+    feelingPrompt: 'Como terminou o bloco?',
+    feelings: {
+      drained: 'Esgotado',
+      steady: 'Estável',
+      energized: 'Energizado',
+    },
+    resumeBreakBtn: 'Retomar pausa',
+    newCycleBtn: 'Novo ciclo',
+
+    breathDone: 'Concluído',
+    breathDoneMsg: 'Respiração concluída. Sinta a calma.',
+    breathIdleMsg: 'Ritmo 4-4-6 para desacelerar em 60 segundos',
+    breathInspire: 'Inspire lentamente',
+    breathHold: 'Segure suavemente',
+    breathExpire: 'Expire soltando os ombros',
+    breathPause: 'Pausar guia',
+    breathContinue: 'Continuar',
+    breathStart: 'Iniciar respiração',
+    breathReset: 'Reiniciar',
+
+    missions: {
+      'eye-20-20-20': {
+        title: 'Regra 20-20-20 para a visão',
+        desc: 'Tire os olhos da tela e fixe o olhar em um ponto a pelo menos 6 metros de distância por 20 segundos.',
+      },
+      'breathing-60s': {
+        title: 'Respiração guiada (60s)',
+        desc: 'Inspire por 4s, segure por 4s e expire suavemente por 6s para desacelerar o sistema nervoso.',
+      },
+      'neck-stretch': {
+        title: 'Alongamento cervical e ombros',
+        desc: 'Solte os ombros longe das orelhas, incline a cabeça suavemente para cada lado por 15 segundos e gire os punhos.',
+      },
+      hydrate: {
+        title: 'Levante-se e beba água',
+        desc: 'Afaste-se da mesa, dê alguns passos e tome um copo cheio de água longe do celular.',
+      },
+      'posture-reset': {
+        title: 'Descompressão de coluna',
+        desc: 'Fique em pé, entrelace os dedos acima da cabeça e espreguice-se profundamente por 30 segundos.',
+      },
+    },
+
+    drawerTitle: 'Autoconhecimento & Histórico',
+    drawerSubtitleSingle: '100% local no navegador (1 sessão)',
+    drawerSubtitlePlural: '100% local no navegador ({n} sessões)',
+    batteryTitle: 'Bateria Cognitiva de Hoje',
+    batteryFresh: 'Bateria plena',
+    batteryBalanced: 'Ritmo sustentável',
+    batteryRecharge: 'Hora de desacelerar',
+    batterySummary: (f, b) => `${f} min focados hoje de uma meta sustentável de ${b} min.`,
+    tabHistory: 'Histórico',
+    tabHeatmap: 'Mapa Cognitivo',
+    emptyHistoryTitle: 'Nenhuma sessão concluída ainda.',
+    emptyHistoryDesc: 'Complete um ciclo de foco para registrar energia, contexto e tempo extra em flow.',
+    heatmapIntro: 'Cruza seus horários do dia com cada categoria de tarefa, destacando onde você acumula mais foco e prorrogação em flow.',
+    clearHistoryBtn: 'Limpar histórico local',
+    timeSlots: {
+      morning: 'Manhã',
+      afternoon: 'Tarde',
+      evening: 'Noite',
+      night: 'Madrugada',
+    },
+
+    copilotBurnoutTitle: 'Proteção contra desgaste',
+    copilotBurnoutMsg: 'Seus últimos 2 blocos terminaram com sensação de desgaste. Que tal um Micro-Pomodoro (10m) leve para manter o ritmo sem forçar?',
+    copilotPeakTitle: 'Janela de pico de flow detectada',
+    copilotPeakMsg: (m, c, s, r) =>
+      `Você costuma estender +${m} min de flow em ${c} no período da ${s.toLowerCase()} (${r}). Um bloco de 35 min combina com seu ritmo agora.`,
+  },
+
+  en: {
+    appName: 'Adaptive Pomodoro',
+    tagline: 'Flow Copilot',
+    footerLeft: 'Energy & Flow Copilot • 100% Local-First',
+    footerRight: 'Zero surveillance • No jarring alarms',
+    installApp: 'Install app',
+    insightsBtn: 'Insights',
+    muteCues: 'Mute sound cues',
+    enableCues: 'Enable sound cues',
+
+    checkInEyebrow: 'Energy & Context Check-in',
+    checkInTitle: 'How is your energy right now?',
+    checkInSubtitle: 'Pick your context and tap an energy level to start in 1 click.',
+    sessionContextLabel: 'Session context',
+    customizeBtn: 'Customize',
+    cycleShort: 'Cycle',
+    intentionPlaceholder: 'Optional 1-line intention (e.g. refactor auth hook)...',
+    customDurationHint: 'Medium / High duration (Low keeps 10m Micro-Pomodoro):',
+    reactiveAudioLabel: 'Reactive generative audio',
+    freeRadioLabel: 'Free focus radio',
+    applySuggestion: 'Apply suggestion →',
+    startCta: 'Start →',
+    focusAbbr: 'focus',
+    breakAbbr: 'break',
+
+    contexts: {
+      code: 'Code',
+      study: 'Study',
+      writing: 'Writing',
+      admin: 'Admin/Meetings',
+    },
+
+    energy: {
+      low: {
+        label: 'Low',
+        badge: 'Micro-Pomodoro',
+        desc: 'Gentle start to overcome inertia without overwhelm.',
+      },
+      medium: {
+        label: 'Medium',
+        badge: 'Standard Cycle',
+        desc: 'Balanced rhythm for steady, sustainable work.',
+      },
+      high: {
+        label: 'High',
+        badge: 'Deep Focus',
+        desc: 'Ready to dive deep — silent overtime protects your flow.',
+      },
+    },
+
+    energyPrefix: 'Energy',
+    flowBadge: 'Silent Overtime (Flow)',
+    pausedLabel: 'Paused',
+    flowExtraLabel: 'Extra time in flow',
+    focusingLabel: 'Focusing',
+    totalFocused: 'Total focused',
+    goalLabel: 'Goal',
+    flowBannerTitle: 'Your cycle finished without jarring alarms to protect your flow state.',
+    flowBannerBreakPrefix: 'Stopping now grants a proportional (5:1) break of',
+    flowSoftCeiling: 'Gentle reminder: you have been in overtime for 30+ min — consider a restorative break soon.',
+    focusBannerPrefix: 'At 00:00, silent flow overtime begins automatically. Estimated break:',
+    focusBannerSuffix: '',
+    pauseBtn: 'Pause',
+    resumeBtn: 'Resume',
+    finishFlowBtn: 'End Flow & Rest',
+    finishFocusBtn: 'Finish & Rest',
+    cancelSessionAria: 'Cancel session',
+    parkThoughtBtn: 'Park a thought',
+    miniPlayerOpen: 'Mini-player',
+    miniPlayerClose: 'Close mini-player',
+
+    soundscapeStatusFlow: 'Deep texture (Flow)',
+    soundscapeStatusClosing: 'Gentle closing cue',
+    soundscapeStatusActive: 'Active',
+    soundscapes: {
+      off: 'Silence',
+      rain_light: 'Light Rain',
+      rain_heavy: 'Heavy Rain',
+      rain_storm: 'Rain & Thunder',
+      brown: 'Brown Noise',
+      pink: 'Pink Noise',
+      drone: 'Calm Pad',
+    },
+    radioOff: 'Off',
+    radioConnecting: 'Connecting...',
+    radioPlaying: 'Live',
+    radioError: 'Unavailable offline',
+    jangoLabel: 'Open on Jango (free):',
+
+    parkingTitle: 'Thought Parking Lot',
+    parkingPlaceholder: 'Dump the stray thought here and return to flow...',
+    parkingHint: 'It will resurface only during your next break.',
+    parkingSave: 'Save',
+    parkingCapturedHint: 'Captured during focus',
+
+    breakBadge: 'Active Restorative Break',
+    breakSummaryFocused: 'You focused for',
+    breakSummaryFlow: 'flow',
+    breakSummaryRatio: 'Break scaled at a 5:1 ratio.',
+    microMissionEyebrow: 'Anti-doomscroll micro-mission',
+    swapMissionBtn: 'Swap',
+    eyeCountdownPrefix: 'Look into the distance:',
+    eyeRestDone: 'Eyes rested!',
+    eyeRestStartBtn: 'Count 20 seconds',
+    missionDoneLabel: 'Mission complete',
+    missionMarkDoneBtn: 'Mark as done',
+    feelingPrompt: 'How did this block leave you?',
+    feelings: {
+      drained: 'Drained',
+      steady: 'Steady',
+      energized: 'Energized',
+    },
+    resumeBreakBtn: 'Resume break',
+    newCycleBtn: 'New cycle',
+
+    breathDone: 'Done',
+    breathDoneMsg: 'Breathing complete. Enjoy the calm.',
+    breathIdleMsg: '4-4-6 rhythm to unwind in 60 seconds',
+    breathInspire: 'Inhale slowly',
+    breathHold: 'Hold gently',
+    breathExpire: 'Exhale and drop your shoulders',
+    breathPause: 'Pause guide',
+    breathContinue: 'Continue',
+    breathStart: 'Start breathing',
+    breathReset: 'Reset',
+
+    missions: {
+      'eye-20-20-20': {
+        title: '20-20-20 Eye Rule',
+        desc: 'Look away from the screen at an object at least 20 feet (6m) away for 20 seconds.',
+      },
+      'breathing-60s': {
+        title: 'Guided Breathing (60s)',
+        desc: 'Inhale for 4s, hold for 4s, and exhale softly for 6s to calm your nervous system.',
+      },
+      'neck-stretch': {
+        title: 'Neck & Shoulder Stretch',
+        desc: 'Drop your shoulders away from your ears, tilt your head gently to each side for 15s, and roll your wrists.',
+      },
+      hydrate: {
+        title: 'Stand Up & Hydrate',
+        desc: 'Step away from your desk, take a few steps, and drink a full glass of water away from your phone.',
+      },
+      'posture-reset': {
+        title: 'Spine Decompression',
+        desc: 'Stand tall, interlace your fingers overhead, and stretch deeply for 30 seconds.',
+      },
+    },
+
+    drawerTitle: 'Self-Knowledge & History',
+    drawerSubtitleSingle: '100% local in your browser (1 session)',
+    drawerSubtitlePlural: '100% local in your browser ({n} sessions)',
+    batteryTitle: "Today's Cognitive Battery",
+    batteryFresh: 'Full capacity',
+    batteryBalanced: 'Sustainable pace',
+    batteryRecharge: 'Time to recharge',
+    batterySummary: (f, b) => `${f} min focused today out of a sustainable ${b} min daily budget.`,
+    tabHistory: 'History',
+    tabHeatmap: 'Cognitive Map',
+    emptyHistoryTitle: 'No completed sessions yet.',
+    emptyHistoryDesc: 'Complete a focus cycle to log energy, context, and extra flow time.',
+    heatmapIntro: 'Crosses time of day with each task category to reveal where you achieve the deepest focus and flow.',
+    clearHistoryBtn: 'Clear local history',
+    timeSlots: {
+      morning: 'Morning',
+      afternoon: 'Afternoon',
+      evening: 'Evening',
+      night: 'Late Night',
+    },
+
+    copilotBurnoutTitle: 'Burnout protection',
+    copilotBurnoutMsg: 'Your last 2 blocks ended feeling drained. Try a gentle 10m Micro-Pomodoro to keep momentum without pushing.',
+    copilotPeakTitle: 'Peak flow window detected',
+    copilotPeakMsg: (m, c, s, r) =>
+      `You typically extend +${m} min of flow in ${c} during the ${s.toLowerCase()} (${r}). A 35m block fits your rhythm now.`,
+  },
+
+  fr: {
+    appName: 'Pomodoro Adaptatif',
+    tagline: 'Copilote de Flow',
+    footerLeft: 'Copilote Énergie & Flow • 100% Local-First',
+    footerRight: 'Zéro surveillance • Sans alarmes brusques',
+    installApp: "Installer l'app",
+    insightsBtn: 'Aperçus',
+    muteCues: 'Couper les signaux sonores',
+    enableCues: 'Activer les signaux sonores',
+
+    checkInEyebrow: "Check-in d'Énergie & Contexte",
+    checkInTitle: 'Quel est votre niveau d’énergie ?',
+    checkInSubtitle: 'Choisissez le contexte et touchez votre énergie pour démarrer en 1 clic.',
+    sessionContextLabel: 'Contexte de session',
+    customizeBtn: 'Personnaliser',
+    cycleShort: 'Cycle',
+    intentionPlaceholder: 'Intention facultative (ex : refactoriser l’authentification)...',
+    customDurationHint: 'Durée Moyenne / Haute (Basse garde le Micro-Pomodoro 10m) :',
+    reactiveAudioLabel: 'Audio génératif réactif',
+    freeRadioLabel: 'Radio focus gratuite',
+    applySuggestion: 'Appliquer →',
+    startCta: 'Démarrer →',
+    focusAbbr: 'focus',
+    breakAbbr: 'pause',
+
+    contexts: {
+      code: 'Code',
+      study: 'Étude',
+      writing: 'Écriture',
+      admin: 'Réunion/Admin',
+    },
+
+    energy: {
+      low: {
+        label: 'Basse',
+        badge: 'Micro-Pomodoro',
+        desc: 'Démarrage doux pour vaincre l’inertie sans surcharge.',
+      },
+      medium: {
+        label: 'Moyenne',
+        badge: 'Cycle Standard',
+        desc: 'Rythme équilibré pour un travail régulier.',
+      },
+      high: {
+        label: 'Haute',
+        badge: 'Focus Profond',
+        desc: 'Prêt à plonger — la prolongation silencieuse protège votre flow.',
+      },
+    },
+
+    energyPrefix: 'Énergie',
+    flowBadge: 'Prolongation Silencieuse (Flow)',
+    pausedLabel: 'En pause',
+    flowExtraLabel: 'Temps bonus en flow',
+    focusingLabel: 'En concentration',
+    totalFocused: 'Total concentré',
+    goalLabel: 'Objectif',
+    flowBannerTitle: 'Votre cycle s’est terminé sans alarme brusque pour préserver votre flow.',
+    flowBannerBreakPrefix: 'En terminant maintenant, votre pause proportionnelle (5:1) sera de',
+    flowSoftCeiling: 'Rappel doux : plus de 30 min de prolongation — pensez à prendre une pause réparatrice.',
+    focusBannerPrefix: 'À 00:00, le mode flow démarre en silence. Pause estimée :',
+    focusBannerSuffix: '',
+    pauseBtn: 'Pause',
+    resumeBtn: 'Reprendre',
+    finishFlowBtn: 'Terminer le Flow',
+    finishFocusBtn: 'Terminer & Pause',
+    cancelSessionAria: 'Annuler la session',
+    parkThoughtBtn: 'Garer une pensée',
+    miniPlayerOpen: 'Mini-lecteur',
+    miniPlayerClose: 'Fermer mini-lecteur',
+
+    soundscapeStatusFlow: 'Texture profonde (Flow)',
+    soundscapeStatusClosing: 'Signal doux de fin',
+    soundscapeStatusActive: 'Actif',
+    soundscapes: {
+      off: 'Silence',
+      rain_light: 'Pluie Fine',
+      rain_heavy: 'Pluie Forte',
+      rain_storm: 'Pluie & Orage',
+      brown: 'Bruit Brun',
+      pink: 'Bruit Rose',
+      drone: 'Nappe Calme',
+    },
+    radioOff: 'Éteinte',
+    radioConnecting: 'Connexion...',
+    radioPlaying: 'En direct',
+    radioError: 'Indisponible hors-ligne',
+    jangoLabel: 'Ouvrir sur Jango (gratuit) :',
+
+    parkingTitle: 'Parking Mental',
+    parkingPlaceholder: 'Déposez votre pensée ici et revenez au flow...',
+    parkingHint: 'Elle réapparaîtra uniquement lors de votre prochaine pause.',
+    parkingSave: 'Enregistrer',
+    parkingCapturedHint: 'Capturées pendant le focus',
+
+    breakBadge: 'Pause Active & Réparatrice',
+    breakSummaryFocused: 'Concentration de',
+    breakSummaryFlow: 'de flow',
+    breakSummaryRatio: 'Pause calculée au ratio 5:1.',
+    microMissionEyebrow: 'Micro-mission anti-scrolling',
+    swapMissionBtn: 'Changer',
+    eyeCountdownPrefix: 'Regardez au loin :',
+    eyeRestDone: 'Yeux reposés !',
+    eyeRestStartBtn: 'Compter 20 secondes',
+    missionDoneLabel: 'Mission terminée',
+    missionMarkDoneBtn: 'Marquer comme fait',
+    feelingPrompt: 'Comment vous sentez-vous après ce bloc ?',
+    feelings: {
+      drained: 'Épuisé',
+      steady: 'Stable',
+      energized: 'Énergisé',
+    },
+    resumeBreakBtn: 'Reprendre la pause',
+    newCycleBtn: 'Nouveau cycle',
+
+    breathDone: 'Terminé',
+    breathDoneMsg: 'Respiration terminée. Savourez le calme.',
+    breathIdleMsg: 'Rythme 4-4-6 pour relâcher la pression en 60s',
+    breathInspire: 'Inspirez lentement',
+    breathHold: 'Retenez doucement',
+    breathExpire: 'Expirez en relâchant les épaules',
+    breathPause: 'Mettre en pause',
+    breathContinue: 'Continuer',
+    breathStart: 'Démarrer la respiration',
+    breathReset: 'Réinitialiser',
+
+    missions: {
+      'eye-20-20-20': {
+        title: 'Règle 20-20-20 pour les yeux',
+        desc: 'Quittez l’écran des yeux et fixez un point à au moins 6 mètres pendant 20 secondes.',
+      },
+      'breathing-60s': {
+        title: 'Respiration guidée (60s)',
+        desc: 'Inspirez 4s, retenez 4s et expirez doucement 6s pour apaiser votre système nerveux.',
+      },
+      'neck-stretch': {
+        title: 'Étirement nuque et épaules',
+        desc: 'Relâchez les épaules, inclinez doucement la tête de chaque côté 15s et tournez les poignets.',
+      },
+      hydrate: {
+        title: 'Levez-vous et buvez de l’eau',
+        desc: 'Éloignez-vous du bureau, faites quelques pas et buvez un grand verre d’eau loin du téléphone.',
+      },
+      'posture-reset': {
+        title: 'Décompression dorsale',
+        desc: 'Tenez-vous debout, entrelacez vos doigts au-dessus de la tête et étirez-vous 30 secondes.',
+      },
+    },
+
+    drawerTitle: 'Connaissance de Soi & Historique',
+    drawerSubtitleSingle: '100% local dans le navigateur (1 session)',
+    drawerSubtitlePlural: '100% local dans le navigateur ({n} sessions)',
+    batteryTitle: 'Batterie Cognitive du Jour',
+    batteryFresh: 'Pleine capacité',
+    batteryBalanced: 'Rythme durable',
+    batteryRecharge: 'Temps de ralentir',
+    batterySummary: (f, b) => `${f} min de focus aujourd’hui sur un budget durable de ${b} min.`,
+    tabHistory: 'Historique',
+    tabHeatmap: 'Carte Cognitive',
+    emptyHistoryTitle: 'Aucune session terminée.',
+    emptyHistoryDesc: 'Terminez un cycle pour enregistrer votre énergie, contexte et temps de flow.',
+    heatmapIntro: 'Croise les moments de la journée avec vos catégories pour révéler vos pics de flow.',
+    clearHistoryBtn: 'Effacer l’historique local',
+    timeSlots: {
+      morning: 'Matin',
+      afternoon: 'Après-midi',
+      evening: 'Soir',
+      night: 'Nuit',
+    },
+
+    copilotBurnoutTitle: 'Protection contre la fatigue',
+    copilotBurnoutMsg: 'Vos 2 derniers blocs se sont terminés en fatigue. Un Micro-Pomodoro (10m) doux est idéal maintenant.',
+    copilotPeakTitle: 'Fenêtre de pic de flow détectée',
+    copilotPeakMsg: (m, c, s, r) =>
+      `Vous prolongez souvent +${m} min en ${c} le ${s.toLowerCase()} (${r}). Un bloc de 35 min correspond à votre rythme.`,
+  },
+
+  es: {
+    appName: 'Pomodoro Adaptativo',
+    tagline: 'Copiloto de Flow',
+    footerLeft: 'Copiloto de Energía y Flow • 100% Local-First',
+    footerRight: 'Sin vigilancia • Sin alarmas bruscas',
+    installApp: 'Instalar app',
+    insightsBtn: 'Insights',
+    muteCues: 'Silenciar señales sonoras',
+    enableCues: 'Activar señales sonoras',
+
+    checkInEyebrow: 'Check-in de Energía y Contexto',
+    checkInTitle: '¿Cómo está tu energía ahora?',
+    checkInSubtitle: 'Elige el contexto y toca tu nivel de energía para empezar en 1 clic.',
+    sessionContextLabel: 'Contexto de la sesión',
+    customizeBtn: 'Personalizar',
+    cycleShort: 'Ciclo',
+    intentionPlaceholder: 'Intención opcional para este bloque (ej: refactorizar autenticación)...',
+    customDurationHint: 'Duración Media / Alta (Baja mantiene Micro-Pomodoro 10m):',
+    reactiveAudioLabel: 'Audio generativo reactivo',
+    freeRadioLabel: 'Radio focus gratuita',
+    applySuggestion: 'Aplicar sugerencia →',
+    startCta: 'Iniciar →',
+    focusAbbr: 'foco',
+    breakAbbr: 'pausa',
+
+    contexts: {
+      code: 'Código',
+      study: 'Estudio',
+      writing: 'Escritura',
+      admin: 'Reunión/Admin',
+    },
+
+    energy: {
+      low: {
+        label: 'Baja',
+        badge: 'Micro-Pomodoro',
+        desc: 'Inicio suave para vencer la inercia sin saturarte.',
+      },
+      medium: {
+        label: 'Media',
+        badge: 'Ciclo Estándar',
+        desc: 'Ritmo equilibrado para trabajo constante.',
+      },
+      high: {
+        label: 'Alta',
+        badge: 'Foco Profundo',
+        desc: 'Listo para sumergirte — la prórroga silenciosa protege tu flow.',
+      },
+    },
+
+    energyPrefix: 'Energía',
+    flowBadge: 'Prórroga Silenciosa (Flow)',
+    pausedLabel: 'En pausa',
+    flowExtraLabel: 'Tiempo extra en flow',
+    focusingLabel: 'En foco',
+    totalFocused: 'Total enfocado',
+    goalLabel: 'Meta',
+    flowBannerTitle: 'Tu ciclo terminó sin alarmas bruscas para proteger tu estado de flow.',
+    flowBannerBreakPrefix: 'Al terminar ahora, tu pausa proporcional (5:1) será de',
+    flowSoftCeiling: 'Recordatorio amable: llevas más de 30 min en prórroga — considera una pausa reparadora pronto.',
+    focusBannerPrefix: 'Al llegar a 00:00, el modo flow entra en silencio. Pausa estimada:',
+    focusBannerSuffix: '',
+    pauseBtn: 'Pausar',
+    resumeBtn: 'Reanudar',
+    finishFlowBtn: 'Cerrar Flow y Descansar',
+    finishFocusBtn: 'Terminar y Descansar',
+    cancelSessionAria: 'Cancelar sesión',
+    parkThoughtBtn: 'Aparcar pensamiento',
+    miniPlayerOpen: 'Mini-reproductor',
+    miniPlayerClose: 'Cerrar mini-reproductor',
+
+    soundscapeStatusFlow: 'Textura profunda (Flow)',
+    soundscapeStatusClosing: 'Señal suave de cierre',
+    soundscapeStatusActive: 'Activo',
+    soundscapes: {
+      off: 'Silencio',
+      rain_light: 'Lluvia Suave',
+      rain_heavy: 'Lluvia Fuerte',
+      rain_storm: 'Lluvia y Truenos',
+      brown: 'Ruido Marrón',
+      pink: 'Ruido Rosa',
+      drone: 'Pad Calmado',
+    },
+    radioOff: 'Apagada',
+    radioConnecting: 'Conectando...',
+    radioPlaying: 'En vivo',
+    radioError: 'No disponible sin red',
+    jangoLabel: 'Abrir en Jango (gratis):',
+
+    parkingTitle: 'Estacionamiento Mental',
+    parkingPlaceholder: 'Deja aquí el pensamiento y vuelve al flow...',
+    parkingHint: 'Reaparecerá solo en tu próxima pausa.',
+    parkingSave: 'Guardar',
+    parkingCapturedHint: 'Capturados durante el foco',
+
+    breakBadge: 'Pausa Activa y Reparadora',
+    breakSummaryFocused: 'Te enfocaste durante',
+    breakSummaryFlow: 'de flow',
+    breakSummaryRatio: 'Pausa calculada en proporción 5:1.',
+    microMissionEyebrow: 'Micro-misión anti-scroll',
+    swapMissionBtn: 'Cambiar',
+    eyeCountdownPrefix: 'Mira a lo lejos:',
+    eyeRestDone: '¡Vista descansada!',
+    eyeRestStartBtn: 'Contar 20 segundos',
+    missionDoneLabel: 'Misión completada',
+    missionMarkDoneBtn: 'Marcar como hecha',
+    feelingPrompt: '¿Cómo terminaste este bloque?',
+    feelings: {
+      drained: 'Agotado',
+      steady: 'Estable',
+      energized: 'Energizado',
+    },
+    resumeBreakBtn: 'Reanudar pausa',
+    newCycleBtn: 'Nuevo ciclo',
+
+    breathDone: 'Listo',
+    breathDoneMsg: 'Respiración completada. Disfruta la calma.',
+    breathIdleMsg: 'Ritmo 4-4-6 para relajarte en 60 segundos',
+    breathInspire: 'Inhala lentamente',
+    breathHold: 'Sostén suavemente',
+    breathExpire: 'Exhala soltando los hombros',
+    breathPause: 'Pausar guía',
+    breathContinue: 'Continuar',
+    breathStart: 'Iniciar respiración',
+    breathReset: 'Reiniciar',
+
+    missions: {
+      'eye-20-20-20': {
+        title: 'Regla 20-20-20 para la vista',
+        desc: 'Aparta la vista de la pantalla y mira un punto a al menos 6 metros durante 20 segundos.',
+      },
+      'breathing-60s': {
+        title: 'Respiración guiada (60s)',
+        desc: 'Inhala 4s, mantén 4s y exhala suavemente 6s para calmar el sistema nervioso.',
+      },
+      'neck-stretch': {
+        title: 'Estiramiento cervical y hombros',
+        desc: 'Relaja los hombros, inclina la cabeza suavemente a cada lado 15s y rota las muñecas.',
+      },
+      hydrate: {
+        title: 'Levántate y bebe agua',
+        desc: 'Aléjate del escritorio, da unos pasos y bebe un vaso de agua lejos del teléfono.',
+      },
+      'posture-reset': {
+        title: 'Descompresión de columna',
+        desc: 'Ponte de pie, entrelaza los dedos sobre la cabeza y estírate profundamente 30 segundos.',
+      },
+    },
+
+    drawerTitle: 'Autoconocimiento e Historial',
+    drawerSubtitleSingle: '100% local en tu navegador (1 sesión)',
+    drawerSubtitlePlural: '100% local en tu navegador ({n} sesiones)',
+    batteryTitle: 'Batería Cognitiva de Hoy',
+    batteryFresh: 'Capacidad plena',
+    batteryBalanced: 'Ritmo sostenible',
+    batteryRecharge: 'Hora de desacelerar',
+    batterySummary: (f, b) => `${f} min enfocados hoy de una meta sostenible de ${b} min.`,
+    tabHistory: 'Historial',
+    tabHeatmap: 'Mapa Cognitivo',
+    emptyHistoryTitle: 'Aún no hay sesiones completadas.',
+    emptyHistoryDesc: 'Completa un ciclo de foco para registrar energía, contexto y tiempo en flow.',
+    heatmapIntro: 'Cruza tus horarios del día con cada categoría para revelar tus momentos pico de flow.',
+    clearHistoryBtn: 'Limpiar historial local',
+    timeSlots: {
+      morning: 'Mañana',
+      afternoon: 'Tarde',
+      evening: 'Noche',
+      night: 'Madrugada',
+    },
+
+    copilotBurnoutTitle: 'Protección contra el desgaste',
+    copilotBurnoutMsg: 'Tus últimos 2 bloques terminaron con cansancio. Prueba un Micro-Pomodoro (10m) suave ahora.',
+    copilotPeakTitle: 'Ventana pico de flow detectada',
+    copilotPeakMsg: (m, c, s, r) =>
+      `Sueles extender +${m} min de flow en ${c} durante la ${s.toLowerCase()} (${r}). Un bloque de 35 min encaja bien ahora.`,
+  },
+
+  de: {
+    appName: 'Adaptiver Pomodoro',
+    tagline: 'Flow-Copilot',
+    footerLeft: 'Energie- & Flow-Copilot • 100% Lokal',
+    footerRight: 'Kein Tracking • Keine schrillen Alarme',
+    installApp: 'App installieren',
+    insightsBtn: 'Einblicke',
+    muteCues: 'Signaltöne stumm',
+    enableCues: 'Signaltöne an',
+
+    checkInEyebrow: 'Energie- & Kontext-Check-in',
+    checkInTitle: 'Wie ist deine Energie gerade?',
+    checkInSubtitle: 'Kontext wählen und Energie antippen — Start mit 1 Klick.',
+    sessionContextLabel: 'Sitzungskontext',
+    customizeBtn: 'Anpassen',
+    cycleShort: 'Zyklus',
+    intentionPlaceholder: 'Optionale Intention (z. B. Auth-Hook refaktorieren)...',
+    customDurationHint: 'Dauer Mittel / Hoch (Niedrig bleibt 10m Micro-Pomodoro):',
+    reactiveAudioLabel: 'Reaktives generatives Audio',
+    freeRadioLabel: 'Kostenloses Fokus-Radio',
+    applySuggestion: 'Vorschlag anwenden →',
+    startCta: 'Start →',
+    focusAbbr: 'Fokus',
+    breakAbbr: 'Pause',
+
+    contexts: {
+      code: 'Code',
+      study: 'Lernen',
+      writing: 'Schreiben',
+      admin: 'Meeting/Admin',
+    },
+
+    energy: {
+      low: {
+        label: 'Niedrig',
+        badge: 'Micro-Pomodoro',
+        desc: 'Sanfter Einstieg ohne Überforderung.',
+      },
+      medium: {
+        label: 'Mittel',
+        badge: 'Standardzyklus',
+        desc: 'Ausgewogener Rhythmus für stetige Arbeit.',
+      },
+      high: {
+        label: 'Hoch',
+        badge: 'Tiefer Fokus',
+        desc: 'Bereit zum Eintauchen — stille Verlängerung schützt deinen Flow.',
+      },
+    },
+
+    energyPrefix: 'Energie',
+    flowBadge: 'Stille Verlängerung (Flow)',
+    pausedLabel: 'Pausiert',
+    flowExtraLabel: 'Zusätzliche Flow-Zeit',
+    focusingLabel: 'Im Fokus',
+    totalFocused: 'Gesamt fokussiert',
+    goalLabel: 'Ziel',
+    flowBannerTitle: 'Dein Zyklus endete ohne schrillen Alarm, um deinen Flow zu schützen.',
+    flowBannerBreakPrefix: 'Wenn du jetzt beendest, beträgt deine proportionale Pause (5:1)',
+    flowSoftCeiling: 'Sanfter Hinweis: Über 30 Min. Verlängerung — gönne dir bald eine erholsame Pause.',
+    focusBannerPrefix: 'Bei 00:00 startet der Flow-Modus lautlos. Geschätzte Pause:',
+    focusBannerSuffix: '',
+    pauseBtn: 'Pause',
+    resumeBtn: 'Weiter',
+    finishFlowBtn: 'Flow beenden & Pause',
+    finishFocusBtn: 'Beenden & Pause',
+    cancelSessionAria: 'Sitzung abbrechen',
+    parkThoughtBtn: 'Gedanken parken',
+    miniPlayerOpen: 'Mini-Player',
+    miniPlayerClose: 'Mini-Player schließen',
+
+    soundscapeStatusFlow: 'Tiefe Textur (Flow)',
+    soundscapeStatusClosing: 'Sanftes Ausklingen',
+    soundscapeStatusActive: 'Aktiv',
+    soundscapes: {
+      off: 'Stille',
+      rain_light: 'Leichter Regen',
+      rain_heavy: 'Starker Regen',
+      rain_storm: 'Regen & Donner',
+      brown: 'Braunes Rauschen',
+      pink: 'Rosa Rauschen',
+      drone: 'Ruhiger Pad',
+    },
+    radioOff: 'Aus',
+    radioConnecting: 'Verbinde...',
+    radioPlaying: 'Live',
+    radioError: 'Offline nicht verfügbar',
+    jangoLabel: 'Auf Jango öffnen (kostenlos):',
+
+    parkingTitle: 'Gedanken-Parkplatz',
+    parkingPlaceholder: 'Gedanken kurz ablegen und zurück in den Flow...',
+    parkingHint: 'Erscheint erst in deiner nächsten Pause wieder.',
+    parkingSave: 'Speichern',
+    parkingCapturedHint: 'Während des Fokus notiert',
+
+    breakBadge: 'Aktive Erholungspause',
+    breakSummaryFocused: 'Fokussiert für',
+    breakSummaryFlow: 'Flow',
+    breakSummaryRatio: 'Pause im Verhältnis 5:1 berechnet.',
+    microMissionEyebrow: 'Anti-Scroll Mikro-Mission',
+    swapMissionBtn: 'Wechseln',
+    eyeCountdownPrefix: 'In die Ferne blicken:',
+    eyeRestDone: 'Augen entspannt!',
+    eyeRestStartBtn: '20 Sekunden zählen',
+    missionDoneLabel: 'Mission erledigt',
+    missionMarkDoneBtn: 'Als erledigt markieren',
+    feelingPrompt: 'Wie fühlst du dich nach diesem Block?',
+    feelings: {
+      drained: 'Erschöpft',
+      steady: 'Stabil',
+      energized: 'Energiegeladen',
+    },
+    resumeBreakBtn: 'Pause fortsetzen',
+    newCycleBtn: 'Neuer Zyklus',
+
+    breathDone: 'Fertig',
+    breathDoneMsg: 'Atemübung beendet. Genieße die Ruhe.',
+    breathIdleMsg: '4-4-6 Rhythmus zum Entspannen in 60 Sekunden',
+    breathInspire: 'Langsam einatmen',
+    breathHold: 'Sanft halten',
+    breathExpire: 'Ausatmen & Schultern lösen',
+    breathPause: 'Pausieren',
+    breathContinue: 'Weiter',
+    breathStart: 'Atmung starten',
+    breathReset: 'Zurücksetzen',
+
+    missions: {
+      'eye-20-20-20': {
+        title: '20-20-20 Augenregel',
+        desc: 'Blicke vom Bildschirm weg auf einen Punkt in mindestens 6 Metern Entfernung für 20 Sekunden.',
+      },
+      'breathing-60s': {
+        title: 'Geführtes Atmen (60s)',
+        desc: '4s einatmen, 4s halten und 6s sanft ausatmen, um das Nervensystem zu beruhigen.',
+      },
+      'neck-stretch': {
+        title: 'Nacken & Schultern dehnen',
+        desc: 'Schultern entspannt sinken lassen, Kopf je 15s sanft zur Seite neigen und Handgelenke kreisen.',
+      },
+      hydrate: {
+        title: 'Aufstehen & Wasser trinken',
+        desc: 'Steh kurz auf, mach ein paar Schritte und trink ein Glas Wasser fernab vom Handy.',
+      },
+      'posture-reset': {
+        title: 'Wirbelsäule strecken',
+        desc: 'Aufrecht hinstellen, Finger über dem Kopf verschränken und 30 Sekunden tief strecken.',
+      },
+    },
+
+    drawerTitle: 'Selbsterkenntnis & Verlauf',
+    drawerSubtitleSingle: '100% lokal im Browser (1 Sitzung)',
+    drawerSubtitlePlural: '100% lokal im Browser ({n} Sitzungen)',
+    batteryTitle: 'Heutige kognitive Batterie',
+    batteryFresh: 'Volle Kapazität',
+    batteryBalanced: 'Nachhaltiges Tempo',
+    batteryRecharge: 'Zeit zum Aufladen',
+    batterySummary: (f, b) => `${f} Min. heute fokussiert von einem nachhaltigen Ziel von ${b} Min.`,
+    tabHistory: 'Verlauf',
+    tabHeatmap: 'Kognitive Karte',
+    emptyHistoryTitle: 'Noch keine Sitzungen abgeschlossen.',
+    emptyHistoryDesc: 'Schließe einen Fokuszyklus ab, um Energie, Kontext und Flow-Zeit zu erfassen.',
+    heatmapIntro: 'Verknüpft Tageszeiten mit deinen Kategorien und zeigt deine besten Flow-Phasen.',
+    clearHistoryBtn: 'Lokalen Verlauf löschen',
+    timeSlots: {
+      morning: 'Morgen',
+      afternoon: 'Nachmittag',
+      evening: 'Abend',
+      night: 'Nacht',
+    },
+
+    copilotBurnoutTitle: 'Schutz vor Erschöpfung',
+    copilotBurnoutMsg: 'Deine letzten 2 Blöcke endeten erschöpft. Ein sanfter 10m Micro-Pomodoro hält den Rhythmus leicht.',
+    copilotPeakTitle: 'Flow-Hochphase erkannt',
+    copilotPeakMsg: (m, c, s, r) =>
+      `Bei ${c} am ${s} (${r}) verlängerst du oft um +${m} Min. Ein 35-Min.-Block passt jetzt gut.`,
+  },
+
+  lb: {
+    appName: 'Adaptive Pomodoro',
+    tagline: 'Flow-Copilot',
+    footerLeft: 'Energie- & Flow-Copilot • 100% Lokal',
+    footerRight: 'Keng Iwwerwaachung • Keng haart Alarmer',
+    installApp: 'App installéieren',
+    insightsBtn: 'Ablécker',
+    muteCues: 'Téin ausmaachen',
+    enableCues: 'Téin umaachen',
+
+    checkInEyebrow: 'Energie- & Kontext-Check-in',
+    checkInTitle: 'Wéi ass deng Energie elo?',
+    checkInSubtitle: 'Wiel de Kontext an tipp op deng Energie fir mat 1 Klick ze starten.',
+    sessionContextLabel: 'Kontext vun der Sessioun',
+    customizeBtn: 'Upassen',
+    cycleShort: 'Zyklus',
+    intentionPlaceholder: 'Optional Intentioun (z. B. Auth-Hook refaktoréieren)...',
+    customDurationHint: 'Dauer Mëttel / Héich (Niddreg hält 10m Micro-Pomodoro):',
+    reactiveAudioLabel: 'Reaktiven generativen Audio',
+    freeRadioLabel: 'Gratis Fokus-Radio',
+    applySuggestion: 'Virschlag uwenden →',
+    startCta: 'Starten →',
+    focusAbbr: 'Fokus',
+    breakAbbr: 'Paus',
+
+    contexts: {
+      code: 'Code',
+      study: 'Léieren',
+      writing: 'Schreiwen',
+      admin: 'Reunioun/Admin',
+    },
+
+    energy: {
+      low: {
+        label: 'Niddreg',
+        badge: 'Micro-Pomodoro',
+        desc: 'Liichten Ufank fir d’Inertie ouni Stress ze iwwerwannen.',
+      },
+      medium: {
+        label: 'Mëttel',
+        badge: 'Standard-Zyklus',
+        desc: 'Ausgeglachene Rhythmus fir stänneg Aarbecht.',
+      },
+      high: {
+        label: 'Héich',
+        badge: 'Déiwe Fokus',
+        desc: 'Bereet fir anzedauchen — déi roueg Verlängerung schützt däi Flow.',
+      },
+    },
+
+    energyPrefix: 'Energie',
+    flowBadge: 'Roueg Verlängerung (Flow)',
+    pausedLabel: 'Pauséiert',
+    flowExtraLabel: 'Extra Zäit am Flow',
+    focusingLabel: 'Am Fokus',
+    totalFocused: 'Total fokusséiert',
+    goalLabel: 'Zil',
+    flowBannerTitle: 'Däin Zyklus ass ouni haarten Alarm op en Enn gaangen, fir däi Flow ze schützen.',
+    flowBannerBreakPrefix: 'Wann s du elo ophäls, ass deng proportional Paus (5:1)',
+    flowSoftCeiling: 'Sanften Hiwäis: Iwwer 30 Min. Verlängerung — huel geschwënn eng erhuelsam Paus.',
+    focusBannerPrefix: 'Bei 00:00 start de Flow-Modus roueg. Geschate Paus:',
+    focusBannerSuffix: '',
+    pauseBtn: 'Paus',
+    resumeBtn: 'Weider',
+    finishFlowBtn: 'Flow ophalen & Paus',
+    finishFocusBtn: 'Ophalen & Paus',
+    cancelSessionAria: 'Sessioun ofbriechen',
+    parkThoughtBtn: 'Gedanke parken',
+    miniPlayerOpen: 'Mini-Player',
+    miniPlayerClose: 'Mini-Player zoumaachen',
+
+    soundscapeStatusFlow: 'Déif Textur (Flow)',
+    soundscapeStatusClosing: 'Sanft Ofschloss-Signal',
+    soundscapeStatusActive: 'Aktiv',
+    soundscapes: {
+      off: 'Rou',
+      rain_light: 'Liichte Reen',
+      rain_heavy: 'Staarke Reen',
+      rain_storm: 'Reen & Donner',
+      brown: 'Bronge Kaméidi',
+      pink: 'Rosa Kaméidi',
+      drone: 'Rouege Pad',
+    },
+    radioOff: 'Aus',
+    radioConnecting: 'Verbënnt...',
+    radioPlaying: 'Live',
+    radioError: 'Offline net disponibel',
+    jangoLabel: 'Op Jango opmaachen (gratis):',
+
+    parkingTitle: 'Gedanke-Parking',
+    parkingPlaceholder: 'Schreif de Gedanke kuerz hei an zréck an de Flow...',
+    parkingHint: 'E kënnt eréischt an denger nächster Paus erëm.',
+    parkingSave: 'Späicheren',
+    parkingCapturedHint: 'Wärend dem Fokus notéiert',
+
+    breakBadge: 'Aktiv Erhuelungspaus',
+    breakSummaryFocused: 'Fokusséiert fir',
+    breakSummaryFlow: 'Flow',
+    breakSummaryRatio: 'Paus am Verhältnis 5:1 berechent.',
+    microMissionEyebrow: 'Anti-Scroll Mikro-Missioun',
+    swapMissionBtn: 'Wiesselen',
+    eyeCountdownPrefix: 'Kuck an d’Wäit:',
+    eyeRestDone: 'Aen erhuelt!',
+    eyeRestStartBtn: '20 Sekonnen zielen',
+    missionDoneLabel: 'Missioun fäerdeg',
+    missionMarkDoneBtn: 'Als gemaach markéieren',
+    feelingPrompt: 'Wéi fills du dech no dësem Block?',
+    feelings: {
+      drained: 'Erschöpft',
+      steady: 'Stabil',
+      energized: 'Voller Energie',
+    },
+    resumeBreakBtn: 'Paus weiderféieren',
+    newCycleBtn: 'Neien Zyklus',
+
+    breathDone: 'Fäerdeg',
+    breathDoneMsg: 'Ootmung fäerdeg. Genéiss d’Rou.',
+    breathIdleMsg: '4-4-6 Rhythmus fir an 60 Sekonnen ofzeschalten',
+    breathInspire: 'Lues anootmen',
+    breathHold: 'Sanft halen',
+    breathExpire: 'Ausootmen & Schëllere lassloossen',
+    breathPause: 'Pauséieren',
+    breathContinue: 'Weider',
+    breathStart: 'Ootmung starten',
+    breathReset: 'Zrécksetzen',
+
+    missions: {
+      'eye-20-20-20': {
+        title: '20-20-20 Aereegel',
+        desc: 'Kuck vum Ecran ewech op e Punkt op mindestens 6 Meter Distanz fir 20 Sekonnen.',
+      },
+      'breathing-60s': {
+        title: 'Geféiert Ootmung (60s)',
+        desc: '4s anootmen, 4s halen a 6s sanft ausootmen fir däin Nervesystem ze berouegen.',
+      },
+      'neck-stretch': {
+        title: 'Genéck & Schëllere strecken',
+        desc: 'Looss d’Schëllere falen, leet de Kapp sanft 15s op all Säit a dréin d’Handgelenker.',
+      },
+      hydrate: {
+        title: 'Opstoen & Waasser drénken',
+        desc: 'Stéi kuerz op, maach e puer Schrëtt an drénk e Glas Waasser ewech vum Handy.',
+      },
+      'posture-reset': {
+        title: 'Réck entlaaschten',
+        desc: 'Stéi riicht, verschränk d’Fangeren iwwer dem Kapp a streck dech 30 Sekonnen déif.',
+      },
+    },
+
+    drawerTitle: 'Selbsterkenntnis & Verlaf',
+    drawerSubtitleSingle: '100% lokal am Browser (1 Sessioun)',
+    drawerSubtitlePlural: '100% lokal am Browser ({n} Sessiounen)',
+    batteryTitle: 'Kognitiv Batterie vun haut',
+    batteryFresh: 'Voll Kapazitéit',
+    batteryBalanced: 'Nohaltege Rhythmus',
+    batteryRecharge: 'Zäit fir opzelueden',
+    batterySummary: (f, b) => `${f} Min. haut fokusséiert vun engem nohaltege Budget vu ${b} Min.`,
+    tabHistory: 'Verlaf',
+    tabHeatmap: 'Kognitiv Kaart',
+    emptyHistoryTitle: 'Nach keng Sessioun ofgeschloss.',
+    emptyHistoryDesc: 'Maach e Fokus-Zyklus fäerdeg fir Energie, Kontext a Flow-Zäit ze späicheren.',
+    heatmapIntro: 'Verbannt Dageszäite mat denge Kategorien fir deng bescht Flow-Zäiten ze weisen.',
+    clearHistoryBtn: 'Lokale Verlaf läschen',
+    timeSlots: {
+      morning: 'Moies',
+      afternoon: 'Mëttes',
+      evening: 'Owes',
+      night: 'Nuets',
+    },
+
+    copilotBurnoutTitle: 'Schutz géint Middegkeet',
+    copilotBurnoutMsg: 'Deng lescht 2 Bléck ware midd. Probéier elo e liichte 10m Micro-Pomodoro.',
+    copilotPeakTitle: 'Flow-Héichphase erkannt',
+    copilotPeakMsg: (m, c, s, r) =>
+      `Bei ${c} ${s.toLowerCase()} (${r}) verlängers du dacks ëm +${m} Min. E 35-Min.-Block passt elo gutt.`,
+  },
+};
+
+export function detectInitialLocale(): Locale {
+  if (typeof navigator === 'undefined') return 'pt';
+  const lang = (navigator.language || 'pt').toLowerCase();
+  if (lang.startsWith('lb')) return 'lb';
+  if (lang.startsWith('de')) return 'de';
+  if (lang.startsWith('fr')) return 'fr';
+  if (lang.startsWith('es')) return 'es';
+  if (lang.startsWith('en')) return 'en';
+  return 'pt';
+}
