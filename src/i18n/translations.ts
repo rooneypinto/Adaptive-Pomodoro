@@ -203,8 +203,8 @@ export interface TranslationDictionary {
 export const TRANSLATIONS: Record<Locale, TranslationDictionary> = {
   pt: {
     appName: 'Pomodoro Adaptativo',
-    tagline: 'Copiloto de Flow',
-    footerLeft: 'Copiloto de Energia & Flow • 100% Local-First',
+    tagline: 'Companheiro de Foco',
+    footerLeft: 'Companheiro de Energia & Flow • 100% Local-First',
     footerRight: 'Sem vigilância • Sem alarmes intrusivos',
     installApp: 'Instalar app',
     insightsBtn: 'Insights',
@@ -410,8 +410,8 @@ export const TRANSLATIONS: Record<Locale, TranslationDictionary> = {
 
   en: {
     appName: 'Adaptive Pomodoro',
-    tagline: 'Flow Copilot',
-    footerLeft: 'Energy & Flow Copilot • 100% Local-First',
+    tagline: 'Calm Focus Companion',
+    footerLeft: 'Energy & Flow Companion • 100% Local-First',
     footerRight: 'Zero surveillance • No jarring alarms',
     installApp: 'Install app',
     insightsBtn: 'Insights',
@@ -617,8 +617,8 @@ export const TRANSLATIONS: Record<Locale, TranslationDictionary> = {
 
   fr: {
     appName: 'Pomodoro Adaptatif',
-    tagline: 'Copilote de Flow',
-    footerLeft: 'Copilote Énergie & Flow • 100% Local-First',
+    tagline: 'Compagnon de Flow',
+    footerLeft: 'Compagnon Énergie & Flow • 100% Local-First',
     footerRight: 'Zéro surveillance • Sans alarmes brusques',
     installApp: "Installer l'app",
     insightsBtn: 'Aperçus',
@@ -824,8 +824,8 @@ export const TRANSLATIONS: Record<Locale, TranslationDictionary> = {
 
   es: {
     appName: 'Pomodoro Adaptativo',
-    tagline: 'Copiloto de Flow',
-    footerLeft: 'Copiloto de Energía y Flow • 100% Local-First',
+    tagline: 'Compañero de Flow',
+    footerLeft: 'Compañero de Energía y Flow • 100% Local-First',
     footerRight: 'Sin vigilancia • Sin alarmas bruscas',
     installApp: 'Instalar app',
     insightsBtn: 'Insights',
@@ -1031,8 +1031,8 @@ export const TRANSLATIONS: Record<Locale, TranslationDictionary> = {
 
   de: {
     appName: 'Adaptiver Pomodoro',
-    tagline: 'Flow-Copilot',
-    footerLeft: 'Energie- & Flow-Copilot • 100% Lokal',
+    tagline: 'Fokus-Begleiter',
+    footerLeft: 'Energie- & Flow-Begleiter • 100% Lokal',
     footerRight: 'Kein Tracking • Keine schrillen Alarme',
     installApp: 'App installieren',
     insightsBtn: 'Einblicke',
@@ -1238,8 +1238,8 @@ export const TRANSLATIONS: Record<Locale, TranslationDictionary> = {
 
   lb: {
     appName: 'Adaptive Pomodoro',
-    tagline: 'Flow-Copilot',
-    footerLeft: 'Energie- & Flow-Copilot • 100% Lokal',
+    tagline: 'Fokus-Begleeder',
+    footerLeft: 'Energie- & Flow-Begleeder • 100% Lokal',
     footerRight: 'Keng Iwwerwaachung • Keng haart Alarmer',
     installApp: 'App installéieren',
     insightsBtn: 'Ablécker',

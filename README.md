@@ -1,10 +1,10 @@
 <p align="center">
-  <img src="./public/assets/hero-banner.svg" alt="Adaptive Pomodoro — Energy and Flow Copilot" width="100%" />
+  <img src="./public/assets/hero-banner.svg" alt="Adaptive Pomodoro — Calm Focus & Energy Companion" width="100%" />
 </p>
 
-# Adaptive Pomodoro — Flow & Energy Copilot
+# Adaptive Pomodoro — Calm Focus & Energy Companion
 
-> **A free, open-source, privacy-first, multiplatform Adaptive Pomodoro Copilot** that replaces rigid timers and jarring alarms with energy-aware cycles, silent flow overtime, dynamic offline nature soundscapes, free focus radio & Spotify embeds, and active restorative breaks.
+> **A free, open-source, privacy-first, multiplatform Adaptive Pomodoro Companion** that replaces rigid timers and jarring alarms with energy-aware cycles, silent flow overtime, dynamic offline nature soundscapes, free focus radio & Spotify embeds, and active restorative breaks.
 
 [![Release v1.3.0](https://img.shields.io/badge/Release-v1.3.0-10b981.svg)](https://github.com/rooneypinto/Adaptive-Pomodoro/releases/latest)
 [![Desktop App](https://img.shields.io/badge/Desktop_App-macOS_%7C_Win_%7C_Linux-5eead4.svg)](#quick-install-macos-linux--windows)
@@ -66,7 +66,7 @@ Download the standalone native desktop app (~6 MB on macOS, ~2.3 MB on Windows, 
   * Official **Spotify Focus Embed Player** (curated playlists + validated custom `open.spotify.com` links) and 1-click **Jango** station launchers.
 * **Active Guided Breaks (Anti-Doomscrolling):** Animated **60s 4-4-6 Breathing Guide**, **20-20-20 Eye Rest countdown**, hydration, and posture stretches.
 * **Thought Parking Lot (`Cmd/Ctrl + K`):** Capture stray thoughts in 2 seconds without leaving flow; review them during your break.
-* **Zero-Surveillance Self-Learning Copilot:** Tracks your sustainable **Daily Cognitive Battery**, surfaces burnout & peak-flow nudges locally, and plots a **4×4 Cognitive Heatmap**.
+* **Zero-Surveillance Self-Learning Insights:** Tracks your sustainable **Daily Cognitive Battery**, surfaces burnout & peak-flow nudges locally, and plots a **4×4 Cognitive Heatmap**.
 * **Floating Mini-Timer (Picture-in-Picture):** Pop out an always-on-top mini-timer on desktop browsers.
 
 ---
