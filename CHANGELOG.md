@@ -2,6 +2,16 @@
 
 All notable changes to **Adaptive Pomodoro** are documented in this file.
 
+## [1.3.0] — 2026-12-16
+### Added
+- **Standalone Native Desktop App (Tauri v2):** Full native desktop release for macOS (Universal Apple Silicon + Intel `.dmg`), Windows (`.exe` / `.msi`), and Linux (`.AppImage` / `.deb`) with live menu bar / system tray countdown, Always-on-Top pinning, and compact window toggle.
+- **Global System-Wide Thought Parking Lot Shortcut:** Press `Cmd/Ctrl + Shift + P` from any app to jump straight into the Thought Parking Lot without breaking focus (configurable in Settings).
+- **Native Frameless macOS Overlay Titlebar:** Seamless traffic-light integration and draggable top chrome.
+- **In-App Auto-Updater & Supply-Chain Verification:** Built-in `tauri-plugin-updater` support, automated GitHub Actions multiplatform releases, `SHA256SUMS.txt`, and SLSA build provenance attestations (`gh attestation verify`).
+- **OS-Aware Standalone Download Sheet:** Auto-detects macOS, Windows, or Linux to surface native desktop installers first, with PWA/mobile as a clean fallback.
+### Improved
+- **App Views Screenshot Gallery:** Cropped all 4 showcase screenshots tightly to the app frame with transparent rounded corners and zero screen background.
+
 ## [1.2.0] — 2026-12-16
 ### Added
 - **Resizable Native App Frame:** Drag-to-resize right edge & bottom-right corner handles (double-click to reset) plus a 1-click top-bar size toggle (`Compact` · `Medium` · `Wide` · `Full`), persisted locally.

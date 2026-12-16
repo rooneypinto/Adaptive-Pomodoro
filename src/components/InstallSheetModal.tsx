@@ -27,7 +27,7 @@ function getDesktopDownloadMeta(os: PlatformOS): {
   switch (os) {
     case 'macos':
       return {
-        label: 'Download for macOS (.dmg — Apple Signed)',
+        label: 'Download for macOS (.dmg — Universal)',
         badge: 'macOS Detected',
         description:
           'Native menu bar timer, Always-on-Top window & instant offline focus.',

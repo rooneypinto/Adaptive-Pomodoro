@@ -66,13 +66,30 @@ Full UI localization with automatic browser language detection and instant top-b
 
 ## Installing on Computer, Tablet & Smartphone
 
-Adaptive Pomodoro is an **installable offline-first PWA** today, with a clean architecture ready for native desktop (Tauri v2) and mobile store builds (Capacitor) — see [docs/MULTIPLATFORM_ROADMAP.md](./docs/MULTIPLATFORM_ROADMAP.md).
+### Standalone Desktop App (Recommended — macOS, Windows, Linux)
+
+Download the latest native standalone installer (~10 MB, built with **Tauri v2**, zero browser chrome) from [**GitHub Releases**](https://github.com/rooneypinto/Adaptive-Pomodoro/releases/latest):
+
+* **macOS (Apple Silicon & Intel):** Download the universal `.dmg`, drag **Adaptive Pomodoro** into **Applications**.
+  * *First-launch note for open-source macOS builds:* Because this free open-source project is built transparently on GitHub Actions without a paid Apple Developer certificate yet, macOS Gatekeeper may prompt once on first open. Open **System Settings → Privacy & Security → Open Anyway**, or run:
+    ```bash
+    xattr -dr com.apple.quarantine "/Applications/Adaptive Pomodoro.app"
+    ```
+* **Windows:** Download the `.exe` (NSIS) or `.msi` installer.
+* **Linux:** Download the `.AppImage` or `.deb` package.
+
+**Verify any download (zero-trust supply-chain proof):** Every release is built reproducibly on GitHub-hosted runners with `SHA256SUMS.txt` and **SLSA Build Provenance Attestations**:
+```bash
+gh attestation verify <downloaded-file> --repo rooneypinto/Adaptive-Pomodoro
+```
+
+### Web & Mobile (Offline-First PWA)
 
 Explore the [Product Overview Webpage](./about.html) (`/about.html` when running locally) for a visual walkthrough of why Adaptive Pomodoro is different.
 
-* **macOS / Windows / Linux (Chrome, Edge, Brave, Arc):** Click **"Install app"** in the top bar (or the install icon in the address bar).
 * **iPhone & iPad (Safari):** Tap **Share → Add to Home Screen**.
 * **Android (Chrome / Edge):** Tap **"Install app"** in the top bar or **Menu → Install app**.
+* **Desktop Browser Fallback:** Click **"Install app"** in the top bar to download the native app or install as a PWA.
 
 ---
 

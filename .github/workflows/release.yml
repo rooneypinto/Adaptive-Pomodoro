@@ -191,9 +191,24 @@ jobs:
         with:
           subject-path: "release-artifacts/*"
 
-      - name: Create Draft GitHub Release
+      - name: Create GitHub Release
         uses: softprops/action-gh-release@v2
         with:
-          draft: true
+          draft: false
           generate_release_notes: true
+          body: |
+            ## Standalone Desktop Installers (macOS · Windows · Linux)
+
+            - **macOS (Apple Silicon & Intel):** Download the universal `.dmg` and drag **Adaptive Pomodoro** to **Applications**.
+              - *First-launch note:* If macOS Gatekeeper prompts on first open for this free open-source build, go to **System Settings → Privacy & Security → Open Anyway**, or run:
+                `xattr -dr com.apple.quarantine "/Applications/Adaptive Pomodoro.app"`
+            - **Windows:** Download the `.exe` (NSIS) or `.msi` installer.
+            - **Linux:** Download the `.AppImage` or `.deb` package.
+
+            ### Verify Integrity & Build Provenance
+            Every binary is built reproducibly on GitHub-hosted runners and attested with SLSA provenance:
+            ```bash
+            gh attestation verify <filename> --repo rooneypinto/Adaptive-Pomodoro
+            ```
+            Checksums for all assets are published in `SHA256SUMS.txt`.
           files: release-artifacts/*
