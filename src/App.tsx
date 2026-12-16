@@ -36,15 +36,35 @@ import { usePomodoro } from './hooks/usePomodoro';
 import { useSessionHistory } from './hooks/useSessionHistory';
 import { useI18n } from './i18n/I18nContext';
 import {
+  APP_VERSION,
+  checkForAppUpdate,
+  DEFAULT_PARKING_LOT_SHORTCUT,
+  detectPlatformOS,
+  formatShortcutForDisplay,
+  getDesktopInfo,
+  getGlobalShortcutStatus,
+  installAppUpdate,
   isDesktopApp,
+  onParkingLotOpenRequested,
+  onUpdaterProgress,
   setDesktopAlwaysOnTop,
+  setDesktopCompactWindow,
+  setGlobalShortcut,
+  setGlobalShortcutEnabled,
+  syncGlobalShortcut,
   updateTrayStatus,
+  type AppUpdateInfo,
+  type DesktopInfo,
+  type GlobalShortcutStatus,
+  type PlatformOS,
+  type UpdaterProgress,
 } from './services/desktopBridge';
 
 type AppTab = 'focus' | 'audio' | 'insights' | 'settings';
 type FramePreset = 'compact' | 'medium' | 'wide' | 'full';
 
 const FRAME_SIZE_KEY = 'pomodoro_adaptativo_frame_size_v1';
+const GLOBAL_SHORTCUT_KEY = 'pomodoro_adaptativo_global_shortcut_v1';
 const FRAME_PRESET_WIDTHS: Record<Exclude<FramePreset, 'full'>, number> = {
   compact: 440,
   medium: 580,
@@ -55,6 +75,11 @@ interface SavedFrameSize {
   preset: FramePreset;
   width: number;
   height: number | null;
+}
+
+interface SavedGlobalShortcutPref {
+  shortcut: string;
+  enabled: boolean;
 }
 
 function loadFrameSize(): SavedFrameSize {
@@ -74,18 +99,78 @@ function loadFrameSize(): SavedFrameSize {
   return { preset: 'compact', width: 460, height: null };
 }
 
+function loadSavedShortcutPref(): SavedGlobalShortcutPref {
+  try {
+    const raw = localStorage.getItem(GLOBAL_SHORTCUT_KEY);
+    if (raw) {
+      const parsed = JSON.parse(raw) as Partial<SavedGlobalShortcutPref>;
+      if (typeof parsed.shortcut === 'string' && parsed.shortcut.trim()) {
+        return {
+          shortcut: parsed.shortcut.trim(),
+          enabled: typeof parsed.enabled === 'boolean' ? parsed.enabled : true,
+        };
+      }
+    }
+  } catch {
+    // ignore
+  }
+  return {
+    shortcut: DEFAULT_PARKING_LOT_SHORTCUT,
+    enabled: true,
+  };
+}
+
+function saveShortcutPref(pref: SavedGlobalShortcutPref): void {
+  try {
+    localStorage.setItem(GLOBAL_SHORTCUT_KEY, JSON.stringify(pref));
+  } catch {
+    // ignore
+  }
+}
+
+function resolveDesktopOs(os?: string): PlatformOS {
+  if (os === 'macos' || os === 'windows' || os === 'linux') {
+    return os;
+  }
+  return detectPlatformOS();
+}
+
 export function App() {
   const { t } = useI18n();
   const [activeTab, setActiveTab] = useState<AppTab>('focus');
   const [parkingModalOpen, setParkingModalOpen] = useState(false);
+  const [parkingFocusTrigger, setParkingFocusTrigger] = useState(0);
   const [installModalOpen, setInstallModalOpen] = useState(false);
   const desktopMode = useMemo(() => isDesktopApp(), []);
+  const [desktopInfo, setDesktopInfo] = useState<DesktopInfo | null>(null);
   const [alwaysOnTop, setAlwaysOnTop] = useState(false);
+  const [isCompactWindow, setIsCompactWindow] = useState(false);
+  const [shortcutStatus, setShortcutStatus] = useState<GlobalShortcutStatus>(() => {
+    const saved = loadSavedShortcutPref();
+    return {
+      shortcut: saved.shortcut,
+      enabled: saved.enabled,
+      registered: saved.enabled,
+      error: null,
+    };
+  });
+  const [shortcutBusy, setShortcutBusy] = useState(false);
+  const [updateInfo, setUpdateInfo] = useState<AppUpdateInfo | null>(null);
+  const [updateBusy, setUpdateBusy] = useState(false);
+  const [updateProgress, setUpdateProgress] = useState<UpdaterProgress | null>(null);
+  const [restarting, setRestarting] = useState(false);
+  const updateProgressRef = useRef<UpdaterProgress | null>(null);
   const [frameSize, setFrameSize] = useState<SavedFrameSize>(() =>
     loadFrameSize(),
   );
   const frameRef = useRef<HTMLDivElement | null>(null);
   const { canInstall, isInstalled, promptInstall } = useInstallPrompt();
+
+  const desktopOs = useMemo(
+    () => resolveDesktopOs(desktopInfo?.os),
+    [desktopInfo?.os],
+  );
+  const isMacDesktop = desktopMode && desktopOs === 'macos';
 
   useEffect(() => {
     try {
@@ -94,6 +179,73 @@ export function App() {
       // ignore
     }
   }, [frameSize]);
+
+  // Desktop metadata, global Parking Lot shortcut sync/listener, and updater check
+  useEffect(() => {
+    if (!desktopMode) return;
+
+    let disposed = false;
+    let unlistenParking: (() => void) | undefined;
+    let unlistenProgress: (() => void) | undefined;
+
+    void getDesktopInfo().then((info) => {
+      if (!disposed && info) {
+        setDesktopInfo(info);
+      }
+    });
+
+    const saved = loadSavedShortcutPref();
+    const differsFromDefault =
+      saved.shortcut !== DEFAULT_PARKING_LOT_SHORTCUT || !saved.enabled;
+
+    void (differsFromDefault
+      ? syncGlobalShortcut(saved.shortcut, saved.enabled)
+      : getGlobalShortcutStatus()
+    ).then((status) => {
+      if (!disposed && status) {
+        setShortcutStatus(status);
+      }
+    });
+
+    void onParkingLotOpenRequested(() => {
+      if (disposed) return;
+      setParkingModalOpen(true);
+      setParkingFocusTrigger((n) => n + 1);
+    }).then((unlisten) => {
+      if (disposed) {
+        unlisten();
+      } else {
+        unlistenParking = unlisten;
+      }
+    });
+
+    void onUpdaterProgress((progress) => {
+      if (disposed) return;
+      updateProgressRef.current = progress;
+      setUpdateProgress(progress);
+    }).then((unlisten) => {
+      if (disposed) {
+        unlisten();
+      } else {
+        unlistenProgress = unlisten;
+      }
+    });
+
+    const updateTimer = window.setTimeout(() => {
+      void checkForAppUpdate().then((info) => {
+        if (!disposed && info.status === 'available') {
+          setUpdateInfo(info);
+        }
+      });
+    }, 2500);
+
+    return () => {
+      disposed = true;
+      window.clearTimeout(updateTimer);
+      unlistenParking?.();
+      unlistenProgress?.();
+    };
+  }, [desktopMode]);
 
   const cycleFramePreset = () => {
     setFrameSize((prev) => {
@@ -105,6 +257,12 @@ export function App() {
         height: null,
       };
     });
+  };
+
+  const handleToggleCompactWindow = () => {
+    const next = !isCompactWindow;
+    setIsCompactWindow(next);
+    void setDesktopCompactWindow(next);
   };
 
   const startResizeDrag = (
@@ -156,6 +314,83 @@ export function App() {
   const handleToggleAlwaysOnTop = async () => {
     const next = await setDesktopAlwaysOnTop(!alwaysOnTop);
     setAlwaysOnTop(next);
+  };
+
+  const handleToggleGlobalShortcut = async (enabled: boolean) => {
+    setShortcutBusy(true);
+    try {
+      const status = await setGlobalShortcutEnabled(enabled);
+      if (status) {
+        setShortcutStatus(status);
+        saveShortcutPref({ shortcut: status.shortcut, enabled: status.enabled });
+      }
+    } finally {
+      setShortcutBusy(false);
+    }
+  };
+
+  const handleChangeGlobalShortcut = async (shortcut: string) => {
+    setShortcutBusy(true);
+    try {
+      const status = await setGlobalShortcut(shortcut);
+      if (status) {
+        setShortcutStatus(status);
+        saveShortcutPref({ shortcut: status.shortcut, enabled: status.enabled });
+      }
+    } finally {
+      setShortcutBusy(false);
+    }
+  };
+
+  const handleCheckUpdate = async () => {
+    setUpdateBusy(true);
+    updateProgressRef.current = null;
+    setUpdateProgress(null);
+    try {
+      const info = await checkForAppUpdate();
+      setUpdateInfo(info);
+    } finally {
+      setUpdateBusy(false);
+    }
+  };
+
+  const handleInstallUpdate = async () => {
+    setUpdateBusy(true);
+    const initialProgress: UpdaterProgress = { downloaded: 0, total: null };
+    updateProgressRef.current = initialProgress;
+    setUpdateProgress(initialProgress);
+    const result = await installAppUpdate();
+    if (result.ok) {
+      setRestarting(true);
+      return;
+    }
+
+    // On Windows passive NSIS installs, the installer may terminate/teardown IPC after downloading
+    const errMsg = (result.error ?? '').toLowerCase();
+    const isUpdaterFailure =
+      /signature|verify|checksum|hash|network|timeout|status|http|invalid|corrupt/.test(
+        errMsg,
+      );
+    if (
+      desktopOs === 'windows' &&
+      (updateProgressRef.current?.downloaded ?? 0) > 0 &&
+      !isUpdaterFailure
+    ) {
+      setRestarting(true);
+      return;
+    }
+
+    setUpdateBusy(false);
+    updateProgressRef.current = null;
+    setUpdateProgress(null);
+    setUpdateInfo((prev) => ({
+      status: 'error',
+      currentVersion: desktopInfo?.version ?? APP_VERSION,
+      latestVersion: prev?.latestVersion ?? null,
+      notes: prev?.notes ?? null,
+      date: prev?.date ?? null,
+      error: result.error ?? 'Update failed',
+    }));
   };
 
   const {
@@ -293,9 +528,16 @@ export function App() {
     { id: 'settings', label: t.layoutLabel, icon: Sliders },
   ];
 
+  const shortcutHint =
+    desktopMode && shortcutStatus.enabled
+      ? formatShortcutForDisplay(shortcutStatus.shortcut, desktopOs)
+      : undefined;
+
   return (
     <div
-      className={`relative isolate min-h-screen w-full flex items-center justify-center sm:p-6 calm-canvas ${themeClass}`}
+      className={`relative isolate w-full flex items-center justify-center calm-canvas ${themeClass} ${
+        desktopMode ? 'h-screen overflow-hidden' : 'min-h-screen sm:p-6'
+      }`}
     >
       <DynamicBackground
         layoutMode={prefs.layoutMode}
@@ -307,7 +549,7 @@ export function App() {
         ref={frameRef}
         data-testid="native-app-shell"
         style={
-          frameSize.preset === 'full'
+          desktopMode || frameSize.preset === 'full'
             ? undefined
             : {
                 maxWidth: `${frameSize.width}px`,
@@ -315,24 +557,32 @@ export function App() {
               }
         }
         className={`relative w-full flex flex-col justify-between calm-card overflow-hidden transition-[max-width,border-radius] duration-200 ${
-          frameSize.preset === 'full'
-            ? 'min-h-screen sm:rounded-2xl max-w-4xl sm:min-h-[90vh]'
-            : 'min-h-screen sm:min-h-[660px] sm:max-h-[92vh] sm:rounded-[30px] sm:shadow-[0_28px_80px_rgba(4,10,20,0.55)]'
+          desktopMode
+            ? 'h-screen max-w-none rounded-none border-0'
+            : frameSize.preset === 'full'
+              ? 'min-h-screen sm:rounded-2xl max-w-4xl sm:min-h-[90vh]'
+              : 'min-h-screen sm:min-h-[660px] sm:max-h-[92vh] sm:rounded-[30px] sm:shadow-[0_28px_80px_rgba(4,10,20,0.55)]'
         }`}
       >
         {/* Compact Native App Title Strip */}
         <header
-          className={`px-5 pt-4 pb-2 flex items-center justify-between transition-opacity duration-500 ${
+          data-tauri-drag-region={desktopMode ? true : undefined}
+          className={`pt-4 pb-2 flex items-center gap-2 transition-opacity duration-500 ${
+            isMacDesktop ? 'pl-20 pr-5' : 'px-5'
+          } ${desktopMode ? 'select-none' : ''} ${
             isZenActive ? 'opacity-20 hover:opacity-100' : 'opacity-100'
           }`}
         >
-          <div className="flex items-center gap-2">
+          <div
+            data-tauri-drag-region={desktopMode ? true : undefined}
+            className="flex items-center gap-2 min-w-0"
+          >
             <svg
               width="20"
               height="20"
               viewBox="0 0 24 24"
               aria-hidden="true"
-              className="shrink-0"
+              className="shrink-0 pointer-events-none"
             >
               <circle
                 cx="12"
@@ -353,21 +603,46 @@ export function App() {
                 className="animate-gentle-pulse"
               />
             </svg>
-            <span className="text-xs font-medium tracking-wide text-slate-200">
+            <span className="text-xs font-medium tracking-wide text-slate-200 min-w-0 truncate pointer-events-none">
               {t.appName}
             </span>
           </div>
 
-          <div className="flex items-center gap-1.5">
+          <div
+            data-tauri-drag-region={desktopMode ? true : undefined}
+            className="flex-1 self-stretch min-w-2"
+          />
+
+          <div className="flex items-center gap-1.5 shrink-0">
             <button
               type="button"
               data-testid="frame-size-btn"
-              onClick={cycleFramePreset}
-              title={`Frame size: ${frameSize.preset} (click to cycle)`}
-              aria-label="Resize app window"
-              className="hidden sm:inline-flex items-center justify-center p-1.5 rounded-full bg-slate-950/45 hover:bg-slate-800/70 border border-slate-700/45 text-slate-400 hover:text-slate-100 transition-colors cursor-pointer"
+              onClick={desktopMode ? handleToggleCompactWindow : cycleFramePreset}
+              title={
+                desktopMode
+                  ? isCompactWindow
+                    ? t.expandModeLabel
+                    : t.compactModeLabel
+                  : `Frame size: ${frameSize.preset} (click to cycle)`
+              }
+              aria-label={
+                desktopMode
+                  ? isCompactWindow
+                    ? t.expandModeLabel
+                    : t.compactModeLabel
+                  : 'Resize app window'
+              }
+              className={`${
+                desktopMode ? 'inline-flex' : 'hidden sm:inline-flex'
+              } items-center justify-center p-1.5 rounded-full bg-slate-950/45 hover:bg-slate-800/70 border border-slate-700/45 text-slate-400 hover:text-slate-100 transition-colors cursor-pointer`}
             >
-              {frameSize.preset === 'full' ? (
+              {desktopMode ? (
+                isCompactWindow ? (
+                  <Maximize2 className="w-3.5 h-3.5" />
+                ) : (
+                  <Minimize2 className="w-3.5 h-3.5" />
+                )
+              ) : frameSize.preset === 'full' ? (
                 <Minimize2 className="w-3.5 h-3.5" />
               ) : (
                 <Maximize2 className="w-3.5 h-3.5" />
@@ -382,8 +657,8 @@ export function App() {
                   void handleToggleAlwaysOnTop();
                 }}
                 aria-pressed={alwaysOnTop}
-                title={alwaysOnTop ? 'Unpin from top' : 'Pin on top'}
-                aria-label={alwaysOnTop ? 'Unpin from top' : 'Pin on top'}
+                title={alwaysOnTop ? t.pinnedOnTopLabel : t.pinOnTopLabel}
+                aria-label={alwaysOnTop ? t.pinnedOnTopLabel : t.pinOnTopLabel}
                 className={`inline-flex items-center gap-1 px-2 py-1 rounded-full border text-[11px] font-medium transition-colors cursor-pointer ${
                   alwaysOnTop
                     ? 'bg-teal-400/20 border-teal-400/50 text-teal-200'
@@ -392,10 +667,25 @@ export function App() {
               >
                 <Pin className={`w-3 h-3 ${alwaysOnTop ? 'fill-current' : ''}`} />
                 <span className="hidden sm:inline">
-                  {alwaysOnTop ? 'Pinned' : 'Pin on top'}
+                  {alwaysOnTop ? t.pinnedOnTopLabel : t.pinOnTopLabel}
                 </span>
               </button>
             )}
+
+            {desktopMode &&
+              updateInfo?.status === 'available' &&
+              updateInfo.latestVersion && (
+                <button
+                  type="button"
+                  data-testid="desktop-update-badge"
+                  onClick={() => setActiveTab('settings')}
+                  title={`${t.updateAvailableLabel}: v${updateInfo.latestVersion}`}
+                  className="inline-flex items-center gap-1 px-2 py-1 rounded-full bg-teal-400/15 hover:bg-teal-400/25 border border-teal-400/45 text-[11px] font-medium text-teal-200 transition-colors cursor-pointer"
+                >
+                  <Download className="w-3 h-3" />
+                  <span>v{updateInfo.latestVersion}</span>
+                </button>
+              )}
 
             {!isInstalled && !desktopMode && (
               <button
@@ -431,108 +721,131 @@ export function App() {
         </header>
 
         {/* Scrollable Inner App Viewport */}
-        <main className="flex-1 overflow-y-auto px-5 py-3 flex flex-col justify-center">
-          {activeTab === 'focus' && (
-            <>
-              {(state.phase === 'IDLE' || state.phase === 'CHECK_IN') && (
-                <EnergyCheckIn
-                  selectedContext={state.context}
-                  layoutMode={prefs.layoutMode}
-                  customFocusMinutes={prefs.customFocusMinutes}
-                  useCustomForStandard={prefs.useCustomForStandard}
-                  suggestion={copilotSuggestion}
-                  onSelectContext={selectContext}
-                  onSelectCustomMinutes={setCustomFocusMinutes}
-                  onStartSession={(energy, options) =>
-                    startSession(energy, options)
-                  }
-                />
-              )}
+        <main className="flex-1 overflow-y-auto px-5 py-3 flex flex-col">
+          <div className="my-auto w-full">
+            {activeTab === 'focus' && (
+              <>
+                {(state.phase === 'IDLE' || state.phase === 'CHECK_IN') && (
+                  <EnergyCheckIn
+                    selectedContext={state.context}
+                    layoutMode={prefs.layoutMode}
+                    customFocusMinutes={prefs.customFocusMinutes}
+                    useCustomForStandard={prefs.useCustomForStandard}
+                    suggestion={copilotSuggestion}
+                    onSelectContext={selectContext}
+                    onSelectCustomMinutes={setCustomFocusMinutes}
+                    onStartSession={(energy, options) =>
+                      startSession(energy, options)
+                    }
+                  />
+                )}
 
-              {(state.phase === 'FOCUSING' ||
-                state.phase === 'FLOW_OVERTIME') && (
-                <TimerDisplay
-                  state={state}
-                  layoutMode={prefs.layoutMode}
-                  soundscape={prefs.soundscape}
-                  soundscapeVolume={prefs.soundscapeVolume}
-                  radioStation={prefs.radioStation}
-                  radioVolume={prefs.radioVolume}
-                  radioStatus={radioStatus}
-                  parkedCount={pendingCount}
-                  pipSupported={pipSupported}
-                  pipOpen={pipOpen}
-                  onSelectSoundscape={setSoundscape}
-                  onChangeVolume={setSoundscapeVolume}
-                  onSelectRadioStation={setRadioStation}
-                  onChangeRadioVolume={setRadioVolume}
-                  onOpenParkingLot={() => setParkingModalOpen(true)}
-                  onTogglePiP={() => {
-                    void togglePiP();
-                  }}
-                  onTogglePause={togglePause}
-                  onFinishFocus={finishFocusAndTakeBreak}
-                  onCancel={cancelToIdle}
-                />
-              )}
+                {(state.phase === 'FOCUSING' ||
+                  state.phase === 'FLOW_OVERTIME') && (
+                  <TimerDisplay
+                    state={state}
+                    layoutMode={prefs.layoutMode}
+                    soundscape={prefs.soundscape}
+                    soundscapeVolume={prefs.soundscapeVolume}
+                    radioStation={prefs.radioStation}
+                    radioVolume={prefs.radioVolume}
+                    radioStatus={radioStatus}
+                    parkedCount={pendingCount}
+                    pipSupported={pipSupported}
+                    pipOpen={pipOpen}
+                    onSelectSoundscape={setSoundscape}
+                    onChangeVolume={setSoundscapeVolume}
+                    onSelectRadioStation={setRadioStation}
+                    onChangeRadioVolume={setRadioVolume}
+                    onOpenParkingLot={() => setParkingModalOpen(true)}
+                    onTogglePiP={() => {
+                      void togglePiP();
+                    }}
+                    onTogglePause={togglePause}
+                    onFinishFocus={finishFocusAndTakeBreak}
+                    onCancel={cancelToIdle}
+                  />
+                )}
 
-              {state.phase === 'BREAK' && (
-                <BreakView
-                  state={state}
-                  layoutMode={prefs.layoutMode}
-                  parkedThoughts={thoughts}
-                  onToggleThought={toggleThought}
-                  onRemoveThought={removeThought}
-                  onTogglePause={togglePause}
-                  onAdjustBreak={adjustBreak}
-                  onFinishBreak={finishBreak}
-                  onSelectFeeling={(sessionId, feeling) => {
-                    void updateSessionFeeling(sessionId, feeling);
-                  }}
-                />
-              )}
-            </>
-          )}
+                {state.phase === 'BREAK' && (
+                  <BreakView
+                    state={state}
+                    layoutMode={prefs.layoutMode}
+                    parkedThoughts={thoughts}
+                    onToggleThought={toggleThought}
+                    onRemoveThought={removeThought}
+                    onTogglePause={togglePause}
+                    onAdjustBreak={adjustBreak}
+                    onFinishBreak={finishBreak}
+                    onSelectFeeling={(sessionId, feeling) => {
+                      void updateSessionFeeling(sessionId, feeling);
+                    }}
+                  />
+                )}
+              </>
+            )}
 
-          {activeTab === 'audio' && (
-            <AudioPanel
-              soundscape={prefs.soundscape}
-              soundscapeVolume={prefs.soundscapeVolume}
-              radioStation={prefs.radioStation}
-              radioVolume={prefs.radioVolume}
-              radioStatus={radioStatus}
-              onSelectSoundscape={setSoundscape}
-              onChangeSoundscapeVolume={setSoundscapeVolume}
-              onSelectRadioStation={setRadioStation}
-              onChangeRadioVolume={setRadioVolume}
-            />
-          )}
+            {activeTab === 'audio' && (
+              <AudioPanel
+                soundscape={prefs.soundscape}
+                soundscapeVolume={prefs.soundscapeVolume}
+                radioStation={prefs.radioStation}
+                radioVolume={prefs.radioVolume}
+                radioStatus={radioStatus}
+                onSelectSoundscape={setSoundscape}
+                onChangeSoundscapeVolume={setSoundscapeVolume}
+                onSelectRadioStation={setRadioStation}
+                onChangeRadioVolume={setRadioVolume}
+              />
+            )}
 
-          {activeTab === 'insights' && (
-            <SessionHistoryDrawer
-              open={true}
-              embedded={true}
-              sessions={sessions}
-              battery={battery}
-              onClose={() => setActiveTab('focus')}
-              onClear={() => {
-                void clearHistory();
-              }}
-            />
-          )}
+            {activeTab === 'insights' && (
+              <SessionHistoryDrawer
+                open={true}
+                embedded={true}
+                sessions={sessions}
+                battery={battery}
+                onClose={() => setActiveTab('focus')}
+                onClear={() => {
+                  void clearHistory();
+                }}
+              />
+            )}
 
-          {activeTab === 'settings' && (
-            <SettingsPanel
-              layoutMode={prefs.layoutMode}
-              customFocusMinutes={prefs.customFocusMinutes}
-              soundEnabled={prefs.soundEnabled}
-              canInstallPWA={!isInstalled && !desktopMode}
-              onSelectLayout={setLayoutMode}
-              onSelectCustomMinutes={setCustomFocusMinutes}
-              onToggleSound={toggleSound}
-              onInstallPWA={handleInstallClick}
-            />
-          )}
+            {activeTab === 'settings' && (
+              <SettingsPanel
+                layoutMode={prefs.layoutMode}
+                customFocusMinutes={prefs.customFocusMinutes}
+                soundEnabled={prefs.soundEnabled}
+                canInstallPWA={!isInstalled && !desktopMode}
+                desktopMode={desktopMode}
+                desktopVersion={desktopInfo?.version}
+                desktopOs={desktopOs}
+                shortcutStatus={shortcutStatus}
+                shortcutBusy={shortcutBusy}
+                updateInfo={updateInfo}
+                updateBusy={updateBusy}
+                updateProgress={updateProgress}
+                restarting={restarting}
+                onSelectLayout={setLayoutMode}
+                onSelectCustomMinutes={setCustomFocusMinutes}
+                onToggleSound={toggleSound}
+                onInstallPWA={handleInstallClick}
+                onToggleGlobalShortcut={(enabled) => {
+                  void handleToggleGlobalShortcut(enabled);
+                }}
+                onChangeGlobalShortcut={(shortcut) => {
+                  void handleChangeGlobalShortcut(shortcut);
+                }}
+                onCheckUpdate={() => {
+                  void handleCheckUpdate();
+                }}
+                onInstallUpdate={() => {
+                  void handleInstallUpdate();
+                }}
+              />
+            )}
+          </div>
         </main>
 
         {/* Native 4-Tab Bottom App Dock */}
@@ -568,41 +881,47 @@ export function App() {
           </div>
         </nav>
 
-        {/* Interactive Drag-to-Resize Handles (Desktop / Tablet) */}
-        <div
-          role="separator"
-          aria-orientation="vertical"
-          aria-label="Drag to resize width"
-          title="Drag to resize width (double-click to reset)"
-          onPointerDown={(e) => startResizeDrag(e, 'x')}
-          onDoubleClick={() =>
-            setFrameSize({ preset: 'compact', width: 460, height: null })
-          }
-          className="hidden sm:block absolute top-12 bottom-12 right-0 w-2 cursor-ew-resize hover:bg-sky-400/20 transition-colors"
-        />
-        <div
-          role="separator"
-          aria-label="Drag to resize window"
-          title="Drag corner to resize (double-click to reset)"
-          onPointerDown={(e) => startResizeDrag(e, 'both')}
-          onDoubleClick={() =>
-            setFrameSize({ preset: 'compact', width: 460, height: null })
-          }
-          className="hidden sm:flex items-end justify-end absolute bottom-1.5 right-1.5 w-5 h-5 cursor-nwse-resize opacity-40 hover:opacity-100 transition-opacity"
-        >
-          <svg width="10" height="10" viewBox="0 0 10 10" aria-hidden="true">
-            <path
-              d="M9 1L1 9M9 5L5 9"
-              stroke="rgba(186,230,253,0.75)"
-              strokeWidth="1.2"
-              strokeLinecap="round"
+        {/* Interactive Drag-to-Resize Handles (Web/PWA Browser Preview Only) */}
+        {!desktopMode && (
+          <>
+            <div
+              role="separator"
+              aria-orientation="vertical"
+              aria-label="Drag to resize width"
+              title="Drag to resize width (double-click to reset)"
+              onPointerDown={(e) => startResizeDrag(e, 'x')}
+              onDoubleClick={() =>
+                setFrameSize({ preset: 'compact', width: 460, height: null })
+              }
+              className="hidden sm:block absolute top-12 bottom-12 right-0 w-2 cursor-ew-resize hover:bg-sky-400/20 transition-colors"
             />
-          </svg>
-        </div>
+            <div
+              role="separator"
+              aria-label="Drag to resize window"
+              title="Drag corner to resize (double-click to reset)"
+              onPointerDown={(e) => startResizeDrag(e, 'both')}
+              onDoubleClick={() =>
+                setFrameSize({ preset: 'compact', width: 460, height: null })
+              }
+              className="hidden sm:flex items-end justify-end absolute bottom-1.5 right-1.5 w-5 h-5 cursor-nwse-resize opacity-40 hover:opacity-100 transition-opacity"
+            >
+              <svg width="10" height="10" viewBox="0 0 10 10" aria-hidden="true">
+                <path
+                  d="M9 1L1 9M9 5L5 9"
+                  stroke="rgba(186,230,253,0.75)"
+                  strokeWidth="1.2"
+                  strokeLinecap="round"
+                />
+              </svg>
+            </div>
+          </>
+        )}
       </div>
 
       <ParkingLotModal
         open={parkingModalOpen}
+        focusTrigger={parkingFocusTrigger}
+        shortcutHint={shortcutHint}
         onClose={() => setParkingModalOpen(false)}
         onCapture={addThought}
       />

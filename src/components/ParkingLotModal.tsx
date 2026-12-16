@@ -1,28 +1,59 @@
 import { Brain, CornerDownLeft, X } from 'lucide-react';
-import { useEffect, useRef, useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import { useI18n } from '../i18n/I18nContext';
 
 interface ParkingLotModalProps {
   open: boolean;
+  focusTrigger?: number;
+  shortcutHint?: string;
   onClose: () => void;
   onCapture: (text: string) => void;
 }
 
 export function ParkingLotModal({
   open,
+  focusTrigger = 0,
+  shortcutHint,
   onClose,
   onCapture,
 }: ParkingLotModalProps) {
   const { t } = useI18n();
   const [value, setValue] = useState('');
   const inputRef = useRef<HTMLInputElement | null>(null);
+  const wasOpenRef = useRef(false);
+
+  const focusInput = useCallback(() => {
+    inputRef.current?.focus();
+  }, []);
 
   useEffect(() => {
-    if (open) {
+    if (open && !wasOpenRef.current) {
       setValue('');
-      window.setTimeout(() => inputRef.current?.focus(), 20);
     }
+    wasOpenRef.current = open;
   }, [open]);
+
+  useEffect(() => {
+    if (!open) return;
+
+    let timerId: number | undefined;
+    const rafId = window.requestAnimationFrame(() => {
+      focusInput();
+      timerId = window.setTimeout(() => {
+        focusInput();
+      }, 40);
+    });
+
+    window.addEventListener('focus', focusInput);
+
+    return () => {
+      window.cancelAnimationFrame(rafId);
+      if (timerId !== undefined) {
+        window.clearTimeout(timerId);
+      }
+      window.removeEventListener('focus', focusInput);
+    };
+  }, [open, focusTrigger, focusInput]);
 
   useEffect(() => {
     if (!open) return;
@@ -63,6 +94,11 @@ export function ParkingLotModal({
           <span className="inline-flex items-center gap-1.5 text-sky-300 font-medium">
             <Brain className="w-3.5 h-3.5" />
             {t.parkingTitle}
+            {shortcutHint && (
+              <kbd className="ml-1 px-1.5 py-0.5 rounded bg-slate-800/90 border border-slate-700/70 text-[10px] font-mono text-slate-300">
+                {shortcutHint}
+              </kbd>
+            )}
           </span>
           <button
             type="button"

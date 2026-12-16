@@ -116,12 +116,14 @@
   animation: mist-drift-c 30s ease-in-out infinite;
 }
 
-.calm-card {
-  background-color: var(--surface);
-  border: 1px solid var(--border);
-  backdrop-filter: blur(18px);
-  -webkit-backdrop-filter: blur(18px);
-  transition: background-color 600ms ease, border-color 600ms ease, transform 200ms ease;
+@layer components {
+  .calm-card {
+    background-color: var(--surface);
+    border: 1px solid var(--border);
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+    transition: background-color 600ms ease, border-color 600ms ease, transform 200ms ease;
+  }
 }
 
 @keyframes gentle-pulse {
