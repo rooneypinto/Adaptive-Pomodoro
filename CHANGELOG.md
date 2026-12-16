@@ -1,0 +1,23 @@
+# Changelog
+
+All notable changes to **Pomodoro Adaptativo** are documented in this file.
+
+## [0.3.0] — 2026-12-16
+### Added
+- **3 Reactive Rain Soundscapes** synthesized offline via Web Audio API: *Light Rain* (with delicate droplets), *Heavy Rain* (dual-layer downpour), and *Rain & Distant Thunder*.
+- **Free Focus Radio Integration:** Native playback for commercial-free SomaFM focus streams (*Groove Salad*, *Drone Zone*, *Deep Space One*) plus 1-click **Jango** focus station launchers.
+- **6-Language Internationalization (i18n):** Full UI support for Portuguese (`PT`), English (`EN`), French (`FR`), Spanish (`ES`), German (`DE`), and Luxembourgish (`LB`), with browser auto-detection and local persistence.
+- **Multiplatform Installable PWA:** Crisp `192px`, `512px`, and SVG icons, Apple/Android mobile meta tags, and a 1-click **"Install app"** header button.
+- **Repository Organization:** Professional `README.md`, `LICENSE` (MIT), `CONTRIBUTING.md`, `docs/MULTIPLATFORM_ROADMAP.md`, GitHub Actions CI, and issue templates.
+
+## [0.2.0] — 2026-12-16
+### Added
+- **Self-Learning Local Copilot:** Burnout protection alerts and peak flow window detection without surveillance.
+- **One-Line Intention & Thought Parking Lot (`Cmd/Ctrl + K`):** Capture stray thoughts during focus and review them during breaks.
+- **Reactive Generative Soundscapes:** Brown noise, pink noise, and calm harmonic pad with 2-minute closing warmth shift.
+- **Floating Mini-Timer:** Always-on-top Document Picture-in-Picture mini-player.
+- **Daily Cognitive Battery & 4×4 Cognitive Heatmap** inside the Insights drawer.
+
+## [0.1.0] — 2026-12-16
+### Added
+- Initial MVP with Energy Check-in, Micro-Pomodoro (`10m / 3m`), Silent Flow Overtime (`+00:01`), proportional `5:1` breaks, Active Guided Breaks (60s Breathing Guide, 20-20-20 Eye Rule), Web Audio cues, and local-first IndexedDB storage.

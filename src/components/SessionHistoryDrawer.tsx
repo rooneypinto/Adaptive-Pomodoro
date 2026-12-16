@@ -5,9 +5,10 @@ import {
   TIME_SLOTS,
   type CognitiveBatteryStatus,
 } from '../domain/copilotInsights';
-import { CONTEXT_OPTIONS, ENERGY_PRESETS } from '../domain/energyRules';
+import { CONTEXT_OPTIONS } from '../domain/energyRules';
 import { formatDurationHuman } from '../domain/timerEngine';
-import type { PostSessionFeeling, Session } from '../domain/types';
+import type { Session } from '../domain/types';
+import { useI18n } from '../i18n/I18nContext';
 
 interface SessionHistoryDrawerProps {
   open: boolean;
@@ -17,12 +18,6 @@ interface SessionHistoryDrawerProps {
   onClear: () => void;
 }
 
-const FEELING_LABELS: Record<PostSessionFeeling, string> = {
-  drained: 'Esgotado',
-  steady: 'Estável',
-  energized: 'Energizado',
-};
-
 export function SessionHistoryDrawer({
   open,
   sessions,
@@ -30,6 +25,7 @@ export function SessionHistoryDrawer({
   onClose,
   onClear,
 }: SessionHistoryDrawerProps) {
+  const { t, locale } = useI18n();
   const [tab, setTab] = useState<'history' | 'heatmap'>('history');
   const heatmap = useMemo(() => buildCognitiveHeatmap(sessions), [sessions]);
 
@@ -42,12 +38,26 @@ export function SessionHistoryDrawer({
         ? 'bg-sky-400'
         : 'bg-amber-400';
 
+  const batteryLabel =
+    battery.tone === 'fresh'
+      ? t.batteryFresh
+      : battery.tone === 'balanced'
+        ? t.batteryBalanced
+        : t.batteryRecharge;
+
+  const subtitle =
+    sessions.length === 1
+      ? t.drawerSubtitleSingle
+      : t.drawerSubtitlePlural.replace('{n}', String(sessions.length));
+
+  const dateLocale = locale === 'lb' ? 'de-LU' : locale;
+
   return (
     <div
       className="fixed inset-0 z-50 flex justify-end bg-slate-950/60 backdrop-blur-xs"
       role="dialog"
       aria-modal="true"
-      aria-label="Insights e histórico local"
+      aria-label={t.drawerTitle}
       onClick={(e) => {
         if (e.target === e.currentTarget) onClose();
       }}
@@ -57,17 +67,14 @@ export function SessionHistoryDrawer({
           <div className="flex items-center justify-between">
             <div>
               <h2 className="text-base font-medium text-slate-100">
-                Autoconhecimento &amp; Histórico
+                {t.drawerTitle}
               </h2>
-              <p className="text-xs text-slate-400">
-                100% local no navegador ({sessions.length}{' '}
-                {sessions.length === 1 ? 'sessão' : 'sessões'})
-              </p>
+              <p className="text-xs text-slate-400">{subtitle}</p>
             </div>
             <button
               type="button"
               onClick={onClose}
-              aria-label="Fechar painel"
+              aria-label="Close"
               className="p-2 rounded-lg text-slate-400 hover:text-slate-100 hover:bg-slate-800 transition-colors cursor-pointer"
             >
               <X className="w-4 h-4" />
@@ -79,10 +86,10 @@ export function SessionHistoryDrawer({
             <div className="flex items-center justify-between text-xs">
               <span className="inline-flex items-center gap-1.5 text-slate-200 font-medium">
                 <BatteryCharging className="w-4 h-4 text-teal-300" />
-                Bateria Cognitiva de Hoje
+                {t.batteryTitle}
               </span>
               <span className="font-timer text-slate-200">
-                {battery.remainingPercent}% • {battery.label}
+                {battery.remainingPercent}% • {batteryLabel}
               </span>
             </div>
             <div className="w-full h-1.5 rounded-full bg-slate-700/70 overflow-hidden">
@@ -92,7 +99,10 @@ export function SessionHistoryDrawer({
               />
             </div>
             <p className="text-[11px] text-slate-400">
-              {battery.focusMinutesToday} min focados hoje de uma meta sustentável de {battery.dailyBudgetMinutes} min.
+              {t.batterySummary(
+                battery.focusMinutesToday,
+                battery.dailyBudgetMinutes,
+              )}
             </p>
           </div>
 
@@ -107,7 +117,7 @@ export function SessionHistoryDrawer({
                   : 'text-slate-400 hover:text-slate-200'
               }`}
             >
-              <Clock className="w-3.5 h-3.5" /> Histórico
+              <Clock className="w-3.5 h-3.5" /> {t.tabHistory}
             </button>
             <button
               type="button"
@@ -119,7 +129,7 @@ export function SessionHistoryDrawer({
                   : 'text-slate-400 hover:text-slate-200'
               }`}
             >
-              <Grid2X2 className="w-3.5 h-3.5" /> Mapa Cognitivo
+              <Grid2X2 className="w-3.5 h-3.5" /> {t.tabHeatmap}
             </button>
           </div>
         </div>
@@ -130,26 +140,20 @@ export function SessionHistoryDrawer({
             sessions.length === 0 ? (
               <div className="h-full flex flex-col items-center justify-center text-center text-slate-400 space-y-2 px-6">
                 <Clock className="w-8 h-8 opacity-40" />
-                <p className="text-sm">Nenhuma sessão concluída ainda.</p>
-                <p className="text-xs text-slate-500">
-                  Complete um ciclo de foco para registrar energia, contexto e tempo extra em flow.
-                </p>
+                <p className="text-sm">{t.emptyHistoryTitle}</p>
+                <p className="text-xs text-slate-500">{t.emptyHistoryDesc}</p>
               </div>
             ) : (
               <div className="space-y-2.5">
                 {sessions.map((session) => {
-                  const ctxLabel =
-                    CONTEXT_OPTIONS.find((c) => c.id === session.categoria)
-                      ?.label ?? session.categoria;
-                  const energyLabel =
-                    ENERGY_PRESETS[session.energia_inicial]?.label ??
-                    session.energia_inicial;
+                  const ctxLabel = t.contexts[session.categoria];
+                  const energyLabel = t.energy[session.energia_inicial].label;
                   const timeStr = new Date(session.timestamp).toLocaleTimeString(
-                    'pt-BR',
+                    dateLocale,
                     { hour: '2-digit', minute: '2-digit' },
                   );
                   const dateStr = new Date(session.timestamp).toLocaleDateString(
-                    'pt-BR',
+                    dateLocale,
                     { day: '2-digit', month: '2-digit' },
                   );
 
@@ -165,7 +169,7 @@ export function SessionHistoryDrawer({
                           </span>
                           <span className="text-slate-500">•</span>
                           <span className="text-slate-400">
-                            Energia {energyLabel}
+                            {t.energyPrefix} {energyLabel}
                           </span>
                         </div>
                         <span className="font-timer text-slate-500">
@@ -181,7 +185,7 @@ export function SessionHistoryDrawer({
 
                       <div className="flex flex-wrap items-center gap-2.5 text-xs text-slate-300">
                         <span className="font-timer">
-                          Foco: {formatDurationHuman(session.duracao_real)}
+                          {t.focusAbbr}: {formatDurationHuman(session.duracao_real)}
                         </span>
                         {session.tempo_flow_extra > 0 && (
                           <span className="inline-flex items-center gap-1 text-teal-300 font-timer">
@@ -190,11 +194,11 @@ export function SessionHistoryDrawer({
                           </span>
                         )}
                         <span className="text-amber-200/80 font-timer">
-                          Pausa: {formatDurationHuman(session.duracao_pausa)}
+                          {t.breakAbbr}: {formatDurationHuman(session.duracao_pausa)}
                         </span>
                         {session.energia_final && (
                           <span className="px-2 py-0.5 rounded-full text-[10px] bg-slate-900/70 border border-slate-700/60 text-slate-300">
-                            {FEELING_LABELS[session.energia_final]}
+                            {t.feelings[session.energia_final]}
                           </span>
                         )}
                       </div>
@@ -206,7 +210,7 @@ export function SessionHistoryDrawer({
           ) : (
             <div className="space-y-4">
               <p className="text-xs text-slate-400 leading-relaxed">
-                Cruza seus horários do dia com cada categoria de tarefa, destacando onde você acumula mais foco e prorrogação em flow.
+                {t.heatmapIntro}
               </p>
 
               {/* 4x4 Heatmap Grid */}
@@ -215,7 +219,7 @@ export function SessionHistoryDrawer({
                   <div />
                   {CONTEXT_OPTIONS.map((ctx) => (
                     <div key={ctx.id} className="truncate font-medium">
-                      {ctx.label.replace('Reunião/', '')}
+                      {t.contexts[ctx.id].split('/')[0]}
                     </div>
                   ))}
                 </div>
@@ -227,7 +231,7 @@ export function SessionHistoryDrawer({
                   >
                     <div className="text-left pr-1">
                       <div className="text-[11px] font-medium text-slate-300">
-                        {slot.label}
+                        {t.timeSlots[slot.id]}
                       </div>
                       <div className="text-[9px] text-slate-500 font-timer">
                         {slot.rangeLabel}
@@ -249,8 +253,8 @@ export function SessionHistoryDrawer({
                           key={ctx.id}
                           title={
                             cell && cell.sessionsCount > 0
-                              ? `${slot.label} • ${ctx.label}: ${cell.sessionsCount} sessões, ${cell.totalFocusMinutes}m foco, +${cell.avgFlowExtraMinutes}m flow médio`
-                              : `${slot.label} • ${ctx.label}: sem registros`
+                              ? `${t.timeSlots[slot.id]} • ${t.contexts[ctx.id]}: ${cell.totalFocusMinutes}m (+${cell.avgFlowExtraMinutes}m flow)`
+                              : `${t.timeSlots[slot.id]} • ${t.contexts[ctx.id]}`
                           }
                           style={{ backgroundColor: bgStyle }}
                           className="h-12 rounded-lg border border-slate-700/40 flex flex-col items-center justify-center text-[10px] font-timer transition-colors"
@@ -286,7 +290,7 @@ export function SessionHistoryDrawer({
               onClick={onClear}
               className="inline-flex items-center gap-1.5 text-xs text-slate-400 hover:text-rose-300 transition-colors cursor-pointer"
             >
-              <Trash2 className="w-3.5 h-3.5" /> Limpar histórico local
+              <Trash2 className="w-3.5 h-3.5" /> {t.clearHistoryBtn}
             </button>
           </div>
         )}

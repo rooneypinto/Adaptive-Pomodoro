@@ -2,15 +2,16 @@ import {
   AudioLines,
   Brain,
   CheckCircle2,
+  ExternalLink,
   Pause,
   PictureInPicture2,
   Play,
+  Radio,
   Sparkles,
   X,
 } from 'lucide-react';
 import {
   calculateProportionalBreakSeconds,
-  CONTEXT_OPTIONS,
   ENERGY_PRESETS,
 } from '../domain/energyRules';
 import {
@@ -21,18 +22,29 @@ import {
   getFocusRemainingSeconds,
   type TimerState,
 } from '../domain/timerEngine';
-import type { SoundscapeMode } from '../domain/types';
-import { SOUNDSCAPE_OPTIONS } from '../services/ambientAudio';
+import type { RadioStationId, SoundscapeMode } from '../domain/types';
+import { useI18n } from '../i18n/I18nContext';
+import { SOUNDSCAPE_ORDER } from '../services/ambientAudio';
+import {
+  FREE_RADIO_STATIONS,
+  JANGO_QUICK_STATIONS,
+  type RadioPlaybackState,
+} from '../services/radioPlayer';
 
 interface TimerDisplayProps {
   state: TimerState;
   soundscape: SoundscapeMode;
   soundscapeVolume: number;
+  radioStation: RadioStationId;
+  radioVolume: number;
+  radioStatus: RadioPlaybackState;
   parkedCount: number;
   pipSupported: boolean;
   pipOpen: boolean;
   onSelectSoundscape: (mode: SoundscapeMode) => void;
   onChangeVolume: (volume: number) => void;
+  onSelectRadioStation: (station: RadioStationId) => void;
+  onChangeRadioVolume: (volume: number) => void;
   onOpenParkingLot: () => void;
   onTogglePiP: () => void;
   onTogglePause: () => void;
@@ -44,17 +56,23 @@ export function TimerDisplay({
   state,
   soundscape,
   soundscapeVolume,
+  radioStation,
+  radioVolume,
+  radioStatus,
   parkedCount,
   pipSupported,
   pipOpen,
   onSelectSoundscape,
   onChangeVolume,
+  onSelectRadioStation,
+  onChangeRadioVolume,
   onOpenParkingLot,
   onTogglePiP,
   onTogglePause,
   onFinishFocus,
   onCancel,
 }: TimerDisplayProps) {
+  const { t } = useI18n();
   const isFlow = state.phase === 'FLOW_OVERTIME';
   const remaining = getFocusRemainingSeconds(state);
   const isClosingWindow = !isFlow && remaining <= 120 && remaining > 0;
@@ -62,9 +80,9 @@ export function TimerDisplay({
     ? 1
     : Math.min(1, state.elapsedFocusSeconds / Math.max(1, state.plannedFocusSeconds));
 
-  const contextLabel =
-    CONTEXT_OPTIONS.find((c) => c.id === state.context)?.label ?? state.context;
+  const contextLabel = t.contexts[state.context];
   const energyPreset = ENERGY_PRESETS[state.energy];
+  const energyLabel = t.energy[state.energy].label;
 
   const projectedBreakSeconds = calculateProportionalBreakSeconds(
     Math.max(
@@ -81,7 +99,7 @@ export function TimerDisplay({
   const softCeilingReached =
     isFlow && state.flowOvertimeSeconds >= FLOW_SOFT_CEILING_SECONDS;
 
-  const size = 244;
+  const size = 240;
   const strokeWidth = 5;
   const radius = (size - strokeWidth * 2) / 2;
   const circumference = 2 * Math.PI * radius;
@@ -96,12 +114,12 @@ export function TimerDisplay({
             {contextLabel}
           </span>
           <span className="px-3 py-1 rounded-full text-xs font-medium bg-slate-900/60 border border-slate-700/50 text-slate-400">
-            Energia {energyPreset.label} ({energyPreset.percentageLabel})
+            {t.energyPrefix} {energyLabel} ({energyPreset.percentageLabel})
           </span>
           {isFlow && (
             <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-medium bg-teal-400/15 border border-teal-400/40 text-teal-200">
               <Sparkles className="w-3.5 h-3.5" />
-              Prorrogação Silenciosa (Flow)
+              {t.flowBadge}
             </span>
           )}
         </div>
@@ -151,17 +169,17 @@ export function TimerDisplay({
         </svg>
 
         <div className="absolute inset-0 flex flex-col items-center justify-center px-6">
-          <span className="text-xs uppercase tracking-[0.2em] text-slate-400 mb-2">
+          <span className="text-[11px] uppercase tracking-[0.2em] text-slate-400 mb-1.5">
             {state.isPaused
-              ? 'Em pausa'
+              ? t.pausedLabel
               : isFlow
-                ? 'Tempo extra em flow'
-                : 'Em foco'}
+                ? t.flowExtraLabel
+                : t.focusingLabel}
           </span>
 
           <div
             data-testid="timer-readout"
-            className={`font-timer text-6xl font-light tracking-tight ${
+            className={`font-timer text-5xl sm:text-6xl font-light tracking-tight ${
               isFlow ? 'text-teal-200' : 'text-slate-100'
             }`}
           >
@@ -170,41 +188,37 @@ export function TimerDisplay({
               : formatTimeMMSS(remaining)}
           </div>
 
-          <span className="text-xs text-slate-400 mt-3">
+          <span className="text-xs text-slate-400 mt-2">
             {isFlow
-              ? `Total focado: ${formatDurationHuman(state.elapsedFocusSeconds)}`
-              : `Meta: ${Math.round(state.plannedFocusSeconds / 60)} min`}
+              ? `${t.totalFocused}: ${formatDurationHuman(state.elapsedFocusSeconds)}`
+              : `${t.goalLabel}: ${Math.round(state.plannedFocusSeconds / 60)} min`}
           </span>
         </div>
       </div>
 
       {/* Calm Tech Info Bar */}
-      <div className="calm-card rounded-2xl px-5 py-3.5 w-full max-w-md text-xs text-slate-300 space-y-1">
+      <div className="calm-card rounded-2xl px-4 py-3 w-full max-w-lg text-xs text-slate-300 space-y-1">
         {isFlow ? (
           <>
-            <p className="text-teal-200/95 font-medium">
-              Seu ciclo terminou sem alarmes bruscos para proteger seu estado de flow.
-            </p>
+            <p className="text-teal-200/95 font-medium">{t.flowBannerTitle}</p>
             <p className="text-slate-400">
-              Ao encerrar agora, sua pausa proporcional (5:1) será de{' '}
+              {t.flowBannerBreakPrefix}{' '}
               <span className="text-slate-200 font-medium">
                 {formatDurationHuman(currentEarnedBreakSeconds)}
               </span>
               .
             </p>
             {softCeilingReached && (
-              <p className="text-amber-300/90 pt-1">
-                Lembrete gentil: você já está há mais de 30 min em prorrogação — considere uma pausa restauradora em breve.
-              </p>
+              <p className="text-amber-300/90 pt-1">{t.flowSoftCeiling}</p>
             )}
           </>
         ) : (
           <p className="text-slate-400">
-            Ao chegar em <span className="font-timer text-slate-200">00:00</span>, o modo flow entra silenciosamente. Pausa estimada:{' '}
+            {t.focusBannerPrefix}{' '}
             <span className="text-slate-200 font-medium">
               {formatDurationHuman(projectedBreakSeconds)}
             </span>
-            .
+            {t.focusBannerSuffix}
           </p>
         )}
       </div>
@@ -214,15 +228,15 @@ export function TimerDisplay({
         <button
           type="button"
           onClick={onTogglePause}
-          className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl text-sm font-medium bg-slate-800/80 hover:bg-slate-700/80 border border-slate-600/50 text-slate-100 transition-colors cursor-pointer"
+          className="inline-flex items-center gap-2 px-4 py-2 rounded-xl text-sm font-medium bg-slate-800/80 hover:bg-slate-700/80 border border-slate-600/50 text-slate-100 transition-colors cursor-pointer"
         >
           {state.isPaused ? (
             <>
-              <Play className="w-4 h-4" /> Retomar
+              <Play className="w-4 h-4" /> {t.resumeBtn}
             </>
           ) : (
             <>
-              <Pause className="w-4 h-4" /> Pausar
+              <Pause className="w-4 h-4" /> {t.pauseBtn}
             </>
           )}
         </button>
@@ -231,29 +245,29 @@ export function TimerDisplay({
           type="button"
           data-testid="finish-focus-btn"
           onClick={onFinishFocus}
-          className={`inline-flex items-center gap-2 px-5 py-2.5 rounded-xl text-sm font-medium transition-colors cursor-pointer border ${
+          className={`inline-flex items-center gap-2 px-4 py-2 rounded-xl text-sm font-medium transition-colors cursor-pointer border ${
             isFlow
               ? 'bg-teal-400/20 hover:bg-teal-400/30 border-teal-400/50 text-teal-100'
               : 'bg-sky-400/15 hover:bg-sky-400/25 border-sky-400/40 text-sky-100'
           }`}
         >
           <CheckCircle2 className="w-4 h-4" />
-          {isFlow ? 'Encerrar Flow e Descansar' : 'Concluir e Descansar'}
+          {isFlow ? t.finishFlowBtn : t.finishFocusBtn}
         </button>
 
         <button
           type="button"
           onClick={onCancel}
-          title="Cancelar sessão"
-          aria-label="Cancelar sessão"
-          className="inline-flex items-center justify-center p-2.5 rounded-xl text-slate-400 hover:text-slate-200 hover:bg-slate-800/60 border border-transparent hover:border-slate-700/50 transition-colors cursor-pointer"
+          title={t.cancelSessionAria}
+          aria-label={t.cancelSessionAria}
+          className="inline-flex items-center justify-center p-2 rounded-xl text-slate-400 hover:text-slate-200 hover:bg-slate-800/60 border border-transparent hover:border-slate-700/50 transition-colors cursor-pointer"
         >
           <X className="w-4 h-4" />
         </button>
       </div>
 
-      {/* Flow Copilot Utility Strip: Parking Lot + Reactive Soundscape + PiP */}
-      <div className="calm-card rounded-2xl p-3.5 w-full max-w-lg space-y-2.5">
+      {/* Flow Copilot Utility Strip: Parking Lot + Reactive Rain/Audio + Free Radio + PiP */}
+      <div className="calm-card rounded-2xl p-3.5 w-full max-w-lg space-y-3 text-left">
         <div className="flex flex-wrap items-center justify-between gap-2">
           <button
             type="button"
@@ -262,7 +276,7 @@ export function TimerDisplay({
             className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-medium bg-slate-900/60 hover:bg-slate-800/80 border border-slate-700/50 text-slate-200 transition-colors cursor-pointer"
           >
             <Brain className="w-3.5 h-3.5 text-sky-300" />
-            Estacionar pensamento
+            {t.parkThoughtBtn}
             <kbd className="ml-1 px-1.5 py-0.5 text-[10px] rounded bg-slate-800 text-slate-400 font-timer">
               ⌘K
             </kbd>
@@ -285,63 +299,151 @@ export function TimerDisplay({
               }`}
             >
               <PictureInPicture2 className="w-3.5 h-3.5" />
-              {pipOpen ? 'Fechar mini-player' : 'Mini-player'}
+              {pipOpen ? t.miniPlayerClose : t.miniPlayerOpen}
             </button>
           )}
         </div>
 
-        {/* Reactive Generative Soundscape Bar */}
-        <div className="pt-2.5 border-t border-slate-700/40 flex flex-col gap-2">
+        {/* Reactive Generative Soundscape Bar (3 Rain types + Noise + Pad) */}
+        <div className="pt-2.5 border-t border-slate-700/40 space-y-2">
           <div className="flex items-center justify-between text-[11px] text-slate-400">
             <span className="inline-flex items-center gap-1.5">
               <AudioLines className="w-3.5 h-3.5 text-sky-300" />
-              Áudio generativo reativo
+              {t.reactiveAudioLabel}
             </span>
-            {soundscape !== 'off' && (
-              <span className="text-sky-300/85">
-                {isFlow
-                  ? 'Textura profunda (Flow)'
-                  : isClosingWindow
-                    ? 'Sinal suave de encerramento'
-                    : 'Ativo'}
-              </span>
-            )}
+            <div className="flex items-center gap-2">
+              {soundscape !== 'off' && (
+                <>
+                  <span className="text-sky-300/85">
+                    {isFlow
+                      ? t.soundscapeStatusFlow
+                      : isClosingWindow
+                        ? t.soundscapeStatusClosing
+                        : t.soundscapeStatusActive}
+                  </span>
+                  <input
+                    type="range"
+                    aria-label={t.reactiveAudioLabel}
+                    min={0.05}
+                    max={0.85}
+                    step={0.05}
+                    value={soundscapeVolume}
+                    onChange={(e) => onChangeVolume(parseFloat(e.target.value))}
+                    className="w-16 accent-sky-400 cursor-pointer"
+                  />
+                </>
+              )}
+            </div>
           </div>
 
-          <div className="flex flex-wrap items-center justify-between gap-2">
-            <div className="flex flex-wrap items-center gap-1">
-              {SOUNDSCAPE_OPTIONS.map((opt) => {
-                const active = soundscape === opt.id;
-                return (
-                  <button
-                    key={opt.id}
-                    type="button"
-                    data-testid={`soundscape-${opt.id}`}
-                    onClick={() => onSelectSoundscape(opt.id)}
-                    className={`px-2.5 py-1 rounded-lg text-[11px] font-medium transition-colors cursor-pointer ${
-                      active
-                        ? 'bg-sky-400/20 text-sky-200 border border-sky-400/40'
-                        : 'bg-slate-900/50 text-slate-400 hover:text-slate-200 border border-transparent'
-                    }`}
-                  >
-                    {opt.label}
-                  </button>
-                );
-              })}
-            </div>
+          <div className="flex flex-wrap items-center gap-1">
+            {SOUNDSCAPE_ORDER.map((mode) => {
+              const active = soundscape === mode;
+              return (
+                <button
+                  key={mode}
+                  type="button"
+                  data-testid={`soundscape-${mode}`}
+                  onClick={() => onSelectSoundscape(mode)}
+                  className={`px-2 py-1 rounded-lg text-[11px] font-medium transition-colors cursor-pointer ${
+                    active
+                      ? 'bg-sky-400/20 text-sky-200 border border-sky-400/40'
+                      : 'bg-slate-900/50 text-slate-400 hover:text-slate-200 border border-transparent'
+                  }`}
+                >
+                  {t.soundscapes[mode]}
+                </button>
+              );
+            })}
+          </div>
+        </div>
 
-            {soundscape !== 'off' && (
-              <input
-                type="range"
-                aria-label="Volume do áudio ambiente"
-                min={0.05}
-                max={0.85}
-                step={0.05}
-                value={soundscapeVolume}
-                onChange={(e) => onChangeVolume(parseFloat(e.target.value))}
-                className="w-20 accent-sky-400 cursor-pointer"
-              />
-            )}
+        {/* Free Focus Radio (SomaFM Native) + Jango Quick-Launchers */}
+        <div className="pt-2.5 border-t border-slate-700/40 space-y-2">
+          <div className="flex items-center justify-between text-[11px] text-slate-400">
+            <span className="inline-flex items-center gap-1.5">
+              <Radio className="w-3.5 h-3.5 text-teal-300" />
+              {t.freeRadioLabel} (SomaFM)
+            </span>
+            <div className="flex items-center gap-2">
+              {radioStation !== 'off' && (
+                <>
+                  <span
+                    className={
+                      radioStatus === 'error'
+                        ? 'text-amber-300'
+                        : 'text-teal-300/90'
+                    }
+                  >
+                    {radioStatus === 'connecting'
+                      ? t.radioConnecting
+                      : radioStatus === 'error'
+                        ? t.radioError
+                        : t.radioPlaying}
+                  </span>
+                  <input
+                    type="range"
+                    aria-label={t.freeRadioLabel}
+                    min={0.05}
+                    max={0.9}
+                    step={0.05}
+                    value={radioVolume}
+                    onChange={(e) =>
+                      onChangeRadioVolume(parseFloat(e.target.value))
+                    }
+                    className="w-16 accent-teal-400 cursor-pointer"
+                  />
+                </>
+              )}
+            </div>
+          </div>
+
+          <div className="flex flex-wrap items-center gap-1">
+            <button
+              type="button"
+              onClick={() => onSelectRadioStation('off')}
+              className={`px-2 py-1 rounded-lg text-[11px] font-medium transition-colors cursor-pointer ${
+                radioStation === 'off'
+                  ? 'bg-teal-400/20 text-teal-200 border border-teal-400/40'
+                  : 'bg-slate-900/50 text-slate-400 hover:text-slate-200 border border-transparent'
+              }`}
+            >
+              {t.radioOff}
+            </button>
+            {FREE_RADIO_STATIONS.map((st) => {
+              const active = radioStation === st.id;
+              return (
+                <button
+                  key={st.id}
+                  type="button"
+                  data-testid={`radio-${st.id}`}
+                  onClick={() => onSelectRadioStation(st.id)}
+                  className={`px-2 py-1 rounded-lg text-[11px] font-medium transition-colors cursor-pointer ${
+                    active
+                      ? 'bg-teal-400/20 text-teal-200 border border-teal-400/40'
+                      : 'bg-slate-900/50 text-slate-400 hover:text-slate-200 border border-transparent'
+                  }`}
+                >
+                  {st.name}
+                </button>
+              );
+            })}
+          </div>
+
+          <div className="flex flex-wrap items-center gap-2 text-[10px] text-slate-400">
+            <span>{t.jangoLabel}</span>
+            {JANGO_QUICK_STATIONS.map((j) => (
+              <a
+                key={j.id}
+                href={j.url}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-0.5 text-sky-300/80 hover:text-sky-200 hover:underline"
+              >
+                {j.label}
+                <ExternalLink className="w-2.5 h-2.5" />
+              </a>
+            ))}
           </div>
         </div>
       </div>

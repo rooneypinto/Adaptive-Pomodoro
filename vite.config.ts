@@ -9,15 +9,38 @@ export default defineConfig({
     tailwindcss(),
     VitePWA({
       registerType: 'autoUpdate',
+      includeAssets: ['favicon.svg', 'icons/icon.svg', 'icons/icon-192.png', 'icons/icon-512.png'],
       manifest: {
-        name: 'Pomodoro Adaptativo — Copiloto de Energia e Flow',
+        id: '/',
+        name: 'Pomodoro Adaptativo — Flow Copilot',
         short_name: 'Pomodoro Copilot',
         description:
-          'Copiloto de energia e contexto com prorrogação silenciosa de flow e pausas ativas guiadas.',
-        theme_color: '#0f172a',
-        background_color: '#0f172a',
+          'Free, privacy-first Adaptive Pomodoro Copilot with energy check-ins, silent flow overtime, reactive rain audio, and active guided breaks.',
+        theme_color: '#0b1120',
+        background_color: '#0b1120',
         display: 'standalone',
-        icons: [],
+        orientation: 'any',
+        categories: ['productivity', 'utilities', 'health'],
+        icons: [
+          {
+            src: '/icons/icon-192.png',
+            sizes: '192x192',
+            type: 'image/png',
+            purpose: 'any',
+          },
+          {
+            src: '/icons/icon-512.png',
+            sizes: '512x512',
+            type: 'image/png',
+            purpose: 'any maskable',
+          },
+          {
+            src: '/icons/icon.svg',
+            sizes: 'any',
+            type: 'image/svg+xml',
+            purpose: 'any',
+          },
+        ],
       },
       workbox: {
         globPatterns: ['**/*.{js,css,html,svg,png,ico}'],

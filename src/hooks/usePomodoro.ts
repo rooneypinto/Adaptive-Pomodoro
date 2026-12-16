@@ -1,5 +1,4 @@
 import { useCallback, useEffect, useReducer, useRef, useState } from 'react';
-import { CONTEXT_OPTIONS } from '../domain/energyRules';
 import {
   createInitialTimerState,
   formatOvertime,
@@ -11,11 +10,14 @@ import {
 import type {
   ContextTag,
   EnergyLevel,
+  RadioStationId,
   Session,
   SoundscapeMode,
   UserPreferences,
 } from '../domain/types';
+import { useI18n } from '../i18n/I18nContext';
 import { ambientAudio, type SoundscapeDynamics } from '../services/ambientAudio';
+import { radioPlayer, type RadioPlaybackState } from '../services/radioPlayer';
 import { soundEngine } from '../services/soundEngine';
 import { loadPreferences, savePreferences } from '../services/storage';
 
@@ -28,7 +30,9 @@ export function usePomodoro({
   onSessionCompleted,
   onBreakDurationAdjusted,
 }: UsePomodoroOptions) {
+  const { t } = useI18n();
   const [prefs, setPrefs] = useState<UserPreferences>(() => loadPreferences());
+  const [radioStatus, setRadioStatus] = useState<RadioPlaybackState>('idle');
   const [state, dispatch] = useReducer(
     timerReducer,
     prefs.lastContext,
@@ -109,9 +113,29 @@ export function usePomodoro({
     prefs.soundscapeVolume,
   ]);
 
+  // Subscribe to free radio playback status
+  useEffect(() => {
+    return radioPlayer.subscribe(setRadioStatus);
+  }, []);
+
+  // Sync free focus radio stream to active focus phase
+  useEffect(() => {
+    const isFocusActive =
+      (state.phase === 'FOCUSING' || state.phase === 'FLOW_OVERTIME') &&
+      !state.isPaused;
+
+    if (!isFocusActive || prefs.radioStation === 'off') {
+      radioPlayer.stop();
+      return;
+    }
+
+    radioPlayer.play(prefs.radioStation, prefs.radioVolume);
+  }, [state.phase, state.isPaused, prefs.radioStation, prefs.radioVolume]);
+
   useEffect(() => {
     return () => {
       ambientAudio.stop();
+      radioPlayer.stop();
     };
   }, []);
 
@@ -128,8 +152,7 @@ export function usePomodoro({
 
   // Dynamic browser tab title
   useEffect(() => {
-    const contextLabel =
-      CONTEXT_OPTIONS.find((c) => c.id === state.context)?.label ?? 'Foco';
+    const contextLabel = t.contexts[state.context];
 
     if (state.phase === 'FOCUSING') {
       const time = formatTimeMMSS(getFocusRemainingSeconds(state));
@@ -139,11 +162,11 @@ export function usePomodoro({
       document.title = `${state.isPaused ? '⏸ ' : ''}${overtime} Flow • ${contextLabel}`;
     } else if (state.phase === 'BREAK') {
       const time = formatTimeMMSS(getBreakRemainingSeconds(state));
-      document.title = `${time} • Pausa Ativa`;
+      document.title = `${time} • ${t.breakBadge}`;
     } else {
-      document.title = 'Pomodoro Adaptativo — Copiloto de Flow';
+      document.title = `${t.appName} — ${t.tagline}`;
     }
-  }, [state]);
+  }, [state, t]);
 
   const selectContext = useCallback((context: ContextTag) => {
     dispatch({ type: 'SET_CONTEXT', context });
@@ -233,9 +256,19 @@ export function usePomodoro({
     setPrefs((prev) => ({ ...prev, soundscapeVolume }));
   }, []);
 
+  const setRadioStation = useCallback((radioStation: RadioStationId) => {
+    setPrefs((prev) => ({ ...prev, radioStation }));
+  }, []);
+
+  const setRadioVolume = useCallback((radioVolume: number) => {
+    setPrefs((prev) => ({ ...prev, radioVolume }));
+    radioPlayer.setVolume(radioVolume);
+  }, []);
+
   return {
     state,
     prefs,
+    radioStatus,
     selectContext,
     startSession,
     togglePause,
@@ -247,5 +280,7 @@ export function usePomodoro({
     setCustomFocusMinutes,
     setSoundscape,
     setSoundscapeVolume,
+    setRadioStation,
+    setRadioVolume,
   };
 }

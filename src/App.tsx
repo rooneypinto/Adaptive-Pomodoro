@@ -1,4 +1,11 @@
-import { BatteryCharging, History, Volume2, VolumeX } from 'lucide-react';
+import {
+  BatteryCharging,
+  Download,
+  Globe,
+  History,
+  Volume2,
+  VolumeX,
+} from 'lucide-react';
 import { useEffect, useMemo, useState } from 'react';
 import { BreakView } from './components/BreakView';
 import { EnergyCheckIn } from './components/EnergyCheckIn';
@@ -9,14 +16,19 @@ import {
   getCognitiveBattery,
   getCopilotSuggestion,
 } from './domain/copilotInsights';
+import { useInstallPrompt } from './hooks/useInstallPrompt';
 import { useMiniTimerPiP } from './hooks/useMiniTimerPiP';
 import { useParkingLot } from './hooks/useParkingLot';
 import { usePomodoro } from './hooks/usePomodoro';
 import { useSessionHistory } from './hooks/useSessionHistory';
+import { useI18n } from './i18n/I18nContext';
+import { LOCALE_OPTIONS, type Locale } from './i18n/translations';
 
 export function App() {
+  const { locale, t, setLocale } = useI18n();
   const [historyOpen, setHistoryOpen] = useState(false);
   const [parkingModalOpen, setParkingModalOpen] = useState(false);
+  const { canInstall, promptInstall } = useInstallPrompt();
 
   const {
     sessions,
@@ -37,6 +49,7 @@ export function App() {
   const {
     state,
     prefs,
+    radioStatus,
     selectContext,
     startSession,
     togglePause,
@@ -48,6 +61,8 @@ export function App() {
     setCustomFocusMinutes,
     setSoundscape,
     setSoundscapeVolume,
+    setRadioStation,
+    setRadioVolume,
   } = usePomodoro({
     onSessionCompleted: (session) => {
       void recordSession(session);
@@ -101,21 +116,57 @@ export function App() {
       className={`min-h-screen calm-canvas flex flex-col justify-between ${themeClass}`}
     >
       {/* Minimalist Top Bar */}
-      <header className="w-full max-w-4xl mx-auto px-5 py-5 flex items-center justify-between">
+      <header className="w-full max-w-4xl mx-auto px-5 py-4 flex flex-wrap items-center justify-between gap-2">
         <div className="flex items-center gap-2.5">
           <div className="w-2.5 h-2.5 rounded-full bg-[var(--accent)] shadow-[0_0_12px_var(--accent)] transition-colors duration-700" />
           <span className="text-sm font-medium tracking-tight text-slate-200">
-            Pomodoro Adaptativo
+            {t.appName}
           </span>
         </div>
 
-        <div className="flex items-center gap-2">
+        <div className="flex items-center gap-1.5 sm:gap-2">
+          {/* 1-Click Install App Button (Desktop / Android / Tablet PWA) */}
+          {canInstall && (
+            <button
+              type="button"
+              onClick={() => {
+                void promptInstall();
+              }}
+              className="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl text-xs font-medium bg-sky-400/15 hover:bg-sky-400/25 border border-sky-400/40 text-sky-100 transition-colors cursor-pointer"
+            >
+              <Download className="w-3.5 h-3.5" />
+              <span className="hidden sm:inline">{t.installApp}</span>
+            </button>
+          )}
+
+          {/* Compact 6-Language Selector (PT, EN, FR, ES, DE, LB) */}
+          <label className="inline-flex items-center gap-1 px-2 py-1.5 rounded-xl bg-slate-900/45 border border-slate-700/40 text-xs text-slate-300 hover:border-slate-600/60 transition-colors cursor-pointer">
+            <Globe className="w-3.5 h-3.5 text-slate-400" />
+            <select
+              aria-label="Language"
+              data-testid="language-selector"
+              value={locale}
+              onChange={(e) => setLocale(e.target.value as Locale)}
+              className="bg-transparent text-xs font-medium text-slate-200 focus:outline-none cursor-pointer"
+            >
+              {LOCALE_OPTIONS.map((opt) => (
+                <option
+                  key={opt.code}
+                  value={opt.code}
+                  className="bg-slate-900 text-slate-100"
+                >
+                  {opt.short} · {opt.name}
+                </option>
+              ))}
+            </select>
+          </label>
+
           {/* Sustainable Daily Cognitive Battery Pill */}
           <button
             type="button"
             onClick={() => setHistoryOpen(true)}
-            title={`Bateria Cognitiva: ${battery.remainingPercent}% (${battery.label})`}
-            className="hidden sm:inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-slate-900/50 hover:bg-slate-800/60 border border-slate-700/40 text-xs text-slate-300 transition-colors cursor-pointer"
+            title={`${t.batteryTitle}: ${battery.remainingPercent}%`}
+            className="hidden sm:inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl bg-slate-900/50 hover:bg-slate-800/60 border border-slate-700/40 text-xs text-slate-300 transition-colors cursor-pointer"
           >
             <BatteryCharging
               className={`w-3.5 h-3.5 ${
@@ -132,16 +183,8 @@ export function App() {
           <button
             type="button"
             onClick={toggleSound}
-            title={
-              prefs.soundEnabled
-                ? 'Silenciar sinais sonoros'
-                : 'Ativar sinais sonoros'
-            }
-            aria-label={
-              prefs.soundEnabled
-                ? 'Silenciar sinais sonoros'
-                : 'Ativar sinais sonoros'
-            }
+            title={prefs.soundEnabled ? t.muteCues : t.enableCues}
+            aria-label={prefs.soundEnabled ? t.muteCues : t.enableCues}
             className="p-2 rounded-xl text-slate-400 hover:text-slate-100 hover:bg-slate-800/50 transition-colors cursor-pointer"
           >
             {prefs.soundEnabled ? (
@@ -154,11 +197,11 @@ export function App() {
           <button
             type="button"
             onClick={() => setHistoryOpen(true)}
-            aria-label="Abrir histórico e mapa cognitivo"
+            aria-label={t.drawerTitle}
             className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-medium text-slate-300 hover:text-slate-100 bg-slate-900/45 hover:bg-slate-800/60 border border-slate-700/40 transition-colors cursor-pointer"
           >
             <History className="w-3.5 h-3.5" />
-            <span>Insights</span>
+            <span>{t.insightsBtn}</span>
             {sessions.length > 0 && (
               <span className="font-timer text-[11px] px-1.5 py-0.5 rounded-md bg-slate-800 text-slate-300">
                 {sessions.length}
@@ -176,10 +219,12 @@ export function App() {
             customFocusMinutes={prefs.customFocusMinutes}
             useCustomForStandard={prefs.useCustomForStandard}
             soundscape={prefs.soundscape}
+            radioStation={prefs.radioStation}
             suggestion={copilotSuggestion}
             onSelectContext={selectContext}
             onSelectCustomMinutes={setCustomFocusMinutes}
             onSelectSoundscape={setSoundscape}
+            onSelectRadioStation={setRadioStation}
             onStartSession={(energy, options) => startSession(energy, options)}
           />
         )}
@@ -189,11 +234,16 @@ export function App() {
             state={state}
             soundscape={prefs.soundscape}
             soundscapeVolume={prefs.soundscapeVolume}
+            radioStation={prefs.radioStation}
+            radioVolume={prefs.radioVolume}
+            radioStatus={radioStatus}
             parkedCount={pendingCount}
             pipSupported={pipSupported}
             pipOpen={pipOpen}
             onSelectSoundscape={setSoundscape}
             onChangeVolume={setSoundscapeVolume}
+            onSelectRadioStation={setRadioStation}
+            onChangeRadioVolume={setRadioVolume}
             onOpenParkingLot={() => setParkingModalOpen(true)}
             onTogglePiP={() => {
               void togglePiP();
@@ -222,8 +272,8 @@ export function App() {
 
       {/* Subtle Footer */}
       <footer className="w-full max-w-4xl mx-auto px-5 py-4 flex items-center justify-between text-[11px] text-slate-500">
-        <span>Copiloto de Energia &amp; Flow • 100% Local-First</span>
-        <span>Sem vigilância • Sem alarmes intrusivos</span>
+        <span>{t.footerLeft}</span>
+        <span>{t.footerRight}</span>
       </footer>
 
       <ParkingLotModal

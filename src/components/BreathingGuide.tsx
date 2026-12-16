@@ -1,5 +1,6 @@
-import { useEffect, useState } from 'react';
 import { Play, RotateCcw } from 'lucide-react';
+import { useEffect, useState } from 'react';
+import { useI18n } from '../i18n/I18nContext';
 
 interface BreathingGuideProps {
   durationSeconds?: number;
@@ -8,17 +9,13 @@ interface BreathingGuideProps {
 
 type BreathPhase = 'inspire' | 'segure' | 'expire';
 
-const PHASE_TIMINGS: { phase: BreathPhase; label: string; seconds: number }[] = [
-  { phase: 'inspire', label: 'Inspire lentamente', seconds: 4 },
-  { phase: 'segure', label: 'Segure suavemente', seconds: 4 },
-  { phase: 'expire', label: 'Expire soltando os ombros', seconds: 6 },
-];
 const CYCLE_LENGTH = 14; // 4 + 4 + 6 = 14s
 
 export function BreathingGuide({
   durationSeconds = 60,
   onComplete,
 }: BreathingGuideProps) {
+  const { t } = useI18n();
   const [running, setRunning] = useState(false);
   const [elapsed, setElapsed] = useState(0);
 
@@ -38,14 +35,20 @@ export function BreathingGuide({
     return () => window.clearInterval(id);
   }, [running, durationSeconds, onComplete]);
 
+  const phases: { phase: BreathPhase; label: string; seconds: number }[] = [
+    { phase: 'inspire', label: t.breathInspire, seconds: 4 },
+    { phase: 'segure', label: t.breathHold, seconds: 4 },
+    { phase: 'expire', label: t.breathExpire, seconds: 6 },
+  ];
+
   const cyclePos = elapsed % CYCLE_LENGTH;
-  let current = PHASE_TIMINGS[0];
+  let current = phases[0];
   let phaseElapsed = cyclePos;
   if (cyclePos >= 4 && cyclePos < 8) {
-    current = PHASE_TIMINGS[1];
+    current = phases[1];
     phaseElapsed = cyclePos - 4;
   } else if (cyclePos >= 8) {
-    current = PHASE_TIMINGS[2];
+    current = phases[2];
     phaseElapsed = cyclePos - 8;
   }
 
@@ -69,16 +72,16 @@ export function BreathingGuide({
           <div className="w-12 h-12 rounded-full bg-amber-300/30 blur-sm" />
         </div>
         <span className="absolute font-timer text-sm text-amber-100 font-medium">
-          {finished ? 'Concluído' : `${remainingTotal}s`}
+          {finished ? t.breathDone : `${remainingTotal}s`}
         </span>
       </div>
 
       <p className="text-xs font-medium text-amber-200/90 min-h-[1.25rem]">
         {finished
-          ? 'Respiração concluída. Sinta a calma.'
+          ? t.breathDoneMsg
           : running
             ? `${current.label} (${current.seconds - phaseElapsed}s)`
-            : 'Ritmo 4-4-6 para desacelerar em 60 segundos'}
+            : t.breathIdleMsg}
       </p>
 
       <div className="flex items-center gap-2">
@@ -89,7 +92,11 @@ export function BreathingGuide({
             className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg text-xs font-medium bg-amber-400/20 hover:bg-amber-400/30 border border-amber-400/40 text-amber-100 transition-colors cursor-pointer"
           >
             <Play className="w-3.5 h-3.5" />
-            {running ? 'Pausar guia' : elapsed > 0 ? 'Continuar' : 'Iniciar respiração'}
+            {running
+              ? t.breathPause
+              : elapsed > 0
+                ? t.breathContinue
+                : t.breathStart}
           </button>
         ) : null}
 
@@ -102,7 +109,7 @@ export function BreathingGuide({
             }}
             className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg text-xs text-amber-200/70 hover:text-amber-100 transition-colors cursor-pointer"
           >
-            <RotateCcw className="w-3.5 h-3.5" /> Reiniciar
+            <RotateCcw className="w-3.5 h-3.5" /> {t.breathReset}
           </button>
         )}
       </div>

@@ -2,23 +2,28 @@ import type { SoundscapeMode } from '../domain/types';
 
 export type SoundscapeDynamics = 'focus' | 'closing' | 'flow';
 
-export const SOUNDSCAPE_OPTIONS: { id: SoundscapeMode; label: string; hint: string }[] = [
-  { id: 'off', label: 'Silêncio', hint: 'Sem áudio ambiente' },
-  { id: 'brown', label: 'Ruído Marrom', hint: 'Grave, profundo e acolhedor' },
-  { id: 'pink', label: 'Ruído Rosa', hint: 'Chuva suave equilibrada' },
-  { id: 'drone', label: 'Pad Calmo', hint: 'Harmônico minimalista' },
+export const SOUNDSCAPE_ORDER: SoundscapeMode[] = [
+  'off',
+  'rain_light',
+  'rain_heavy',
+  'rain_storm',
+  'brown',
+  'pink',
+  'drone',
 ];
 
 /**
  * Pure Web Audio API reactive generative soundscape engine.
- * Synthesizes looping brown/pink noise or a warm ambient harmonic pad offline,
- * and subtly modulates filter warmth during the last 2 minutes of focus or in Flow Overtime.
+ * Synthesizes 3 rain textures (light, heavy, rain & distant thunder),
+ * brown/pink noise, and a calm harmonic pad — 100% offline.
+ * Subtly modulates filter warmth during the final 2 minutes of focus and Flow Overtime.
  */
 class AmbientAudioEngine {
   private ctx: AudioContext | null = null;
   private masterGain: GainNode | null = null;
   private filter: BiquadFilterNode | null = null;
   private activeNodes: AudioNode[] = [];
+  private activeTimers: number[] = [];
   private currentMode: SoundscapeMode = 'off';
   private isPlaying = false;
   private targetVolume = 0.35;
@@ -41,7 +46,7 @@ class AmbientAudioEngine {
 
   private createNoiseBuffer(
     ctx: AudioContext,
-    type: 'brown' | 'pink',
+    type: 'brown' | 'pink' | 'white',
   ): AudioBuffer {
     const durationSec = 4;
     const length = ctx.sampleRate * durationSec;
@@ -49,7 +54,11 @@ class AmbientAudioEngine {
 
     for (let ch = 0; ch < 2; ch++) {
       const output = buffer.getChannelData(ch);
-      if (type === 'brown') {
+      if (type === 'white') {
+        for (let i = 0; i < length; i++) {
+          output[i] = (Math.random() * 2 - 1) * 0.35;
+        }
+      } else if (type === 'brown') {
         let lastOut = 0.0;
         for (let i = 0; i < length; i++) {
           const white = Math.random() * 2 - 1;
@@ -58,7 +67,6 @@ class AmbientAudioEngine {
           output[i] *= 2.8;
         }
       } else {
-        // Paul Kellet's refined pink noise filter
         let b0 = 0, b1 = 0, b2 = 0, b3 = 0, b4 = 0, b5 = 0, b6 = 0;
         for (let i = 0; i < length; i++) {
           const white = Math.random() * 2 - 1;
@@ -80,23 +88,110 @@ class AmbientAudioEngine {
     mode: SoundscapeMode,
     dynamics: SoundscapeDynamics,
   ): number {
-    if (mode === 'brown') {
-      if (dynamics === 'closing') return 820; // gently brightens in final 2 min
-      if (dynamics === 'flow') return 420;    // deeper, warmer cocoon in flow
-      return 560;
+    switch (mode) {
+      case 'rain_light':
+        return dynamics === 'closing' ? 3200 : dynamics === 'flow' ? 1900 : 2400;
+      case 'rain_heavy':
+        return dynamics === 'closing' ? 2300 : dynamics === 'flow' ? 1300 : 1750;
+      case 'rain_storm':
+        return dynamics === 'closing' ? 1900 : dynamics === 'flow' ? 1050 : 1450;
+      case 'brown':
+        return dynamics === 'closing' ? 820 : dynamics === 'flow' ? 420 : 560;
+      case 'pink':
+        return dynamics === 'closing' ? 1350 : dynamics === 'flow' ? 720 : 950;
+      case 'drone':
+      default:
+        return dynamics === 'closing' ? 680 : dynamics === 'flow' ? 380 : 480;
     }
-    if (mode === 'pink') {
-      if (dynamics === 'closing') return 1350;
-      if (dynamics === 'flow') return 720;
-      return 950;
+  }
+
+  private getBaseScale(mode: SoundscapeMode): number {
+    if (mode === 'drone') return 0.12;
+    if (mode === 'rain_light') return 0.24;
+    if (mode === 'rain_heavy' || mode === 'rain_storm') return 0.3;
+    return 0.28;
+  }
+
+  private scheduleLightDroplets(ctx: AudioContext, destination: AudioNode): void {
+    const triggerDrop = () => {
+      if (!this.isPlaying || this.currentMode !== 'rain_light') return;
+      const osc = ctx.createOscillator();
+      const gain = ctx.createGain();
+      const now = ctx.currentTime;
+      const baseFreq = 900 + Math.random() * 1400;
+
+      osc.type = 'sine';
+      osc.frequency.setValueAtTime(baseFreq, now);
+      osc.frequency.exponentialRampToValueAtTime(baseFreq * 1.35, now + 0.045);
+
+      gain.gain.setValueAtTime(0.0001, now);
+      gain.gain.exponentialRampToValueAtTime(0.025 + Math.random() * 0.02, now + 0.006);
+      gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.06);
+
+      osc.connect(gain);
+      gain.connect(destination);
+      osc.start(now);
+      osc.stop(now + 0.07);
+
+      const nextMs = 180 + Math.random() * 650;
+      const timerId = window.setTimeout(triggerDrop, nextMs);
+      this.activeTimers.push(timerId);
+    };
+
+    const initial = window.setTimeout(triggerDrop, 400);
+    this.activeTimers.push(initial);
+  }
+
+  private scheduleDistantThunder(
+    ctx: AudioContext,
+    destination: AudioNode,
+    brownBuffer: AudioBuffer,
+  ): void {
+    const triggerRumble = () => {
+      if (!this.isPlaying || this.currentMode !== 'rain_storm') return;
+
+      const src = ctx.createBufferSource();
+      src.buffer = brownBuffer;
+      src.loop = true;
+
+      const lowpass = ctx.createBiquadFilter();
+      lowpass.type = 'lowpass';
+      lowpass.frequency.setValueAtTime(110 + Math.random() * 55, ctx.currentTime);
+
+      const env = ctx.createGain();
+      const now = ctx.currentTime;
+      const attack = 1.4 + Math.random() * 0.8;
+      const decay = 3.8 + Math.random() * 1.8;
+
+      env.gain.setValueAtTime(0.0001, now);
+      env.gain.exponentialRampToValueAtTime(0.22, now + attack);
+      env.gain.exponentialRampToValueAtTime(0.0001, now + attack + decay);
+
+      src.connect(lowpass);
+      lowpass.connect(env);
+      env.connect(destination);
+
+      src.start(now);
+      src.stop(now + attack + decay + 0.2);
+
+      const nextMs = 14_000 + Math.random() * 12_000;
+      const timerId = window.setTimeout(triggerRumble, nextMs);
+      this.activeTimers.push(timerId);
+    };
+
+    const first = window.setTimeout(triggerRumble, 4500);
+    this.activeTimers.push(first);
+  }
+
+  private clearTimers(): void {
+    for (const id of this.activeTimers) {
+      window.clearTimeout(id);
     }
-    // drone
-    if (dynamics === 'closing') return 680;
-    if (dynamics === 'flow') return 380;
-    return 480;
+    this.activeTimers = [];
   }
 
   private stopSourcesNow(): void {
+    this.clearTimers();
     for (const node of this.activeNodes) {
       try {
         if ('stop' in node && typeof (node as AudioScheduledSourceNode).stop === 'function') {
@@ -139,10 +234,10 @@ class AmbientAudioEngine {
       this.getTargetFilterFreq(mode, dynamics),
       ctx.currentTime,
     );
-    filter.Q.setValueAtTime(0.7, ctx.currentTime);
+    filter.Q.setValueAtTime(0.65, ctx.currentTime);
 
     const masterGain = ctx.createGain();
-    const baseScale = mode === 'drone' ? 0.12 : 0.28;
+    const baseScale = this.getBaseScale(mode);
     masterGain.gain.setValueAtTime(0.0001, ctx.currentTime);
     masterGain.gain.exponentialRampToValueAtTime(
       Math.max(0.0005, this.targetVolume * baseScale),
@@ -154,15 +249,65 @@ class AmbientAudioEngine {
 
     const nodes: AudioNode[] = [];
 
-    if (mode === 'brown' || mode === 'pink') {
+    if (mode === 'rain_light') {
+      const highpass = ctx.createBiquadFilter();
+      highpass.type = 'highpass';
+      highpass.frequency.setValueAtTime(420, ctx.currentTime);
+      highpass.connect(filter);
+
+      const src = ctx.createBufferSource();
+      src.buffer = this.createNoiseBuffer(ctx, 'pink');
+      src.loop = true;
+      src.connect(highpass);
+      src.start();
+      nodes.push(src, highpass);
+
+      this.currentMode = mode;
+      this.isPlaying = true;
+      this.scheduleLightDroplets(ctx, masterGain);
+    } else if (mode === 'rain_heavy' || mode === 'rain_storm') {
+      // Layer 1: Mid-high rainfall wash (pink noise)
+      const showerFilter = ctx.createBiquadFilter();
+      showerFilter.type = 'bandpass';
+      showerFilter.frequency.setValueAtTime(1100, ctx.currentTime);
+      showerFilter.Q.setValueAtTime(0.45, ctx.currentTime);
+      showerFilter.connect(filter);
+
+      const showerSrc = ctx.createBufferSource();
+      showerSrc.buffer = this.createNoiseBuffer(ctx, 'pink');
+      showerSrc.loop = true;
+      showerSrc.connect(showerFilter);
+      showerSrc.start();
+
+      // Layer 2: Deep downpour rumble (brown noise)
+      const downpourGain = ctx.createGain();
+      downpourGain.gain.setValueAtTime(0.45, ctx.currentTime);
+      downpourGain.connect(filter);
+
+      const brownBuf = this.createNoiseBuffer(ctx, 'brown');
+      const downpourSrc = ctx.createBufferSource();
+      downpourSrc.buffer = brownBuf;
+      downpourSrc.loop = true;
+      downpourSrc.connect(downpourGain);
+      downpourSrc.start();
+
+      nodes.push(showerSrc, showerFilter, downpourSrc, downpourGain);
+      this.currentMode = mode;
+      this.isPlaying = true;
+
+      if (mode === 'rain_storm') {
+        this.scheduleDistantThunder(ctx, masterGain, brownBuf);
+      }
+    } else if (mode === 'brown' || mode === 'pink') {
       const source = ctx.createBufferSource();
       source.buffer = this.createNoiseBuffer(ctx, mode);
       source.loop = true;
       source.connect(filter);
       source.start();
       nodes.push(source);
+      this.currentMode = mode;
+      this.isPlaying = true;
     } else if (mode === 'drone') {
-      // Soft calm fifth + octave pad (C3, G3, C4) with subtle detune
       const freqs = [130.81, 196.0, 261.63];
       for (const f of freqs) {
         const osc = ctx.createOscillator();
@@ -173,13 +318,13 @@ class AmbientAudioEngine {
         osc.start();
         nodes.push(osc);
       }
+      this.currentMode = mode;
+      this.isPlaying = true;
     }
 
     this.filter = filter;
     this.masterGain = masterGain;
     this.activeNodes = nodes;
-    this.currentMode = mode;
-    this.isPlaying = true;
   }
 
   update(volume: number, dynamics: SoundscapeDynamics): void {
@@ -187,7 +332,7 @@ class AmbientAudioEngine {
     if (!this.isPlaying || !this.ctx || !this.filter || !this.masterGain) return;
 
     const now = this.ctx.currentTime;
-    const baseScale = this.currentMode === 'drone' ? 0.12 : 0.28;
+    const baseScale = this.getBaseScale(this.currentMode);
     const closingBoost = dynamics === 'closing' ? 0.85 : 1.0;
 
     this.masterGain.gain.setTargetAtTime(
@@ -204,6 +349,7 @@ class AmbientAudioEngine {
   }
 
   stop(): void {
+    this.clearTimers();
     if (!this.isPlaying || !this.ctx || !this.masterGain) {
       this.stopSourcesNow();
       return;

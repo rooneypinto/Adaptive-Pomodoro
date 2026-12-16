@@ -11,7 +11,20 @@ export type TimerPhase =
   | 'FLOW_OVERTIME'
   | 'BREAK';
 
-export type SoundscapeMode = 'off' | 'brown' | 'pink' | 'drone';
+export type SoundscapeMode =
+  | 'off'
+  | 'rain_light'
+  | 'rain_heavy'
+  | 'rain_storm'
+  | 'brown'
+  | 'pink'
+  | 'drone';
+
+export type RadioStationId =
+  | 'off'
+  | 'somafm_groovesalad'
+  | 'somafm_dronezone'
+  | 'somafm_deepspace';
 
 export interface ParkedThought {
   id: string;
@@ -65,6 +78,8 @@ export interface UserPreferences {
   soundEnabled: boolean;
   soundscape: SoundscapeMode;
   soundscapeVolume: number; // 0..1
+  radioStation: RadioStationId;
+  radioVolume: number; // 0..1
   customFocusMinutes: number; // used when user customizes Medium/High duration
   useCustomForStandard: boolean;
 }

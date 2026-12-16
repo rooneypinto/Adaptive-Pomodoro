@@ -15,7 +15,6 @@ import {
 } from 'lucide-react';
 import { useEffect, useMemo, useState } from 'react';
 import { getMissionsForContext } from '../domain/breakMissions';
-import { CONTEXT_OPTIONS } from '../domain/energyRules';
 import {
   formatDurationHuman,
   formatTimeMMSS,
@@ -27,6 +26,8 @@ import type {
   ParkedThought,
   PostSessionFeeling,
 } from '../domain/types';
+import { useI18n } from '../i18n/I18nContext';
+import type { TranslationDictionary } from '../i18n/translations';
 import { BreathingGuide } from './BreathingGuide';
 
 interface BreakViewProps {
@@ -48,11 +49,7 @@ const MISSION_ICONS: Record<BreakMissionType, typeof Wind> = {
   posture: StretchHorizontal,
 };
 
-const FEELING_OPTIONS: { id: PostSessionFeeling; label: string }[] = [
-  { id: 'drained', label: 'Esgotado' },
-  { id: 'steady', label: 'Estável' },
-  { id: 'energized', label: 'Energizado' },
-];
+const FEELING_IDS: PostSessionFeeling[] = ['drained', 'steady', 'energized'];
 
 export function BreakView({
   state,
@@ -64,6 +61,7 @@ export function BreakView({
   onFinishBreak,
   onSelectFeeling,
 }: BreakViewProps) {
+  const { t } = useI18n();
   const missions = useMemo(
     () => getMissionsForContext(state.context),
     [state.context],
@@ -76,10 +74,14 @@ export function BreakView({
 
   const mission = missions[missionIndex % missions.length];
   const MissionIcon = MISSION_ICONS[mission.type];
+  const localizedMission =
+    t.missions[mission.id as keyof TranslationDictionary['missions']] ?? {
+      title: mission.title,
+      desc: mission.description,
+    };
 
   const remaining = getBreakRemainingSeconds(state);
-  const contextLabel =
-    CONTEXT_OPTIONS.find((c) => c.id === state.context)?.label ?? state.context;
+  const contextLabel = t.contexts[state.context];
 
   useEffect(() => {
     if (eyeCountdown === null) return;
@@ -112,25 +114,26 @@ export function BreakView({
       {/* Header Badge */}
       <div className="space-y-1.5">
         <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-medium bg-amber-400/15 border border-amber-400/35 text-amber-200">
-          Pausa Ativa &amp; Restauradora • {contextLabel}
+          {t.breakBadge} • {contextLabel}
         </span>
         {state.activeSession && (
           <p className="text-xs text-amber-100/70">
-            Você focou por{' '}
+            {t.breakSummaryFocused}{' '}
             <span className="font-medium text-amber-100">
               {formatDurationHuman(state.activeSession.duracao_real)}
             </span>
             {state.activeSession.tempo_flow_extra > 0 && (
               <>
                 {' '}
-                (incluindo{' '}
+                (
                 <span className="text-teal-300 font-medium">
-                  +{formatDurationHuman(state.activeSession.tempo_flow_extra)} de flow
+                  +{formatDurationHuman(state.activeSession.tempo_flow_extra)}{' '}
+                  {t.breakSummaryFlow}
                 </span>
                 )
               </>
             )}
-            . Pausa calculada na proporção 5:1.
+            . {t.breakSummaryRatio}
           </p>
         )}
       </div>
@@ -140,8 +143,7 @@ export function BreakView({
         <button
           type="button"
           onClick={() => onAdjustBreak(-60)}
-          title="Reduzir 1 minuto"
-          aria-label="Reduzir 1 minuto da pausa"
+          aria-label="-1 min"
           className="p-2 rounded-xl bg-amber-950/50 hover:bg-amber-900/50 border border-amber-400/20 text-amber-200/80 hover:text-amber-100 transition-colors cursor-pointer"
         >
           <Minus className="w-4 h-4" />
@@ -157,8 +159,7 @@ export function BreakView({
         <button
           type="button"
           onClick={() => onAdjustBreak(60)}
-          title="Adicionar 1 minuto"
-          aria-label="Adicionar 1 minuto à pausa"
+          aria-label="+1 min"
           className="p-2 rounded-xl bg-amber-950/50 hover:bg-amber-900/50 border border-amber-400/20 text-amber-200/80 hover:text-amber-100 transition-colors cursor-pointer"
         >
           <Plus className="w-4 h-4" />
@@ -174,10 +175,10 @@ export function BreakView({
             </div>
             <div>
               <p className="text-[11px] uppercase tracking-[0.18em] text-amber-300/80 font-medium">
-                Micro-missão anti-rolagem
+                {t.microMissionEyebrow}
               </p>
               <h2 className="text-base font-medium text-amber-50">
-                {mission.title}
+                {localizedMission.title}
               </h2>
             </div>
           </div>
@@ -188,12 +189,12 @@ export function BreakView({
             className="inline-flex items-center gap-1 text-xs text-amber-200/70 hover:text-amber-100 transition-colors shrink-0 cursor-pointer"
           >
             <RefreshCw className="w-3.5 h-3.5" />
-            Trocar
+            {t.swapMissionBtn}
           </button>
         </div>
 
         <p className="text-sm text-amber-100/80 leading-relaxed">
-          {mission.description}
+          {localizedMission.desc}
         </p>
 
         {mission.type === 'breathing' ? (
@@ -205,11 +206,11 @@ export function BreakView({
           <div className="flex items-center justify-between pt-1">
             {eyeCountdown !== null ? (
               <span className="font-timer text-sm text-amber-200">
-                Olhe para longe: {eyeCountdown}s restantes...
+                {t.eyeCountdownPrefix} {eyeCountdown}s
               </span>
             ) : missionDone ? (
               <span className="inline-flex items-center gap-1.5 text-xs font-medium text-emerald-300">
-                <Check className="w-4 h-4" /> Visão descansada!
+                <Check className="w-4 h-4" /> {t.eyeRestDone}
               </span>
             ) : (
               <button
@@ -217,7 +218,7 @@ export function BreakView({
                 onClick={() => setEyeCountdown(20)}
                 className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg text-xs font-medium bg-amber-400/20 hover:bg-amber-400/30 border border-amber-400/40 text-amber-100 transition-colors cursor-pointer"
               >
-                <Eye className="w-3.5 h-3.5" /> Contar 20 segundos
+                <Eye className="w-3.5 h-3.5" /> {t.eyeRestStartBtn}
               </button>
             )}
           </div>
@@ -233,13 +234,13 @@ export function BreakView({
               }`}
             >
               <Check className="w-3.5 h-3.5" />
-              {missionDone ? 'Missão concluída' : 'Marcar como feita'}
+              {missionDone ? t.missionDoneLabel : t.missionMarkDoneBtn}
             </button>
           </div>
         )}
       </div>
 
-      {/* Resurfaced Parked Thoughts (Estacionamento Mental) */}
+      {/* Resurfaced Parked Thoughts */}
       {parkedThoughts.length > 0 && (
         <div
           data-testid="break-parking-lot"
@@ -248,10 +249,10 @@ export function BreakView({
           <div className="flex items-center justify-between text-xs text-amber-200/85">
             <span className="inline-flex items-center gap-1.5 font-medium">
               <Brain className="w-3.5 h-3.5" />
-              Estacionamento Mental ({parkedThoughts.filter((t) => !t.done).length})
+              {t.parkingTitle} ({parkedThoughts.filter((x) => !x.done).length})
             </span>
             <span className="text-[11px] text-amber-100/60">
-              Capturados durante o foco
+              {t.parkingCapturedHint}
             </span>
           </div>
 
@@ -288,7 +289,7 @@ export function BreakView({
                 <button
                   type="button"
                   onClick={() => onRemoveThought(thought.id)}
-                  aria-label="Remover nota"
+                  aria-label="Remove"
                   className="p-1 text-amber-200/50 hover:text-rose-300 cursor-pointer"
                 >
                   <Trash2 className="w-3.5 h-3.5" />
@@ -302,22 +303,22 @@ export function BreakView({
       {/* Optional 1-Tap Post-Session Energy Reflection */}
       {state.activeSession && (
         <div className="flex flex-wrap items-center justify-center gap-2 text-xs text-amber-100/75">
-          <span>Como terminou o bloco?</span>
+          <span>{t.feelingPrompt}</span>
           <div className="flex items-center gap-1.5">
-            {FEELING_OPTIONS.map((opt) => {
-              const active = selectedFeeling === opt.id;
+            {FEELING_IDS.map((fid) => {
+              const active = selectedFeeling === fid;
               return (
                 <button
-                  key={opt.id}
+                  key={fid}
                   type="button"
-                  onClick={() => handleFeelingClick(opt.id)}
+                  onClick={() => handleFeelingClick(fid)}
                   className={`px-2.5 py-1 rounded-full transition-colors cursor-pointer border ${
                     active
                       ? 'bg-amber-400/25 border-amber-300/60 text-amber-50'
                       : 'bg-amber-950/40 border-amber-400/20 text-amber-200/75 hover:text-amber-100'
                   }`}
                 >
-                  {opt.label}
+                  {t.feelings[fid]}
                 </button>
               );
             })}
@@ -334,11 +335,11 @@ export function BreakView({
         >
           {state.isPaused ? (
             <>
-              <Play className="w-4 h-4" /> Retomar pausa
+              <Play className="w-4 h-4" /> {t.resumeBreakBtn}
             </>
           ) : (
             <>
-              <Pause className="w-4 h-4" /> Pausar
+              <Pause className="w-4 h-4" /> {t.pauseBtn}
             </>
           )}
         </button>
@@ -349,7 +350,7 @@ export function BreakView({
           onClick={onFinishBreak}
           className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl text-sm font-medium bg-amber-400/20 hover:bg-amber-400/30 border border-amber-300/45 text-amber-50 transition-colors cursor-pointer"
         >
-          Novo ciclo <ArrowRight className="w-4 h-4" />
+          {t.newCycleBtn} <ArrowRight className="w-4 h-4" />
         </button>
       </div>
     </section>
