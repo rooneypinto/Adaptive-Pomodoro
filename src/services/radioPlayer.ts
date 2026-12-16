@@ -5,7 +5,7 @@ export interface RadioStation {
   name: string;
   provider: string;
   genre: string;
-  streamUrl: string;
+  streamUrls: string[];
 }
 
 export interface ExternalMusicLink {
@@ -15,29 +15,59 @@ export interface ExternalMusicLink {
 }
 
 /**
- * Commercial-free, listener-supported SomaFM HTTPS streams that play natively in HTML5 Audio.
+ * Verified commercial-free HTTPS focus radio streams with fallback mirrors.
+ * Played via native HTML5 Audio (no forced crossOrigin so non-CORS Icecast streams work).
  */
 export const FREE_RADIO_STATIONS: RadioStation[] = [
+  {
+    id: 'fluxfm_chillhop',
+    name: 'Chillhop',
+    provider: 'FluxFM',
+    genre: 'Lo-Fi / Beats',
+    streamUrls: [
+      'https://streams.fluxfm.de/Chillhop/mp3-128/streams.fluxfm.de/',
+    ],
+  },
+  {
+    id: 'france_classique',
+    name: 'Classique Easy',
+    provider: 'France Musique',
+    genre: 'Classical / Piano',
+    streamUrls: [
+      'https://icecast.radiofrance.fr/francemusiqueeasyclassique-midfi.mp3',
+    ],
+  },
   {
     id: 'somafm_groovesalad',
     name: 'Groove Salad',
     provider: 'SomaFM',
     genre: 'Ambient / Chill',
-    streamUrl: 'https://ice2.somafm.com/groovesalad-128-mp3',
+    streamUrls: [
+      'https://ice1.somafm.com/groovesalad-128-mp3',
+      'https://ice2.somafm.com/groovesalad-128-mp3',
+      'https://ice4.somafm.com/groovesalad-128-mp3',
+    ],
   },
   {
     id: 'somafm_dronezone',
     name: 'Drone Zone',
     provider: 'SomaFM',
-    genre: 'Atmospheric Deep Focus',
-    streamUrl: 'https://ice2.somafm.com/dronezone-128-mp3',
+    genre: 'Deep Ambient',
+    streamUrls: [
+      'https://ice1.somafm.com/dronezone-128-mp3',
+      'https://ice2.somafm.com/dronezone-128-mp3',
+      'https://ice4.somafm.com/dronezone-128-mp3',
+    ],
   },
   {
-    id: 'somafm_deepspace',
-    name: 'Deep Space One',
-    provider: 'SomaFM',
-    genre: 'Deep Ambient',
-    streamUrl: 'https://ice2.somafm.com/deepspaceone-128-mp3',
+    id: 'radioparadise_mellow',
+    name: 'Mellow Mix',
+    provider: 'Radio Paradise',
+    genre: 'Acoustic / Mellow',
+    streamUrls: [
+      'https://stream.radioparadise.com/mellow-128',
+      'https://stream.radioparadise.com/mellow-192',
+    ],
   },
 ];
 
@@ -69,6 +99,7 @@ class RadioPlayerService {
   private currentStation: RadioStationId = 'off';
   private listeners = new Set<(state: RadioPlaybackState) => void>();
   private state: RadioPlaybackState = 'idle';
+  private playNonce = 0;
 
   private emit(next: RadioPlaybackState): void {
     this.state = next;
@@ -81,6 +112,53 @@ class RadioPlayerService {
     return () => {
       this.listeners.delete(cb);
     };
+  }
+
+  private tryStreamUrl(
+    station: RadioStation,
+    urlIndex: number,
+    volume: number,
+    nonce: number,
+  ): void {
+    if (nonce !== this.playNonce) return;
+    const url = station.streamUrls[urlIndex];
+    if (!url) {
+      this.emit('error');
+      return;
+    }
+
+    const audio = new Audio();
+    audio.preload = 'none';
+    audio.volume = Math.max(0, Math.min(1, volume));
+    audio.src = url;
+
+    audio.addEventListener('playing', () => {
+      if (nonce === this.playNonce) this.emit('playing');
+    });
+    audio.addEventListener('waiting', () => {
+      if (nonce === this.playNonce) this.emit('connecting');
+    });
+    audio.addEventListener('error', () => {
+      if (nonce !== this.playNonce) return;
+      if (urlIndex + 1 < station.streamUrls.length) {
+        this.tryStreamUrl(station, urlIndex + 1, volume, nonce);
+      } else {
+        this.emit('error');
+      }
+    });
+
+    this.audio = audio;
+    this.currentStation = station.id;
+    this.emit('connecting');
+
+    void audio.play().catch(() => {
+      if (nonce !== this.playNonce) return;
+      if (urlIndex + 1 < station.streamUrls.length) {
+        this.tryStreamUrl(station, urlIndex + 1, volume, nonce);
+      } else {
+        this.emit('error');
+      }
+    });
   }
 
   play(stationId: RadioStationId, volume: number): void {
@@ -110,22 +188,8 @@ class RadioPlayerService {
     }
 
     this.stop();
-
-    const audio = new Audio(station.streamUrl);
-    audio.crossOrigin = 'anonymous';
-    audio.volume = Math.max(0, Math.min(1, volume));
-
-    audio.addEventListener('playing', () => this.emit('playing'));
-    audio.addEventListener('waiting', () => this.emit('connecting'));
-    audio.addEventListener('error', () => this.emit('error'));
-
-    this.audio = audio;
-    this.currentStation = stationId;
-    this.emit('connecting');
-
-    void audio.play().catch(() => {
-      this.emit('error');
-    });
+    this.playNonce += 1;
+    this.tryStreamUrl(station, 0, volume, this.playNonce);
   }
 
   setVolume(volume: number): void {
@@ -135,10 +199,12 @@ class RadioPlayerService {
   }
 
   stop(): void {
+    this.playNonce += 1;
     if (this.audio) {
       try {
         this.audio.pause();
-        this.audio.src = '';
+        this.audio.removeAttribute('src');
+        this.audio.load();
       } catch {
         // ignore
       }

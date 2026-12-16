@@ -2,6 +2,14 @@
 
 All notable changes to **Pomodoro Adaptativo** are documented in this file.
 
+## [0.4.1] — 2026-12-16
+### Added
+- **Birdsong Soundscape (`birds`):** Offline Web Audio API synthesized stereo-panned morning forest birdsong over a soft breeze bed, translated across all 6 languages (`Pássaros`, `Birdsong`, `Oiseaux`, `Pájaros`, `Vogelgesang`, `Vullgesank`).
+- **Expanded Verified Free Focus Radio:** Added **FluxFM Chillhop** (Lo-Fi/Beats), **France Musique Classique Easy** (Classical/Piano), and **Radio Paradise Mellow Mix** (Acoustic/Mellow) alongside **SomaFM Groove Salad** and **Drone Zone** with automatic mirror fallbacks.
+
+### Fixed
+- Removed forced `crossOrigin = 'anonymous'` on HTML5 Audio elements and moved radio playback start directly into user click handlers so live internet radio streams play reliably across browsers without CORS or autoplay blocks.
+
 ## [0.4.0] — 2026-12-16
 ### Added
 - **3 Switchable Layout Modes** persisted locally and translated across all 6 languages:

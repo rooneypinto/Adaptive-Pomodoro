@@ -84,6 +84,7 @@ export interface TranslationDictionary {
   soundscapeStatusActive: string;
   soundscapes: {
     off: string;
+    birds: string;
     rain_light: string;
     rain_heavy: string;
     rain_storm: string;
@@ -258,6 +259,7 @@ export const TRANSLATIONS: Record<Locale, TranslationDictionary> = {
     soundscapeStatusActive: 'Ativo',
     soundscapes: {
       off: 'Silêncio',
+      birds: 'Pássaros',
       rain_light: 'Chuva Leve',
       rain_heavy: 'Chuva Forte',
       rain_storm: 'Chuva & Trovões',
@@ -441,6 +443,7 @@ export const TRANSLATIONS: Record<Locale, TranslationDictionary> = {
     soundscapeStatusActive: 'Active',
     soundscapes: {
       off: 'Silence',
+      birds: 'Birdsong',
       rain_light: 'Light Rain',
       rain_heavy: 'Heavy Rain',
       rain_storm: 'Rain & Thunder',
@@ -624,6 +627,7 @@ export const TRANSLATIONS: Record<Locale, TranslationDictionary> = {
     soundscapeStatusActive: 'Actif',
     soundscapes: {
       off: 'Silence',
+      birds: 'Oiseaux',
       rain_light: 'Pluie Fine',
       rain_heavy: 'Pluie Forte',
       rain_storm: 'Pluie & Orage',
@@ -807,6 +811,7 @@ export const TRANSLATIONS: Record<Locale, TranslationDictionary> = {
     soundscapeStatusActive: 'Activo',
     soundscapes: {
       off: 'Silencio',
+      birds: 'Pájaros',
       rain_light: 'Lluvia Suave',
       rain_heavy: 'Lluvia Fuerte',
       rain_storm: 'Lluvia y Truenos',
@@ -990,6 +995,7 @@ export const TRANSLATIONS: Record<Locale, TranslationDictionary> = {
     soundscapeStatusActive: 'Aktiv',
     soundscapes: {
       off: 'Stille',
+      birds: 'Vogelgesang',
       rain_light: 'Leichter Regen',
       rain_heavy: 'Starker Regen',
       rain_storm: 'Regen & Donner',
@@ -1173,6 +1179,7 @@ export const TRANSLATIONS: Record<Locale, TranslationDictionary> = {
     soundscapeStatusActive: 'Aktiv',
     soundscapes: {
       off: 'Rou',
+      birds: 'Vullgesank',
       rain_light: 'Liichte Reen',
       rain_heavy: 'Staarke Reen',
       rain_storm: 'Reen & Donner',

@@ -4,6 +4,7 @@ export type SoundscapeDynamics = 'focus' | 'closing' | 'flow';
 
 export const SOUNDSCAPE_ORDER: SoundscapeMode[] = [
   'off',
+  'birds',
   'rain_light',
   'rain_heavy',
   'rain_storm',
@@ -89,6 +90,8 @@ class AmbientAudioEngine {
     dynamics: SoundscapeDynamics,
   ): number {
     switch (mode) {
+      case 'birds':
+        return dynamics === 'closing' ? 1600 : dynamics === 'flow' ? 950 : 1200;
       case 'rain_light':
         return dynamics === 'closing' ? 3200 : dynamics === 'flow' ? 1900 : 2400;
       case 'rain_heavy':
@@ -107,9 +110,69 @@ class AmbientAudioEngine {
 
   private getBaseScale(mode: SoundscapeMode): number {
     if (mode === 'drone') return 0.12;
+    if (mode === 'birds') return 0.16;
     if (mode === 'rain_light') return 0.24;
     if (mode === 'rain_heavy' || mode === 'rain_storm') return 0.3;
     return 0.28;
+  }
+
+  /**
+   * Synthesizes gentle stereo-panned forest birdsong chirps & melodic warbles.
+   */
+  private scheduleBirdsong(ctx: AudioContext, destination: AudioNode): void {
+    const triggerChirp = () => {
+      if (!this.isPlaying || this.currentMode !== 'birds') return;
+
+      const now = ctx.currentTime;
+      const panner =
+        typeof ctx.createStereoPanner === 'function'
+          ? ctx.createStereoPanner()
+          : null;
+      if (panner) {
+        panner.pan.setValueAtTime((Math.random() - 0.5) * 1.4, now);
+        panner.connect(destination);
+      }
+      const target = panner ?? destination;
+
+      // Choose 2 to 4 gentle notes per phrase
+      const noteCount = 2 + Math.floor(Math.random() * 3);
+      const baseFreq = 2100 + Math.random() * 1400;
+      let offset = 0;
+
+      for (let i = 0; i < noteCount; i++) {
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        const noteStart = now + offset;
+        const noteDur = 0.08 + Math.random() * 0.09;
+        const startFreq = baseFreq * (0.9 + Math.random() * 0.28);
+        const endFreq = startFreq * (Math.random() > 0.45 ? 1.24 : 0.82);
+
+        osc.type = 'sine';
+        osc.frequency.setValueAtTime(startFreq, noteStart);
+        osc.frequency.exponentialRampToValueAtTime(endFreq, noteStart + noteDur);
+
+        gain.gain.setValueAtTime(0.0001, noteStart);
+        gain.gain.exponentialRampToValueAtTime(
+          0.032 + Math.random() * 0.018,
+          noteStart + noteDur * 0.25,
+        );
+        gain.gain.exponentialRampToValueAtTime(0.0001, noteStart + noteDur);
+
+        osc.connect(gain);
+        gain.connect(target);
+        osc.start(noteStart);
+        osc.stop(noteStart + noteDur + 0.02);
+
+        offset += noteDur + 0.05 + Math.random() * 0.07;
+      }
+
+      const nextMs = 1800 + Math.random() * 4200;
+      const timerId = window.setTimeout(triggerChirp, nextMs);
+      this.activeTimers.push(timerId);
+    };
+
+    const initial = window.setTimeout(triggerChirp, 600);
+    this.activeTimers.push(initial);
   }
 
   private scheduleLightDroplets(ctx: AudioContext, destination: AudioNode): void {
@@ -249,7 +312,29 @@ class AmbientAudioEngine {
 
     const nodes: AudioNode[] = [];
 
-    if (mode === 'rain_light') {
+    if (mode === 'birds') {
+      // Soft forest breeze bed
+      const breezeFilter = ctx.createBiquadFilter();
+      breezeFilter.type = 'bandpass';
+      breezeFilter.frequency.setValueAtTime(650, ctx.currentTime);
+      breezeFilter.Q.setValueAtTime(0.6, ctx.currentTime);
+      breezeFilter.connect(filter);
+
+      const breezeGain = ctx.createGain();
+      breezeGain.gain.setValueAtTime(0.35, ctx.currentTime);
+      breezeGain.connect(breezeFilter);
+
+      const src = ctx.createBufferSource();
+      src.buffer = this.createNoiseBuffer(ctx, 'pink');
+      src.loop = true;
+      src.connect(breezeGain);
+      src.start();
+      nodes.push(src, breezeGain, breezeFilter);
+
+      this.currentMode = mode;
+      this.isPlaying = true;
+      this.scheduleBirdsong(ctx, masterGain);
+    } else if (mode === 'rain_light') {
       const highpass = ctx.createBiquadFilter();
       highpass.type = 'highpass';
       highpass.frequency.setValueAtTime(420, ctx.currentTime);
