@@ -8,6 +8,7 @@ const PREFS_KEY = 'pomodoro_adaptativo_prefs_v1';
 
 export const DEFAULT_PREFERENCES: UserPreferences = {
   lastContext: 'code',
+  layoutMode: 'calm',
   soundEnabled: true,
   soundscape: 'off',
   soundscapeVolume: 0.35,

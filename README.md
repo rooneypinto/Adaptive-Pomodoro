@@ -22,6 +22,7 @@ Most Pomodoro apps fall into two extremes: **heavy surveillance trackers** that 
 * **Thought Parking Lot (`Cmd/Ctrl + K`):** Capture stray thoughts in 2 seconds without breaking flow; they resurface only during your break.
 * **Zero-Surveillance Self-Learning Copilot:** Tracks your **Daily Cognitive Battery** (sustainable capacity instead of hustle streaks), detects burnout & peak flow windows locally, and plots a **4×4 Cognitive Heatmap**.
 * **Floating Mini-Timer (Picture-in-Picture):** Pop out an always-on-top mini-timer on desktop browsers.
+* **3 Switchable Layouts:** Choose between **Calm** (classic minimalist ring), **Orbital HUD** (a peaceful Jarvis-inspired dynamic holographic core with concentric rotating rings in serene cyan/teal/amber tones), and **Zen** (ultra-minimal typography-only focus).
 * **6 Languages Built-in:** Portuguese (`PT`), English (`EN`), French (`FR`), Spanish (`ES`), German (`DE`), and Luxembourgish (`LB`).
 
 ---

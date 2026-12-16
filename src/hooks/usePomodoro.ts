@@ -10,6 +10,7 @@ import {
 import type {
   ContextTag,
   EnergyLevel,
+  LayoutMode,
   RadioStationId,
   Session,
   SoundscapeMode,
@@ -265,6 +266,10 @@ export function usePomodoro({
     radioPlayer.setVolume(radioVolume);
   }, []);
 
+  const setLayoutMode = useCallback((layoutMode: LayoutMode) => {
+    setPrefs((prev) => ({ ...prev, layoutMode }));
+  }, []);
+
   return {
     state,
     prefs,
@@ -282,5 +287,6 @@ export function usePomodoro({
     setSoundscapeVolume,
     setRadioStation,
     setRadioVolume,
+    setLayoutMode,
   };
 }

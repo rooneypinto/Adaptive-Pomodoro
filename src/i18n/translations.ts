@@ -18,6 +18,12 @@ export interface TranslationDictionary {
   insightsBtn: string;
   muteCues: string;
   enableCues: string;
+  layoutLabel: string;
+  layouts: {
+    calm: string;
+    jarvis: string;
+    zen: string;
+  };
 
   // Check-in
   checkInEyebrow: string;
@@ -179,6 +185,12 @@ export const TRANSLATIONS: Record<Locale, TranslationDictionary> = {
     insightsBtn: 'Insights',
     muteCues: 'Silenciar sinais sonoros',
     enableCues: 'Ativar sinais sonoros',
+    layoutLabel: 'Layout',
+    layouts: {
+      calm: 'Sereno',
+      jarvis: 'Orbital HUD',
+      zen: 'Zen',
+    },
 
     checkInEyebrow: 'Check-in de Energia & Contexto',
     checkInTitle: 'Como está sua energia agora?',
@@ -356,6 +368,12 @@ export const TRANSLATIONS: Record<Locale, TranslationDictionary> = {
     insightsBtn: 'Insights',
     muteCues: 'Mute sound cues',
     enableCues: 'Enable sound cues',
+    layoutLabel: 'Layout',
+    layouts: {
+      calm: 'Calm',
+      jarvis: 'Orbital HUD',
+      zen: 'Zen',
+    },
 
     checkInEyebrow: 'Energy & Context Check-in',
     checkInTitle: 'How is your energy right now?',
@@ -533,6 +551,12 @@ export const TRANSLATIONS: Record<Locale, TranslationDictionary> = {
     insightsBtn: 'Aperçus',
     muteCues: 'Couper les signaux sonores',
     enableCues: 'Activer les signaux sonores',
+    layoutLabel: 'Interface',
+    layouts: {
+      calm: 'Serein',
+      jarvis: 'HUD Orbital',
+      zen: 'Zen',
+    },
 
     checkInEyebrow: "Check-in d'Énergie & Contexte",
     checkInTitle: 'Quel est votre niveau d’énergie ?',
@@ -710,6 +734,12 @@ export const TRANSLATIONS: Record<Locale, TranslationDictionary> = {
     insightsBtn: 'Insights',
     muteCues: 'Silenciar señales sonoras',
     enableCues: 'Activar señales sonoras',
+    layoutLabel: 'Diseño',
+    layouts: {
+      calm: 'Sereno',
+      jarvis: 'HUD Orbital',
+      zen: 'Zen',
+    },
 
     checkInEyebrow: 'Check-in de Energía y Contexto',
     checkInTitle: '¿Cómo está tu energía ahora?',
@@ -887,6 +917,12 @@ export const TRANSLATIONS: Record<Locale, TranslationDictionary> = {
     insightsBtn: 'Einblicke',
     muteCues: 'Signaltöne stumm',
     enableCues: 'Signaltöne an',
+    layoutLabel: 'Layout',
+    layouts: {
+      calm: 'Ruhig',
+      jarvis: 'Orbital HUD',
+      zen: 'Zen',
+    },
 
     checkInEyebrow: 'Energie- & Kontext-Check-in',
     checkInTitle: 'Wie ist deine Energie gerade?',
@@ -1064,6 +1100,12 @@ export const TRANSLATIONS: Record<Locale, TranslationDictionary> = {
     insightsBtn: 'Ablécker',
     muteCues: 'Téin ausmaachen',
     enableCues: 'Téin umaachen',
+    layoutLabel: 'Layout',
+    layouts: {
+      calm: 'Roueg',
+      jarvis: 'Orbital HUD',
+      zen: 'Zen',
+    },
 
     checkInEyebrow: 'Energie- & Kontext-Check-in',
     checkInTitle: 'Wéi ass deng Energie elo?',

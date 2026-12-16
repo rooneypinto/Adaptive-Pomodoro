@@ -11,6 +11,8 @@ export type TimerPhase =
   | 'FLOW_OVERTIME'
   | 'BREAK';
 
+export type LayoutMode = 'calm' | 'jarvis' | 'zen';
+
 export type SoundscapeMode =
   | 'off'
   | 'rain_light'
@@ -75,6 +77,7 @@ export interface BreakMission {
 
 export interface UserPreferences {
   lastContext: ContextTag;
+  layoutMode: LayoutMode;
   soundEnabled: boolean;
   soundscape: SoundscapeMode;
   soundscapeVolume: number; // 0..1

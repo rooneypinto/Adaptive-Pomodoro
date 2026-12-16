@@ -22,7 +22,11 @@ import {
   getFocusRemainingSeconds,
   type TimerState,
 } from '../domain/timerEngine';
-import type { RadioStationId, SoundscapeMode } from '../domain/types';
+import type {
+  LayoutMode,
+  RadioStationId,
+  SoundscapeMode,
+} from '../domain/types';
 import { useI18n } from '../i18n/I18nContext';
 import { SOUNDSCAPE_ORDER } from '../services/ambientAudio';
 import {
@@ -30,9 +34,11 @@ import {
   JANGO_QUICK_STATIONS,
   type RadioPlaybackState,
 } from '../services/radioPlayer';
+import { JarvisOrbitalRing } from './JarvisOrbitalRing';
 
 interface TimerDisplayProps {
   state: TimerState;
+  layoutMode: LayoutMode;
   soundscape: SoundscapeMode;
   soundscapeVolume: number;
   radioStation: RadioStationId;
@@ -54,6 +60,7 @@ interface TimerDisplayProps {
 
 export function TimerDisplay({
   state,
+  layoutMode,
   soundscape,
   soundscapeVolume,
   radioStation,
@@ -104,6 +111,88 @@ export function TimerDisplay({
   const radius = (size - strokeWidth * 2) / 2;
   const circumference = 2 * Math.PI * radius;
   const strokeDashoffset = circumference * (1 - progress);
+  const progressPercent = Math.round(progress * 100);
+
+  if (layoutMode === 'zen') {
+    return (
+      <section
+        data-testid="zen-timer-view"
+        className="w-full max-w-lg mx-auto flex flex-col items-center text-center space-y-8"
+      >
+        <div className="space-y-1.5">
+          <span className="text-xs uppercase tracking-[0.26em] text-slate-400">
+            {contextLabel}
+            {isFlow ? ` • ${t.flowBadge}` : ''}
+          </span>
+          {state.intention && (
+            <p className="text-sm text-slate-300/80 font-light">
+              “{state.intention}”
+            </p>
+          )}
+        </div>
+
+        <div
+          data-testid="timer-readout"
+          className={`font-timer text-7xl sm:text-8xl font-light tracking-tight ${
+            isFlow ? 'text-teal-200' : 'text-slate-100'
+          }`}
+        >
+          {isFlow
+            ? formatOvertime(state.flowOvertimeSeconds)
+            : formatTimeMMSS(remaining)}
+        </div>
+
+        {/* Hairline progress indicator */}
+        <div className="w-48 h-0.5 rounded-full bg-slate-800 overflow-hidden">
+          <div
+            className={`h-full transition-all duration-500 ${
+              isFlow ? 'bg-teal-300' : 'bg-sky-300'
+            }`}
+            style={{ width: `${progressPercent}%` }}
+          />
+        </div>
+
+        <div className="flex items-center gap-3 opacity-60 hover:opacity-100 transition-opacity duration-300">
+          <button
+            type="button"
+            onClick={onTogglePause}
+            className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl text-xs font-medium bg-slate-900/60 hover:bg-slate-800 border border-slate-700/50 text-slate-200 cursor-pointer"
+          >
+            {state.isPaused ? (
+              <>
+                <Play className="w-3.5 h-3.5" /> {t.resumeBtn}
+              </>
+            ) : (
+              <>
+                <Pause className="w-3.5 h-3.5" /> {t.pauseBtn}
+              </>
+            )}
+          </button>
+
+          <button
+            type="button"
+            data-testid="finish-focus-btn"
+            onClick={onFinishFocus}
+            className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl text-xs font-medium bg-sky-400/15 hover:bg-sky-400/25 border border-sky-400/35 text-sky-100 cursor-pointer"
+          >
+            <CheckCircle2 className="w-3.5 h-3.5" />
+            {isFlow ? t.finishFlowBtn : t.finishFocusBtn}
+          </button>
+
+          <button
+            type="button"
+            data-testid="open-parking-lot-btn"
+            onClick={onOpenParkingLot}
+            title={t.parkThoughtBtn}
+            className="inline-flex items-center gap-1 px-3 py-2 rounded-xl text-xs text-slate-300 bg-slate-900/50 hover:bg-slate-800 border border-slate-700/50 cursor-pointer"
+          >
+            <Brain className="w-3.5 h-3.5 text-sky-300" />
+            {parkedCount > 0 && <span className="font-timer">{parkedCount}</span>}
+          </button>
+        </div>
+      </section>
+    );
+  }
 
   return (
     <section className="w-full max-w-xl mx-auto flex flex-col items-center text-center space-y-4">
@@ -131,70 +220,113 @@ export function TimerDisplay({
         )}
       </div>
 
-      {/* Circular Timer Ring */}
-      <div className="relative flex items-center justify-center">
-        {isFlow && (
-          <div
-            className="absolute inset-4 rounded-full bg-teal-400/10 blur-2xl animate-gentle-pulse pointer-events-none"
-            aria-hidden="true"
-          />
-        )}
-
-        <svg
-          width={size}
-          height={size}
-          className="-rotate-90 drop-shadow-sm"
-          aria-hidden="true"
-        >
-          <circle
-            cx={size / 2}
-            cy={size / 2}
-            r={radius}
-            fill="none"
-            stroke="rgba(148, 163, 184, 0.14)"
-            strokeWidth={strokeWidth}
-          />
-          <circle
-            cx={size / 2}
-            cy={size / 2}
-            r={radius}
-            fill="none"
-            stroke={isFlow ? '#5eead4' : '#7dd3fc'}
-            strokeWidth={strokeWidth}
-            strokeLinecap="round"
-            strokeDasharray={circumference}
-            strokeDashoffset={strokeDashoffset}
-            className="transition-[stroke-dashoffset,stroke] duration-500 ease-out"
-          />
-        </svg>
-
-        <div className="absolute inset-0 flex flex-col items-center justify-center px-6">
-          <span className="text-[11px] uppercase tracking-[0.2em] text-slate-400 mb-1.5">
-            {state.isPaused
-              ? t.pausedLabel
-              : isFlow
-                ? t.flowExtraLabel
-                : t.focusingLabel}
-          </span>
-
-          <div
-            data-testid="timer-readout"
-            className={`font-timer text-5xl sm:text-6xl font-light tracking-tight ${
-              isFlow ? 'text-teal-200' : 'text-slate-100'
-            }`}
+      {/* Timer Visual Core: Peaceful Jarvis Orbital HUD vs Classic Calm Ring */}
+      {layoutMode === 'jarvis' ? (
+        <div className="py-2">
+          <JarvisOrbitalRing
+            progress={progress}
+            variant={isFlow ? 'flow' : 'focus'}
+            isPaused={state.isPaused}
+            telemetryTop={
+              isFlow
+                ? 'CORE // FLOW-OVERTIME'
+                : `CORE // ${progressPercent}%`
+            }
+            telemetryBottom={`5:1 ${t.breakAbbr.toUpperCase()} // ${formatDurationHuman(
+              isFlow ? currentEarnedBreakSeconds : projectedBreakSeconds,
+            )}`}
           >
-            {isFlow
-              ? formatOvertime(state.flowOvertimeSeconds)
-              : formatTimeMMSS(remaining)}
-          </div>
+            <span className="text-[10px] uppercase tracking-[0.22em] text-slate-400 mb-1">
+              {state.isPaused
+                ? t.pausedLabel
+                : isFlow
+                  ? t.flowExtraLabel
+                  : t.focusingLabel}
+            </span>
 
-          <span className="text-xs text-slate-400 mt-2">
-            {isFlow
-              ? `${t.totalFocused}: ${formatDurationHuman(state.elapsedFocusSeconds)}`
-              : `${t.goalLabel}: ${Math.round(state.plannedFocusSeconds / 60)} min`}
-          </span>
+            <div
+              data-testid="timer-readout"
+              className={`font-timer text-5xl font-light tracking-tight ${
+                isFlow ? 'text-teal-200' : 'text-sky-100'
+              }`}
+            >
+              {isFlow
+                ? formatOvertime(state.flowOvertimeSeconds)
+                : formatTimeMMSS(remaining)}
+            </div>
+
+            <span className="text-[11px] font-timer text-slate-400 mt-1.5">
+              {isFlow
+                ? `${t.totalFocused}: ${formatDurationHuman(state.elapsedFocusSeconds)}`
+                : `${t.goalLabel}: ${Math.round(state.plannedFocusSeconds / 60)}m`}
+            </span>
+          </JarvisOrbitalRing>
         </div>
-      </div>
+      ) : (
+        <div className="relative flex items-center justify-center">
+          {isFlow && (
+            <div
+              className="absolute inset-4 rounded-full bg-teal-400/10 blur-2xl animate-gentle-pulse pointer-events-none"
+              aria-hidden="true"
+            />
+          )}
+
+          <svg
+            width={size}
+            height={size}
+            className="-rotate-90 drop-shadow-sm"
+            aria-hidden="true"
+          >
+            <circle
+              cx={size / 2}
+              cy={size / 2}
+              r={radius}
+              fill="none"
+              stroke="rgba(148, 163, 184, 0.14)"
+              strokeWidth={strokeWidth}
+            />
+            <circle
+              cx={size / 2}
+              cy={size / 2}
+              r={radius}
+              fill="none"
+              stroke={isFlow ? '#5eead4' : '#7dd3fc'}
+              strokeWidth={strokeWidth}
+              strokeLinecap="round"
+              strokeDasharray={circumference}
+              strokeDashoffset={strokeDashoffset}
+              className="transition-[stroke-dashoffset,stroke] duration-500 ease-out"
+            />
+          </svg>
+
+          <div className="absolute inset-0 flex flex-col items-center justify-center px-6">
+            <span className="text-[11px] uppercase tracking-[0.2em] text-slate-400 mb-1.5">
+              {state.isPaused
+                ? t.pausedLabel
+                : isFlow
+                  ? t.flowExtraLabel
+                  : t.focusingLabel}
+            </span>
+
+            <div
+              data-testid="timer-readout"
+              className={`font-timer text-5xl sm:text-6xl font-light tracking-tight ${
+                isFlow ? 'text-teal-200' : 'text-slate-100'
+              }`}
+            >
+              {isFlow
+                ? formatOvertime(state.flowOvertimeSeconds)
+                : formatTimeMMSS(remaining)}
+            </div>
+
+            <span className="text-xs text-slate-400 mt-2">
+              {isFlow
+                ? `${t.totalFocused}: ${formatDurationHuman(state.elapsedFocusSeconds)}`
+                : `${t.goalLabel}: ${Math.round(state.plannedFocusSeconds / 60)} min`}
+            </span>
+          </div>
+        </div>
+      )}
 
       {/* Calm Tech Info Bar */}
       <div className="calm-card rounded-2xl px-4 py-3 w-full max-w-lg text-xs text-slate-300 space-y-1">

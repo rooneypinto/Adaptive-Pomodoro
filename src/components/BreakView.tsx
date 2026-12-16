@@ -23,15 +23,18 @@ import {
 } from '../domain/timerEngine';
 import type {
   BreakMissionType,
+  LayoutMode,
   ParkedThought,
   PostSessionFeeling,
 } from '../domain/types';
 import { useI18n } from '../i18n/I18nContext';
 import type { TranslationDictionary } from '../i18n/translations';
 import { BreathingGuide } from './BreathingGuide';
+import { JarvisOrbitalRing } from './JarvisOrbitalRing';
 
 interface BreakViewProps {
   state: TimerState;
+  layoutMode: LayoutMode;
   parkedThoughts: ParkedThought[];
   onToggleThought: (id: string) => void;
   onRemoveThought: (id: string) => void;
@@ -53,6 +56,7 @@ const FEELING_IDS: PostSessionFeeling[] = ['drained', 'steady', 'energized'];
 
 export function BreakView({
   state,
+  layoutMode,
   parkedThoughts,
   onToggleThought,
   onRemoveThought,
@@ -139,32 +143,72 @@ export function BreakView({
       </div>
 
       {/* Break Countdown + Gentle +/-1m Nudges */}
-      <div className="flex items-center justify-center gap-4">
-        <button
-          type="button"
-          onClick={() => onAdjustBreak(-60)}
-          aria-label="-1 min"
-          className="p-2 rounded-xl bg-amber-950/50 hover:bg-amber-900/50 border border-amber-400/20 text-amber-200/80 hover:text-amber-100 transition-colors cursor-pointer"
-        >
-          <Minus className="w-4 h-4" />
-        </button>
-
-        <div
-          data-testid="break-timer-readout"
-          className="font-timer text-6xl font-light tracking-tight text-amber-100"
-        >
-          {formatTimeMMSS(remaining)}
+      {layoutMode === 'jarvis' ? (
+        <div className="py-1 flex flex-col items-center gap-3">
+          <JarvisOrbitalRing
+            progress={Math.min(
+              1,
+              state.elapsedBreakSeconds / Math.max(1, state.breakDurationSeconds),
+            )}
+            variant="break"
+            isPaused={state.isPaused}
+            telemetryTop="MODE // RESTORE"
+            telemetryBottom={`5:1 ${t.breakAbbr.toUpperCase()}`}
+          >
+            <div
+              data-testid="break-timer-readout"
+              className="font-timer text-5xl font-light tracking-tight text-amber-100"
+            >
+              {formatTimeMMSS(remaining)}
+            </div>
+            <div className="flex items-center gap-2 mt-3">
+              <button
+                type="button"
+                onClick={() => onAdjustBreak(-60)}
+                aria-label="-1 min"
+                className="p-1.5 rounded-lg bg-amber-950/60 hover:bg-amber-900/60 border border-amber-400/25 text-amber-200/80 hover:text-amber-100 transition-colors cursor-pointer"
+              >
+                <Minus className="w-3.5 h-3.5" />
+              </button>
+              <button
+                type="button"
+                onClick={() => onAdjustBreak(60)}
+                aria-label="+1 min"
+                className="p-1.5 rounded-lg bg-amber-950/60 hover:bg-amber-900/60 border border-amber-400/25 text-amber-200/80 hover:text-amber-100 transition-colors cursor-pointer"
+              >
+                <Plus className="w-3.5 h-3.5" />
+              </button>
+            </div>
+          </JarvisOrbitalRing>
         </div>
+      ) : (
+        <div className="flex items-center justify-center gap-4">
+          <button
+            type="button"
+            onClick={() => onAdjustBreak(-60)}
+            aria-label="-1 min"
+            className="p-2 rounded-xl bg-amber-950/50 hover:bg-amber-900/50 border border-amber-400/20 text-amber-200/80 hover:text-amber-100 transition-colors cursor-pointer"
+          >
+            <Minus className="w-4 h-4" />
+          </button>
 
-        <button
-          type="button"
-          onClick={() => onAdjustBreak(60)}
-          aria-label="+1 min"
-          className="p-2 rounded-xl bg-amber-950/50 hover:bg-amber-900/50 border border-amber-400/20 text-amber-200/80 hover:text-amber-100 transition-colors cursor-pointer"
-        >
-          <Plus className="w-4 h-4" />
-        </button>
-      </div>
+          <div
+            data-testid="break-timer-readout"
+            className="font-timer text-6xl font-light tracking-tight text-amber-100"
+          >
+            {formatTimeMMSS(remaining)}
+          </div>
+
+          <button
+            type="button"
+            onClick={() => onAdjustBreak(60)}
+            aria-label="+1 min"
+            className="p-2 rounded-xl bg-amber-950/50 hover:bg-amber-900/50 border border-amber-400/20 text-amber-200/80 hover:text-amber-100 transition-colors cursor-pointer"
+          >
+            <Plus className="w-4 h-4" />
+          </button>
+        </div>
+      )}
 
       {/* Active Guided Micro-Mission Card */}
       <div className="calm-card rounded-2xl p-6 w-full text-left space-y-4">
