@@ -225,6 +225,25 @@
         color: var(--amber);
         border-color: rgba(252, 211, 77, 0.35);
       }
+      .gallery-card {
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: 14px;
+        padding: 10px;
+        overflow: hidden;
+      }
+      .gallery-card img {
+        width: 100%;
+        height: auto;
+        border-radius: 10px;
+        display: block;
+      }
+      .gallery-card figcaption {
+        margin-top: 8px;
+        font-size: 12px;
+        color: var(--muted);
+        text-align: center;
+      }
       .install-banner {
         display: flex;
         flex-wrap: wrap;
@@ -350,6 +369,29 @@
               Turns breaks into real recovery with 12 ergonomic exercises (hands, arms, standing, breathing, eyes), plus offline forest birdsong, 3 rain types, free radio, and Spotify.
             </p>
           </div>
+        </div>
+      </section>
+
+      <!-- Real App Views Gallery -->
+      <section class="section">
+        <h2 data-i18n="viewsTitle">Inside the App</h2>
+        <div class="grid-2">
+          <figure class="gallery-card" style="margin: 0;">
+            <img src="/assets/screenshots/view-home-dial.png" alt="Home Dial and Energy Check-in" loading="lazy" />
+            <figcaption data-i18n="view1Cap">Home Dial &amp; 1-Click Energy Check-in</figcaption>
+          </figure>
+          <figure class="gallery-card" style="margin: 0;">
+            <img src="/assets/screenshots/view-orbital-focus.png" alt="Peaceful Orbital HUD Focus View" loading="lazy" />
+            <figcaption data-i18n="view2Cap">Peaceful Orbital HUD (Focus Mode)</figcaption>
+          </figure>
+          <figure class="gallery-card" style="margin: 0;">
+            <img src="/assets/screenshots/view-guided-break.png" alt="Warm Amber Active Guided Break" loading="lazy" />
+            <figcaption data-i18n="view3Cap">Warm Amber Active Guided Break</figcaption>
+          </figure>
+          <figure class="gallery-card" style="margin: 0;">
+            <img src="/assets/screenshots/view-audio-panel.png" alt="Offline Nature Audio, Free Radio and Spotify" loading="lazy" />
+            <figcaption data-i18n="view4Cap">Offline Nature Audio, Free Radio &amp; Spotify</figcaption>
+          </figure>
         </div>
       </section>
 
@@ -486,6 +528,11 @@
             diff3Tag: 'Restorative by Design',
             diff3Title: 'Active Breaks & Living Audio',
             diff3Desc: 'Turns breaks into real recovery with 12 ergonomic exercises (hands, arms, standing, breathing, eyes), plus offline forest birdsong, 3 rain types, free radio, and Spotify.',
+            viewsTitle: 'Inside the App',
+            view1Cap: 'Home Dial & 1-Click Energy Check-in',
+            view2Cap: 'Peaceful Orbital HUD (Focus Mode)',
+            view3Cap: 'Warm Amber Active Guided Break',
+            view4Cap: 'Offline Nature Audio, Free Radio & Spotify',
             dailyTitle: 'Useful Every Day',
             f1Tag: 'Proportional 5:1 Breaks',
             f1Title: 'Fair Rest for Extra Flow',
@@ -538,6 +585,11 @@
             diff3Tag: 'Pausas Restauradoras',
             diff3Title: 'Exercícios Ativos & Áudio Vivo',
             diff3Desc: 'Transforma pausas em descanso real com 12 exercícios ergonômicos (mãos, braços, levantar, respiração, visão), além de pássaros, 3 tipos de chuva, rádio grátis e Spotify.',
+            viewsTitle: 'Por Dentro do App',
+            view1Cap: 'Mostrador Inicial & Check-in em 1 Clique',
+            view2Cap: 'Orbital HUD Calmo (Modo Foco)',
+            view3Cap: 'Pausa Ativa Guiada em Âmbar',
+            view4Cap: 'Áudio Offline, Rádio Grátis e Spotify',
             dailyTitle: 'Útil Todos os Dias',
             f1Tag: 'Pausas Proporcionais 5:1',
             f1Title: 'Descanso Justo para o Flow Extra',
@@ -590,6 +642,11 @@
             diff3Tag: 'Pauses Réparatrices',
             diff3Title: 'Exercices Actifs & Audio Vivant',
             diff3Desc: '12 exercices ergonomiques (mains, bras, se lever, respiration, yeux), plus chants d’oiseaux hors-ligne, 3 pluies, radios gratuites et Spotify.',
+            viewsTitle: "Aperçu de l'App",
+            view1Cap: 'Cadran Initial & Check-in Énergie',
+            view2Cap: 'HUD Orbital Apaisant (Focus)',
+            view3Cap: 'Pause Active Guidée (Ambre)',
+            view4Cap: 'Audio Nature, Radio Gratuite & Spotify',
             dailyTitle: 'Utile au Quotidien',
             f1Tag: 'Pauses Proportionnelles 5:1',
             f1Title: 'Repos Juste pour le Flow Bonus',
@@ -642,6 +699,11 @@
             diff3Tag: 'Pausas Reparadoras',
             diff3Title: 'Ejercicios Activos y Audio Vivo',
             diff3Desc: '12 ejercicios ergonómicos (manos, brazos, levantarse, respiración, vista), además de pájaros sin conexión, 3 tipos de lluvia, radio gratis y Spotify.',
+            viewsTitle: 'Vistas de la App',
+            view1Cap: 'Dial Inicial y Check-in de Energía',
+            view2Cap: 'HUD Orbital Suave (Modo Foco)',
+            view3Cap: 'Pausa Activa Guiada en Ámbar',
+            view4Cap: 'Audio Natural, Radio Gratis y Spotify',
             dailyTitle: 'Útil Cada Día',
             f1Tag: 'Pausas Proporcionales 5:1',
             f1Title: 'Descanso Justo para tu Flow Extra',
@@ -694,6 +756,11 @@
             diff3Tag: 'Erholsam gedacht',
             diff3Title: 'Aktive Pausen & lebendiger Klang',
             diff3Desc: '12 ergonomische Übungen (Hände, Arme, Aufstehen, Atmung, Augen) plus Offline-Vogelgesang, 3 Regenarten, kostenloses Radio und Spotify.',
+            viewsTitle: 'Einblicke in die App',
+            view1Cap: 'Start-Zifferblatt & Energie-Check-in',
+            view2Cap: 'Sanftes Orbital HUD (Fokusmodus)',
+            view3Cap: 'Aktive geführte Pause in Bernstein',
+            view4Cap: 'Naturklänge, Radio & Spotify',
             dailyTitle: 'Jeden Tag hilfreich',
             f1Tag: 'Proportionale 5:1-Pausen',
             f1Title: 'Faire Erholung für Extra-Flow',
@@ -746,6 +813,11 @@
             diff3Tag: 'Erhuelsam geduecht',
             diff3Title: 'Aktiv Pausen & liewegen Audio',
             diff3Desc: '12 ergonomesch Übungen (Hänn, Äerm, Opstoen, Ootmung, Aen) plus Offline-Vullgesank, 3 Reenzorten, gratis Radio a Spotify.',
+            viewsTitle: 'An der App',
+            view1Cap: 'Start-Zifferblat & Energie-Check-in',
+            view2Cap: 'Sanften Orbital HUD (Fokus)',
+            view3Cap: 'Aktiv geféiert Paus am Bernstein',
+            view4Cap: 'Naturtéin, Gratis Radio & Spotify',
             dailyTitle: 'All Dag nëtzlech',
             f1Tag: 'Proportional 5:1-Pausen',
             f1Title: 'Fair Erhuelung fir Extra-Flow',
