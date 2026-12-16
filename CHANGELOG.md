@@ -2,6 +2,11 @@
 
 All notable changes to **Adaptive Pomodoro** are documented in this file.
 
+## [1.1.0] — 2026-12-16
+### Changed
+- **Native App Shell Redesign:** Replaced the webpage-style header, 3-card landing screen, and website footer with a compact, tactile glassmorphic App Frame (`460px` native desktop window / full-screen mobile app), a live Timer/Orbital Dial front-and-center from launch, and a **4-tab Bottom App Dock** (`Focus` · `Audio` · `Insights` · `Settings`).
+- Added dedicated in-app `AudioPanel` and `SettingsPanel` tabs and embedded the Insights / Cognitive Heatmap view directly inside the app frame.
+
 ## [1.0.0] — 2026-12-16
 ### Added
 - **Native Desktop App Project (Tauri v2):** Complete `src-tauri/` Rust project (`Cargo.toml`, `tauri.conf.json`, minimal capabilities, app icon) for building lightweight native macOS (`.dmg`/`.app`), Windows (`.msi`), and Linux (`.AppImage`/`.deb`) installers via `npm run desktop:build`.
