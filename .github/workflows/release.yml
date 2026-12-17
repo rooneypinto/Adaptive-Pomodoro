@@ -384,6 +384,10 @@ jobs:
           merge-multiple: true
 
       - name: Normalize artifact filenames and generate updater manifest
+        env:
+          # Hyphenated (RC) tags normalize artifacts but never emit latest.json,
+          # so a prerelease test build can't feed the desktop auto-updater.
+          SKIP_UPDATER_MANIFEST: ${{ contains(github.ref_name, '-') && '1' || '' }}
         run: node scripts/generate-updater-manifest.mjs release-artifacts
 
       - name: Generate SHA-256 checksums
