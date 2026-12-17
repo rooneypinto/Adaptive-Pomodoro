@@ -13,7 +13,7 @@
 [![Node.js >= 20](https://img.shields.io/badge/node-%3E%3D20-339933?logo=node.js&logoColor=white)](./package.json)
 [![License: MIT](https://img.shields.io/badge/License-MIT-38bdf8.svg)](./LICENSE)
 
-> *Made using Google Antigravity agents, supervised by [Rooney Pinto](https://github.com/rooneypinto).*
+> *Made using AI agents, supervised by [Rooney Pinto](https://github.com/rooneypinto).*
 
 **Website & Live Web App:** https://rooneypinto.github.io/Adaptive-Pomodoro/ · **Source:** [about.html](https://github.com/rooneypinto/Adaptive-Pomodoro/blob/main/about.html)
 
