@@ -116,6 +116,29 @@ describe('generate-updater-manifest', () => {
       expect(fs.existsSync(path.join(dir, 'latest.json'))).toBe(false);
     });
 
+    it('skips latest.json when skipManifest is set even if signed artifacts exist, but still normalizes', () => {
+      const dir = makeTempDir();
+      writeArtifact(dir, 'macos/Adaptive Pomodoro_1.3.2_universal.app.tar.gz');
+      writeArtifact(dir, 'macos/Adaptive Pomodoro_1.3.2_universal.app.tar.gz.sig', 'sig-content');
+      writeArtifact(dir, 'macos/Adaptive Pomodoro_1.3.2_universal.dmg');
+
+      const result = generateUpdaterManifest({
+        artifactsDir: dir,
+        tag: 'v1.3.2-rc.1',
+        repo: 'rooneypinto/Adaptive-Pomodoro',
+        skipManifest: true,
+      });
+
+      // No manifest, even though a valid .sig + payload pair is present…
+      expect(result.written).toBe(false);
+      expect(result.skipped).toBe(true);
+      expect(result.manifestPath).toBeNull();
+      expect(fs.existsSync(path.join(dir, 'latest.json'))).toBe(false);
+      // …but artifacts were still normalized (spaces -> dots) for the SHA256SUMS step.
+      expect(result.files).toContain('Adaptive.Pomodoro_1.3.2_universal.dmg');
+      expect(result.files).toContain('Adaptive.Pomodoro_1.3.2_universal.app.tar.gz.sig');
+    });
+
     it('generates multi-platform latest.json with normalized GitHub Release URLs and .sig contents', () => {
       const dir = makeTempDir();
       const macSig = 'dW50cnVzdGVkIGNvbW1lbnQ6IG1hYyBzaWcK';

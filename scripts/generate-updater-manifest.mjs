@@ -138,6 +138,16 @@ export function generateUpdaterManifest(options = {}) {
   const notes = options.notes ?? `Adaptive Pomodoro v${version}`;
 
   const files = normalizeAndFlattenArtifacts(artifactsDir);
+
+  // Prerelease (RC) builds normalize their artifacts but must NOT emit a
+  // servable latest.json — otherwise a test build could feed the desktop
+  // auto-updater if its release were ever mis-flagged as non-prerelease.
+  const skipManifest =
+    options.skipManifest ?? (process.env.SKIP_UPDATER_MANIFEST ? true : false);
+  if (skipManifest) {
+    return { written: false, skipped: true, manifestPath: null, manifest: null, files };
+  }
+
   const fileSet = new Set(files);
 
   // Process .exe.sig before .msi.sig so NSIS takes precedence over MSI if both exist.
@@ -217,6 +227,8 @@ if (isMainModule()) {
     console.log(
       `Generated ${result.manifestPath} for platforms: ${Object.keys(result.manifest.platforms).join(', ')}`
     );
+  } else if (result.skipped) {
+    console.log('Prerelease tag — normalized artifacts only, skipped generating latest.json.');
   } else {
     console.log('No updater .sig files found — skipped generating latest.json.');
   }
