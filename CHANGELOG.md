@@ -2,6 +2,15 @@
 
 All notable changes to **Adaptive Pomodoro** are documented in this file.
 
+## [Unreleased]
+### Added
+- **Native Android build pipeline (Capacitor):** `release.yml` now generates the Android project and builds an `.apk` on every tagged release (unsigned debug APK for sideload preview, or a signed `.apk` + Google Play `.aab` when release-signing secrets are configured). Attached to the GitHub Release alongside the desktop installers.
+- **`@capacitor/android` & `@capacitor/ios` platform packages** so the documented `npm run mobile:add:*` commands work out of the box, plus a `mobile:build:android` convenience script.
+- **Mobile Apps "Coming Soon" section** in `README.md` and `ROADMAP.md`, and a [`docs/MOBILE_PUBLISHING.md`](./docs/MOBILE_PUBLISHING.md) guide for Google Play & Apple App Store publishing.
+- **i18n parity test** (`src/i18n/__tests__/translations.test.ts`) guarding key-set parity and untranslated blanks across all 6 locales.
+### Fixed
+- **GitHub Pages asset paths on the project subpath:** OpenGraph/Twitter preview image now uses an absolute URL (fixes broken social cards), and the favicon, Apple touch icon, and PWA manifest icons use relative paths so they resolve correctly under `/Adaptive-Pomodoro/` (the manifest icons previously 404'd, which could block the Android "Install app" prompt).
+
 ## [1.3.1] — 2026-12-16
 ### Added
 - **1-Click Automatic In-App Updates (`tauri-plugin-updater`):** Signed updater public key embedded + calm dismissible **Update & Restart** alert banner on launch so future updates install in one click without re-downloading.
