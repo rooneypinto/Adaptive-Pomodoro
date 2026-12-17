@@ -16,6 +16,7 @@ export type LayoutMode = 'calm' | 'jarvis' | 'zen';
 export type SoundscapeMode =
   | 'off'
   | 'birds'
+  | 'forest'
   | 'rain_light'
   | 'rain_heavy'
   | 'rain_storm'

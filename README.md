@@ -76,6 +76,7 @@ Native **Android** and **iOS / iPadOS** apps are in progress, built from this sa
   * **Zen:** Distraction-free typography-only focus view.
 * **Dynamic Offline Nature & Ambient Audio (Web Audio API):**
   * **Multi-Species Forest Birdsong** (stereo-panned songbird trills, whistles, thrush phrases, distant dove, and gentle breeze), **Light Rain**, **Heavy Rain**, **Rain & Distant Thunder**, **Brown Noise**, **Pink Noise**, and **Calm Pad**—all reacting subtly during the last 2 minutes and Flow Overtime.
+  * Plus an optional **Forest (recorded)** layer built from **public-domain field recordings** (see [CREDITS.md](./CREDITS.md))—the one non-synthesized option, for when you want the real thing.
 * **Free Focus Radio, Spotify & Jango:**
   * Built-in commercial-free streams (**FluxFM Chillhop**, **France Musique Classique Easy**, **SomaFM Groove Salad**, **SomaFM Drone Zone**, **Radio Paradise Mellow Mix**) that auto-pause on breaks and layer smoothly with nature audio.
   * Official **Spotify Focus Embed Player** (curated playlists + validated custom `open.spotify.com` links) and 1-click **Jango** station launchers.
