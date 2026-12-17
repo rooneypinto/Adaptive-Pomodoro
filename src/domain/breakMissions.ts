@@ -10,7 +10,7 @@ export const BREAK_MISSIONS: BreakMission[] = [
     description:
       'Extend one arm straight with palm up and gently pull fingers back for 15s, then flip palm down and gently press the back of the hand. Switch sides.',
     durationSeconds: 45,
-    recommendedFor: ['code', 'writing', 'admin'],
+    recommendedFor: ['code', 'writing', 'other'],
   },
   {
     id: 'prayer-tendon-glide',
@@ -42,7 +42,7 @@ export const BREAK_MISSIONS: BreakMission[] = [
     description:
       'Sit or stand tall and roll your shoulders slowly up, back, and down 8 times, gently squeezing your shoulder blades together to open your chest.',
     durationSeconds: 35,
-    recommendedFor: ['code', 'study', 'writing', 'admin'],
+    recommendedFor: ['code', 'study', 'writing', 'other'],
   },
   {
     id: 'overhead-reach',
@@ -52,7 +52,7 @@ export const BREAK_MISSIONS: BreakMission[] = [
     description:
       'Interlace your fingers, turn your palms toward the ceiling, and reach tall with straight arms for 20s while taking 2–3 slow, deep breaths.',
     durationSeconds: 30,
-    recommendedFor: ['code', 'study', 'writing', 'admin'],
+    recommendedFor: ['code', 'study', 'writing', 'other'],
   },
   {
     id: 'neck-stretch',
@@ -74,7 +74,7 @@ export const BREAK_MISSIONS: BreakMission[] = [
     description:
       'Stand up completely out of your chair, step back from the desk, let your arms hang heavy, and take 3 slow belly breaths while softening your posture.',
     durationSeconds: 45,
-    recommendedFor: ['code', 'study', 'writing', 'admin'],
+    recommendedFor: ['code', 'study', 'writing', 'other'],
   },
   {
     id: 'calf-pumps',
@@ -84,7 +84,7 @@ export const BREAK_MISSIONS: BreakMission[] = [
     description:
       'Stand up, rise slowly onto your toes and rock gently back onto your heels 12 times to boost leg circulation, then take a short stroll across the room.',
     durationSeconds: 45,
-    recommendedFor: ['study', 'admin', 'code'],
+    recommendedFor: ['study', 'other', 'code'],
   },
   {
     id: 'hydrate',
@@ -94,7 +94,7 @@ export const BREAK_MISSIONS: BreakMission[] = [
     description:
       'Step away from your desk, walk to get a full glass of water, and drink it slowly away from your phone and screens.',
     durationSeconds: 45,
-    recommendedFor: ['study', 'admin', 'code', 'writing'],
+    recommendedFor: ['study', 'other', 'code', 'writing'],
   },
 
   // Eyes, Breath & Nervous System Relaxation
@@ -106,7 +106,7 @@ export const BREAK_MISSIONS: BreakMission[] = [
     description:
       'Inhale for 4s, hold gently for 4s, and exhale softly for 6s to calm your nervous system.',
     durationSeconds: 60,
-    recommendedFor: ['admin', 'code', 'study', 'writing'],
+    recommendedFor: ['other', 'code', 'study', 'writing'],
   },
   {
     id: 'eye-20-20-20',
@@ -126,7 +126,7 @@ export const BREAK_MISSIONS: BreakMission[] = [
     description:
       'Unclench your jaw, let your tongue rest softly off the roof of your mouth, relax your forehead, and blink slowly 10 times.',
     durationSeconds: 30,
-    recommendedFor: ['admin', 'code', 'study', 'writing'],
+    recommendedFor: ['other', 'code', 'study', 'writing'],
   },
 ];
 

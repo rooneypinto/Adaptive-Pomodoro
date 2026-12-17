@@ -38,7 +38,7 @@ const CONTEXT_ICONS: Record<ContextTag, typeof Code2> = {
   code: Code2,
   study: BookOpen,
   writing: PenTool,
-  admin: Users,
+  other: Users,
 };
 
 const ENERGY_ICONS: Record<EnergyLevel, typeof BatteryLow> = {

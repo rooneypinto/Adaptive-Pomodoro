@@ -2,7 +2,7 @@ export type EnergyLevel = 'low' | 'medium' | 'high';
 
 export type PostSessionFeeling = 'drained' | 'steady' | 'energized';
 
-export type ContextTag = 'code' | 'study' | 'writing' | 'admin';
+export type ContextTag = 'code' | 'study' | 'writing' | 'other';
 
 export type TimerPhase =
   | 'IDLE'
