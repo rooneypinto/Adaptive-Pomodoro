@@ -51,6 +51,21 @@ Download the standalone native desktop app (~6 MB on macOS, ~2.3 MB on Windows, 
 
 ---
 
+## 📱 Mobile Apps — *Coming Soon*
+
+Native **Android** and **iOS / iPadOS** apps are in progress, built from this same privacy-first codebase with **Capacitor**.
+
+| Platform | How to get it | Status |
+| :--- | :--- | :---: |
+| **Any phone / tablet** *(available today)* | [Open the Web App](https://rooneypinto.github.io/Adaptive-Pomodoro/app.html) → **Add to Home Screen** (iOS/iPadOS) or **Install app** (Android) | ✅ Live |
+| **Android** *(sideload)* | Download the `.apk` attached to each [GitHub Release](https://github.com/rooneypinto/Adaptive-Pomodoro/releases/latest) and open it (allow "install unknown apps") | 🚧 Coming soon |
+| **Android** *(Google Play)* | Play Store listing | ⏳ Planned |
+| **iOS / iPadOS** *(App Store)* | App Store listing — TestFlight beta first | ⏳ Planned |
+
+> Same guarantee as every other build: **100% local-first, zero telemetry, zero ads.** See [docs/MOBILE_PUBLISHING.md](./docs/MOBILE_PUBLISHING.md) for how the mobile builds are produced and published.
+
+---
+
 ## Highlights
 
 * **1–2 Click Energy Check-in:** Pick your context (`Code`, `Study`, `Writing`, `Admin/Meetings`) and energy (`Low ~30%`, `Medium ~70%`, `High 100%`). Low energy automatically suggests a gentle **10m / 3m Micro-Pomodoro**.
