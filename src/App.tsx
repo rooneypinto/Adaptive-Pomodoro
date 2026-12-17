@@ -37,6 +37,7 @@ import { useParkingLot } from './hooks/useParkingLot';
 import { usePomodoro } from './hooks/usePomodoro';
 import { useSessionHistory } from './hooks/useSessionHistory';
 import { useI18n } from './i18n/I18nContext';
+import { LOCALE_OPTIONS } from './i18n/translations';
 import {
   APP_VERSION,
   checkForAppUpdate,
@@ -152,7 +153,7 @@ function resolveDesktopOs(os?: string): PlatformOS {
 }
 
 export function App() {
-  const { t } = useI18n();
+  const { t, locale, setLocale } = useI18n();
   const [activeTab, setActiveTab] = useState<AppTab>('focus');
   const [parkingModalOpen, setParkingModalOpen] = useState(false);
   const [parkingFocusTrigger, setParkingFocusTrigger] = useState(0);
@@ -195,6 +196,12 @@ export function App() {
       const nextIdx = (MOOD_THEME_ORDER.indexOf(prev) + 1) % MOOD_THEME_ORDER.length;
       return MOOD_THEME_ORDER[nextIdx];
     });
+  };
+
+  const cycleLocale = () => {
+    const idx = LOCALE_OPTIONS.findIndex((o) => o.code === locale);
+    const next = LOCALE_OPTIONS[(idx + 1) % LOCALE_OPTIONS.length];
+    setLocale(next.code);
   };
   const frameRef = useRef<HTMLDivElement | null>(null);
   const { canInstall, isInstalled, promptInstall } = useInstallPrompt();
@@ -657,6 +664,16 @@ export function App() {
               className="inline-flex items-center justify-center w-7 h-7 rounded-full text-slate-300 hover:text-slate-100 bg-slate-900/50 hover:bg-slate-800/70 border border-slate-700/45 transition-colors cursor-pointer"
             >
               <Palette className="w-3.5 h-3.5" />
+            </button>
+            <button
+              type="button"
+              data-testid="language-cycle-btn"
+              onClick={cycleLocale}
+              title={`${t.languageLabel}: ${LOCALE_OPTIONS.find((o) => o.code === locale)?.name}`}
+              aria-label={`${t.languageLabel}: ${LOCALE_OPTIONS.find((o) => o.code === locale)?.name}`}
+              className="inline-flex items-center justify-center w-7 h-7 rounded-full text-slate-300 hover:text-slate-100 bg-slate-900/50 hover:bg-slate-800/70 border border-slate-700/45 transition-colors cursor-pointer text-[10px] font-semibold tracking-wide"
+            >
+              {LOCALE_OPTIONS.find((o) => o.code === locale)?.short}
             </button>
             <button
               type="button"
