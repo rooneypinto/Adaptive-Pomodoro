@@ -3,14 +3,23 @@
 All notable changes to **Adaptive Pomodoro** are documented in this file.
 
 ## [Unreleased]
+
+## [1.3.2] — 2026-12-17
 ### Added
-- **Native Android build pipeline (Capacitor):** `release.yml` now generates the Android project and builds an `.apk` on every tagged release (unsigned debug APK for sideload preview, or a signed `.apk` + Google Play `.aab` when release-signing secrets are configured). Attached to the GitHub Release alongside the desktop installers.
-- **Native iOS build pipeline (Capacitor):** `release.yml` `ios` job regenerates and compiles the iOS project on each tag (unsigned validation build by default; archives a signed `.ipa` and uploads it to App Store Connect / TestFlight when Apple signing + App Store Connect API secrets are configured).
-- **`@capacitor/android` & `@capacitor/ios` platform packages** so the documented `npm run mobile:add:*` commands work out of the box, plus a `mobile:build:android` convenience script.
-- **Mobile Apps "Coming Soon" section** in `README.md` and `ROADMAP.md`, and a [`docs/MOBILE_PUBLISHING.md`](./docs/MOBILE_PUBLISHING.md) guide for Google Play & Apple App Store publishing.
+- **Native Android build pipeline (Capacitor):** `release.yml` now generates the Android project and builds a signed `.apk` + Google Play `.aab` on every tagged release (keystore-signed when secrets are configured, unsigned debug APK otherwise). Attached to the GitHub Release alongside desktop installers.
+- **Native iOS build pipeline (Capacitor):** `release.yml` `ios` job regenerates and compiles the iOS project on each tag (unsigned validation build by default; archives a signed `.ipa` and uploads to App Store Connect / TestFlight when Apple signing secrets are configured).
+- **`@capacitor/android` & `@capacitor/ios` platform packages** so `npm run mobile:add:*` commands work out of the box, plus a `mobile:build:android` convenience script.
+- **Mobile publishing guide** ([`docs/MOBILE_PUBLISHING.md`](./docs/MOBILE_PUBLISHING.md)) covering Google Play and Apple App Store submission, required secrets, and release steps.
+- **Forest (recorded) soundscape:** Public-domain field recordings (birds by the Shrine of the Báb + Common Wren accents, both CC0/PD from Wikimedia Commons) layered with random panning and looping — selectable in the Audio panel alongside the synthesised soundscapes.
+- **Language cycle button:** Two-letter locale badge (PT · EN · FR · ES · DE · LB) in the top-right toolbar between Mood & Colors and Expand/Compact; cycles through all 6 languages on click with tooltip in the current locale.
 - **i18n parity test** (`src/i18n/__tests__/translations.test.ts`) guarding key-set parity and untranslated blanks across all 6 locales.
+### Changed
+- **Focus activity "Admin/Meetings" renamed to "Other"** across all 6 locales (`Outro` / `Other` / `Autre` / `Otro` / `Sonstiges` / `Aneres`) — a broader catch-all for tasks that don't fit Code, Study, or Writing.
 ### Fixed
-- **GitHub Pages asset paths on the project subpath:** OpenGraph/Twitter preview image now uses an absolute URL (fixes broken social cards), and the favicon, Apple touch icon, and PWA manifest icons use relative paths so they resolve correctly under `/Adaptive-Pomodoro/` (the manifest icons previously 404'd, which could block the Android "Install app" prompt).
+- **GitHub Pages asset paths on the project subpath:** OpenGraph/Twitter preview image now uses an absolute URL (fixes broken social cards), and the favicon, Apple touch icon, and PWA manifest icons use relative paths so they resolve correctly under `/Adaptive-Pomodoro/`.
+- **Prerelease auto-updater hardening:** Tags containing a hyphen (e.g. `v1.3.2-rc.1`) are published as GitHub prereleases and skip `latest.json` generation, so RC builds never trigger the auto-update prompt for desktop users.
+- **Android SDK setup:** Pinned `platform-tools` package in `android-actions/setup-android` to avoid a removed legacy `tools` package that caused build failures.
+- **iOS CI job gated behind Apple signing secrets:** The iOS job now skips the archive/upload steps when `APPLE_CERTIFICATE` is absent, preventing spurious failures on forks and unsigned builds.
 
 ## [1.3.1] — 2026-12-16
 ### Added
