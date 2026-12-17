@@ -20,7 +20,7 @@ Native **Android** and **iOS / iPadOS** apps are on the way, built from the same
 | :--- | :--- | :---: |
 | **Android** — sideload `.apk` | Attached to each [GitHub Release](https://github.com/rooneypinto/Adaptive-Pomodoro/releases/latest) | 🟡 Build pipeline wired up |
 | **Android** — Google Play | Play Store listing | ⚪ Planned |
-| **iOS / iPadOS** — App Store | App Store listing (TestFlight beta first) | ⚪ Planned |
+| **iOS / iPadOS** — App Store | App Store listing (TestFlight beta first) | 🟡 Build pipeline wired up |
 
 > **Available right now on phones & tablets:** install the [Live Web App](https://rooneypinto.github.io/Adaptive-Pomodoro/app.html) as a PWA — **Share → Add to Home Screen** (iOS/iPadOS) or **Install app** (Android). It runs full-screen, offline-capable, with the same features.
 

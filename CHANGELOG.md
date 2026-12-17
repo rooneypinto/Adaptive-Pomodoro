@@ -5,6 +5,7 @@ All notable changes to **Adaptive Pomodoro** are documented in this file.
 ## [Unreleased]
 ### Added
 - **Native Android build pipeline (Capacitor):** `release.yml` now generates the Android project and builds an `.apk` on every tagged release (unsigned debug APK for sideload preview, or a signed `.apk` + Google Play `.aab` when release-signing secrets are configured). Attached to the GitHub Release alongside the desktop installers.
+- **Native iOS build pipeline (Capacitor):** `release.yml` `ios` job regenerates and compiles the iOS project on each tag (unsigned validation build by default; archives a signed `.ipa` and uploads it to App Store Connect / TestFlight when Apple signing + App Store Connect API secrets are configured).
 - **`@capacitor/android` & `@capacitor/ios` platform packages** so the documented `npm run mobile:add:*` commands work out of the box, plus a `mobile:build:android` convenience script.
 - **Mobile Apps "Coming Soon" section** in `README.md` and `ROADMAP.md`, and a [`docs/MOBILE_PUBLISHING.md`](./docs/MOBILE_PUBLISHING.md) guide for Google Play & Apple App Store publishing.
 - **i18n parity test** (`src/i18n/__tests__/translations.test.ts`) guarding key-set parity and untranslated blanks across all 6 locales.

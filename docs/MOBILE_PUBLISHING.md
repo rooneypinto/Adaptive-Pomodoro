@@ -24,7 +24,10 @@ CI regenerates them on every release.
 
 > The `.apk` is for direct install; the `.aab` is **only** for uploading to the Play Console — end users never download it.
 
-There is **no iOS job** yet: iOS builds require a macOS runner plus Apple certificates. See §4.
+There is also an **`ios`** job (on a `macos-15` runner). Without Apple secrets it just
+compiles an unsigned Release build to verify the iOS project still builds; with the secrets in
+§4 it archives, exports a signed `.ipa`, and uploads it to **App Store Connect / TestFlight**.
+iOS is distributed through Apple, so this job produces no GitHub Release asset.
 
 ---
 
@@ -112,14 +115,28 @@ membership (**US$99/year**), a **Mac with Xcode**, and the iOS project
 6. Use **TestFlight** (same uploaded build) for beta testers before public release.
 7. Apple review typically takes a day or two.
 
-### CI route (later)
+### CI route (the `ios` job)
 
-Add a separate job on a `macos-15` runner that runs `cap sync ios` and builds/signs with
-**[Fastlane](https://docs.fastlane.tools/)** (`gym` + `pilot`/`deliver`). It needs these
-secrets, mirroring the Apple signing already used for the desktop `.dmg` in `release.yml`:
-an App Store Connect API key (`APPLE_API_KEY`, `APPLE_API_ISSUER`, `APPLE_API_KEY_P8`) and a
-distribution certificate. Easiest to manage with Fastlane **match** (certificates in a private
-git repo).
+`release.yml` already has an **`ios`** job that, on each `v*` tag, regenerates the iOS project,
+archives it with `xcodebuild`, exports a signed `.ipa`, and uploads it to App Store Connect
+(TestFlight) with `xcrun altool`. It runs an unsigned validation build until **all** of these
+repository secrets are set:
+
+| Secret | What it is |
+| :--- | :--- |
+| `APPLE_CERTIFICATE` | base64 of your **Apple Distribution** certificate `.p12` |
+| `APPLE_CERTIFICATE_PASSWORD` | password for that `.p12` |
+| `APPLE_PROVISIONING_PROFILE_BASE64` | base64 of the **App Store** provisioning profile for `io.adaptivepomodoro.app` |
+| `APPLE_TEAM_ID` | your 10-character Apple Developer Team ID |
+| `APPLE_API_KEY` | App Store Connect API **Key ID** |
+| `APPLE_API_ISSUER` | App Store Connect API **Issuer ID** |
+| `APPLE_API_KEY_P8` | the API key `.p8` contents (or its base64) |
+
+> The last three (`APPLE_API_*`) are the same App Store Connect API key already used to
+> notarize the desktop `.dmg`. One-time prerequisites in the Apple portal: register the bundle
+> id, create an **Apple Distribution** certificate, and create an **App Store** provisioning
+> profile for it. Export the cert as `.p12`. To avoid managing certificates by hand, you can
+> instead adopt **[Fastlane match](https://docs.fastlane.tools/actions/match/)** later.
 
 ---
 
