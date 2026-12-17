@@ -1,10 +1,15 @@
 import type { SoundscapeMode } from '../domain/types';
+// Bundled public-domain field recordings for the "Forest (recorded)" soundscape.
+// See CREDITS.md for sources, licenses, and SHA-256 inventory.
+import forestShrineUrl from '../assets/audio/forest-shrine.ogg';
+import forestWrenUrl from '../assets/audio/forest-wren.ogg';
 
 export type SoundscapeDynamics = 'focus' | 'closing' | 'flow';
 
 export const SOUNDSCAPE_ORDER: SoundscapeMode[] = [
   'off',
   'birds',
+  'forest',
   'rain_light',
   'rain_heavy',
   'rain_storm',
@@ -28,6 +33,7 @@ class AmbientAudioEngine {
   private currentMode: SoundscapeMode = 'off';
   private isPlaying = false;
   private targetVolume = 0.35;
+  private recordedBuffers: Partial<Record<'shrine' | 'wren', AudioBuffer>> = {};
 
   private ensureContext(): AudioContext | null {
     if (typeof window === 'undefined') return null;
@@ -92,6 +98,8 @@ class AmbientAudioEngine {
     switch (mode) {
       case 'birds':
         return dynamics === 'closing' ? 1600 : dynamics === 'flow' ? 950 : 1200;
+      case 'forest':
+        return dynamics === 'closing' ? 3600 : dynamics === 'flow' ? 1600 : 2600;
       case 'rain_light':
         return dynamics === 'closing' ? 3200 : dynamics === 'flow' ? 1900 : 2400;
       case 'rain_heavy':
@@ -111,6 +119,7 @@ class AmbientAudioEngine {
   private getBaseScale(mode: SoundscapeMode): number {
     if (mode === 'drone') return 0.12;
     if (mode === 'birds') return 0.16;
+    if (mode === 'forest') return 0.7;
     if (mode === 'rain_light') return 0.24;
     if (mode === 'rain_heavy' || mode === 'rain_storm') return 0.3;
     return 0.28;
@@ -476,6 +485,11 @@ class AmbientAudioEngine {
       this.currentMode = mode;
       this.isPlaying = true;
       this.scheduleBirdsong(ctx, masterGain);
+    } else if (mode === 'forest') {
+      // Real public-domain field recordings, decoded & looped asynchronously.
+      this.currentMode = mode;
+      this.isPlaying = true;
+      void this.scheduleForestRecorded(ctx, filter);
     } else if (mode === 'rain_light') {
       const highpass = ctx.createBiquadFilter();
       highpass.type = 'highpass';
@@ -552,6 +566,89 @@ class AmbientAudioEngine {
     this.filter = filter;
     this.masterGain = masterGain;
     this.activeNodes = nodes;
+  }
+
+  /** Fetches and decodes a bundled recording once, then caches the AudioBuffer. */
+  private async loadRecordedBuffer(
+    ctx: AudioContext,
+    key: 'shrine' | 'wren',
+    url: string,
+  ): Promise<AudioBuffer | null> {
+    const cached = this.recordedBuffers[key];
+    if (cached) return cached;
+    try {
+      const response = await fetch(url);
+      const arrayBuffer = await response.arrayBuffer();
+      const decoded = await ctx.decodeAudioData(arrayBuffer);
+      this.recordedBuffers[key] = decoded;
+      return decoded;
+    } catch {
+      return null;
+    }
+  }
+
+  /**
+   * "Forest (recorded)" soundscape: a continuous public-domain ambient-birdsong
+   * bed with an occasional, randomly-panned Eurasian Wren accent. Decoding is
+   * async, so it guards against the user switching modes mid-load.
+   */
+  private async scheduleForestRecorded(
+    ctx: AudioContext,
+    destination: AudioNode,
+  ): Promise<void> {
+    const [shrine, wren] = await Promise.all([
+      this.loadRecordedBuffer(ctx, 'shrine', forestShrineUrl),
+      this.loadRecordedBuffer(ctx, 'wren', forestWrenUrl),
+    ]);
+
+    // The user may have changed soundscape (or stopped) during decoding.
+    if (!this.isPlaying || this.currentMode !== 'forest') return;
+
+    if (shrine) {
+      const bedGain = ctx.createGain();
+      bedGain.gain.setValueAtTime(0.9, ctx.currentTime);
+      bedGain.connect(destination);
+      const bed = ctx.createBufferSource();
+      bed.buffer = shrine;
+      bed.loop = true;
+      bed.connect(bedGain);
+      bed.start();
+      // Long-lived loop: tracked so stop() tears it down.
+      this.activeNodes.push(bed, bedGain);
+    }
+
+    if (wren) {
+      const triggerWren = () => {
+        if (!this.isPlaying || this.currentMode !== 'forest') return;
+        const now = ctx.currentTime;
+        const accentGain = ctx.createGain();
+        accentGain.gain.setValueAtTime(0.0001, now);
+        accentGain.gain.linearRampToValueAtTime(0.5, now + 0.12);
+
+        const src = ctx.createBufferSource();
+        src.buffer = wren;
+
+        // Gentle random stereo placement when supported.
+        if (typeof ctx.createStereoPanner === 'function') {
+          const panner = ctx.createStereoPanner();
+          panner.pan.setValueAtTime(Math.random() * 1.4 - 0.7, now);
+          src.connect(accentGain);
+          accentGain.connect(panner);
+          panner.connect(destination);
+        } else {
+          src.connect(accentGain);
+          accentGain.connect(destination);
+        }
+        src.start();
+        // One-shots self-stop at buffer end; muted by the master fade on stop().
+
+        const nextMs = 11000 + Math.random() * 16000;
+        const timerId = window.setTimeout(triggerWren, nextMs);
+        this.activeTimers.push(timerId);
+      };
+      const initial = window.setTimeout(triggerWren, 1500 + Math.random() * 3000);
+      this.activeTimers.push(initial);
+    }
   }
 
   update(volume: number, dynamics: SoundscapeDynamics): void {
