@@ -399,6 +399,9 @@ jobs:
         uses: softprops/action-gh-release@v2
         with:
           draft: false
+          # Hyphenated tags (e.g. v1.3.2-rc.1) publish as a prerelease so they do
+          # NOT become "latest" and therefore do not trigger the desktop auto-updater.
+          prerelease: ${{ contains(github.ref_name, '-') }}
           generate_release_notes: true
           body: |
             ## Standalone Desktop Installers (macOS · Windows · Linux)
