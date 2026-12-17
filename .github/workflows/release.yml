@@ -161,8 +161,206 @@ jobs:
           path: ${{ matrix.bundle_paths }}
           if-no-files-found: error
 
+  android:
+    name: Build Android app (Capacitor)
+    runs-on: ubuntu-22.04
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Setup Java (JDK 21)
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "21"
+
+      - name: Setup Android SDK
+        uses: android-actions/setup-android@v3
+
+      - name: Install Node dependencies
+        run: npm ci
+
+      - name: Build web bundle & generate native Android project
+        run: |
+          npm run build
+          npx cap add android
+          npx cap sync android
+
+      - name: Build Android APK / AAB (signed if secrets present)
+        shell: bash
+        env:
+          ANDROID_KEYSTORE_BASE64: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}
+          ANDROID_KEYSTORE_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
+          ANDROID_KEY_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
+          ANDROID_KEY_PASSWORD: ${{ secrets.ANDROID_KEY_PASSWORD }}
+        run: |
+          set -euo pipefail
+          VERSION="${GITHUB_REF_NAME#v}"
+          mkdir -p dist-android
+
+          # Stamp the version so Google Play uploads increment monotonically.
+          # versionCode uses the monotonic workflow run number; versionName uses the tag.
+          # Regex-based so it works regardless of the template's default values.
+          sed -i -E \
+            -e "s/versionCode [0-9]+/versionCode ${GITHUB_RUN_NUMBER}/" \
+            -e "s/versionName \"[^\"]*\"/versionName \"${VERSION}\"/" \
+            android/app/build.gradle
+
+          cd android
+          if [ -n "${ANDROID_KEYSTORE_BASE64:-}" ] && [ -n "${ANDROID_KEYSTORE_PASSWORD:-}" ] \
+             && [ -n "${ANDROID_KEY_ALIAS:-}" ] && [ -n "${ANDROID_KEY_PASSWORD:-}" ]; then
+            echo "Release signing secrets found — building signed APK + Play AAB."
+            KEYSTORE_PATH="$RUNNER_TEMP/upload.keystore"
+            echo "$ANDROID_KEYSTORE_BASE64" | base64 -d > "$KEYSTORE_PATH"
+            SIGN_ARGS=(
+              "-Pandroid.injected.signing.store.file=$KEYSTORE_PATH"
+              "-Pandroid.injected.signing.store.password=$ANDROID_KEYSTORE_PASSWORD"
+              "-Pandroid.injected.signing.key.alias=$ANDROID_KEY_ALIAS"
+              "-Pandroid.injected.signing.key.password=$ANDROID_KEY_PASSWORD"
+            )
+            ./gradlew --no-daemon assembleRelease bundleRelease "${SIGN_ARGS[@]}"
+            cp app/build/outputs/apk/release/app-release.apk \
+              "../dist-android/Adaptive.Pomodoro_${VERSION}_android.apk"
+            cp app/build/outputs/bundle/release/app-release.aab \
+              "../dist-android/Adaptive.Pomodoro_${VERSION}_android-playstore.aab"
+          else
+            echo "No Android signing secrets — building unsigned debug APK for sideload preview."
+            ./gradlew --no-daemon assembleDebug
+            cp app/build/outputs/apk/debug/app-debug.apk \
+              "../dist-android/Adaptive.Pomodoro_${VERSION}_android-preview.apk"
+          fi
+
+      - name: Upload Android bundles
+        uses: actions/upload-artifact@v4
+        with:
+          name: adaptive-pomodoro-android
+          path: dist-android/*
+          if-no-files-found: error
+
+  ios:
+    name: Build & upload iOS app (Capacitor → TestFlight)
+    runs-on: macos-15
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Install Node dependencies
+        run: npm ci
+
+      - name: Build web bundle & generate native iOS project
+        run: |
+          npm run build
+          npx cap add ios
+          npx cap sync ios
+
+      - name: Build iOS app (upload to TestFlight if signing secrets present)
+        shell: bash
+        env:
+          APPLE_CERTIFICATE: ${{ secrets.APPLE_CERTIFICATE }}
+          APPLE_CERTIFICATE_PASSWORD: ${{ secrets.APPLE_CERTIFICATE_PASSWORD }}
+          APPLE_PROVISIONING_PROFILE_BASE64: ${{ secrets.APPLE_PROVISIONING_PROFILE_BASE64 }}
+          APPLE_TEAM_ID: ${{ secrets.APPLE_TEAM_ID }}
+          APPLE_API_KEY: ${{ secrets.APPLE_API_KEY }}
+          APPLE_API_ISSUER: ${{ secrets.APPLE_API_ISSUER }}
+          APPLE_API_KEY_P8: ${{ secrets.APPLE_API_KEY_P8 }}
+        run: |
+          set -euo pipefail
+          VERSION="${GITHUB_REF_NAME#v}"
+          WORKSPACE="ios/App/App.xcworkspace"
+          SCHEME="App"
+          BUILD_SETTINGS="MARKETING_VERSION=${VERSION} CURRENT_PROJECT_VERSION=${GITHUB_RUN_NUMBER}"
+
+          SIGNING_READY=0
+          if [ -n "${APPLE_CERTIFICATE:-}" ] && [ -n "${APPLE_CERTIFICATE_PASSWORD:-}" ] \
+             && [ -n "${APPLE_PROVISIONING_PROFILE_BASE64:-}" ] && [ -n "${APPLE_TEAM_ID:-}" ] \
+             && [ -n "${APPLE_API_KEY:-}" ] && [ -n "${APPLE_API_ISSUER:-}" ] && [ -n "${APPLE_API_KEY_P8:-}" ]; then
+            SIGNING_READY=1
+          fi
+
+          if [ "$SIGNING_READY" -eq 0 ]; then
+            echo "Apple signing/App Store Connect secrets not fully configured —"
+            echo "compiling an unsigned Release build to validate the iOS project only."
+            xcodebuild \
+              -workspace "$WORKSPACE" -scheme "$SCHEME" -configuration Release \
+              -sdk iphoneos -destination 'generic/platform=iOS' \
+              CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO $BUILD_SETTINGS \
+              build
+            exit 0
+          fi
+
+          echo "Signing secrets present — archiving and uploading to App Store Connect (TestFlight)."
+
+          # Import the distribution certificate into a temporary keychain.
+          KEYCHAIN="$RUNNER_TEMP/build.keychain"
+          KEYCHAIN_PASSWORD="$(uuidgen)"
+          security create-keychain -p "$KEYCHAIN_PASSWORD" "$KEYCHAIN"
+          security set-keychain-settings -lut 21600 "$KEYCHAIN"
+          security unlock-keychain -p "$KEYCHAIN_PASSWORD" "$KEYCHAIN"
+          security list-keychains -d user -s "$KEYCHAIN" login.keychain
+          echo "$APPLE_CERTIFICATE" | base64 --decode > "$RUNNER_TEMP/cert.p12"
+          security import "$RUNNER_TEMP/cert.p12" -k "$KEYCHAIN" \
+            -P "$APPLE_CERTIFICATE_PASSWORD" -T /usr/bin/codesign
+          security set-key-partition-list -S apple-tool:,apple: -s -k "$KEYCHAIN_PASSWORD" "$KEYCHAIN"
+
+          # Install the App Store distribution provisioning profile.
+          PROFILES_DIR="$HOME/Library/MobileDevice/Provisioning Profiles"
+          mkdir -p "$PROFILES_DIR"
+          echo "$APPLE_PROVISIONING_PROFILE_BASE64" | base64 --decode > "$PROFILES_DIR/app-store.mobileprovision"
+
+          # Install the App Store Connect API key for the upload step.
+          API_KEY_DIR="$HOME/.appstoreconnect/private_keys"
+          mkdir -p "$API_KEY_DIR"
+          if [[ "$APPLE_API_KEY_P8" == *"BEGIN PRIVATE KEY"* ]]; then
+            printf '%s\n' "$APPLE_API_KEY_P8" > "$API_KEY_DIR/AuthKey_${APPLE_API_KEY}.p8"
+          else
+            printf '%s' "$APPLE_API_KEY_P8" | base64 --decode > "$API_KEY_DIR/AuthKey_${APPLE_API_KEY}.p8"
+          fi
+
+          cat > "$RUNNER_TEMP/ExportOptions.plist" <<PLIST
+          <?xml version="1.0" encoding="UTF-8"?>
+          <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+          <plist version="1.0">
+          <dict>
+            <key>method</key><string>app-store-connect</string>
+            <key>teamID</key><string>${APPLE_TEAM_ID}</string>
+            <key>destination</key><string>export</string>
+          </dict>
+          </plist>
+          PLIST
+
+          xcodebuild \
+            -workspace "$WORKSPACE" -scheme "$SCHEME" -configuration Release \
+            -archivePath "$RUNNER_TEMP/App.xcarchive" \
+            -destination 'generic/platform=iOS' \
+            DEVELOPMENT_TEAM="$APPLE_TEAM_ID" $BUILD_SETTINGS \
+            archive
+
+          xcodebuild -exportArchive \
+            -archivePath "$RUNNER_TEMP/App.xcarchive" \
+            -exportOptionsPlist "$RUNNER_TEMP/ExportOptions.plist" \
+            -exportPath "$RUNNER_TEMP/export"
+
+          IPA_PATH="$(find "$RUNNER_TEMP/export" -name '*.ipa' | head -1)"
+          echo "Uploading $IPA_PATH to App Store Connect…"
+          xcrun altool --upload-app --type ios --file "$IPA_PATH" \
+            --apiKey "$APPLE_API_KEY" --apiIssuer "$APPLE_API_ISSUER"
+
   publish:
-    needs: build
+    needs: [build, android]
     runs-on: ubuntu-22.04
 
     steps:
