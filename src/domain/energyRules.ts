@@ -34,7 +34,7 @@ export const CONTEXT_OPTIONS: ContextOption[] = [
   { id: 'code', label: 'Código', shortHint: 'Programação & arquitetura' },
   { id: 'study', label: 'Estudo', shortHint: 'Leitura & aprendizagem' },
   { id: 'writing', label: 'Escrita', shortHint: 'Documentos & criação' },
-  { id: 'admin', label: 'Reunião/Admin', shortHint: 'Gestão & comunicação' },
+  { id: 'other', label: 'Outro', shortHint: 'Tarefas diversas' },
 ];
 
 export const CUSTOM_DURATION_CHOICES = [20, 25, 35, 45] as const;

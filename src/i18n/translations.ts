@@ -50,7 +50,7 @@ export interface TranslationDictionary {
     code: string;
     study: string;
     writing: string;
-    admin: string;
+    other: string;
   };
 
   // Energy
@@ -251,7 +251,7 @@ export const TRANSLATIONS: Record<Locale, TranslationDictionary> = {
       code: 'Código',
       study: 'Estudo',
       writing: 'Escrita',
-      admin: 'Reunião/Admin',
+      other: 'Outro',
     },
 
     energy: {
@@ -469,7 +469,7 @@ export const TRANSLATIONS: Record<Locale, TranslationDictionary> = {
       code: 'Code',
       study: 'Study',
       writing: 'Writing',
-      admin: 'Admin/Meetings',
+      other: 'Other',
     },
 
     energy: {
@@ -687,7 +687,7 @@ export const TRANSLATIONS: Record<Locale, TranslationDictionary> = {
       code: 'Code',
       study: 'Étude',
       writing: 'Écriture',
-      admin: 'Réunion/Admin',
+      other: 'Autre',
     },
 
     energy: {
@@ -905,7 +905,7 @@ export const TRANSLATIONS: Record<Locale, TranslationDictionary> = {
       code: 'Código',
       study: 'Estudio',
       writing: 'Escritura',
-      admin: 'Reunión/Admin',
+      other: 'Otro',
     },
 
     energy: {
@@ -1123,7 +1123,7 @@ export const TRANSLATIONS: Record<Locale, TranslationDictionary> = {
       code: 'Code',
       study: 'Lernen',
       writing: 'Schreiben',
-      admin: 'Meeting/Admin',
+      other: 'Sonstiges',
     },
 
     energy: {
@@ -1341,7 +1341,7 @@ export const TRANSLATIONS: Record<Locale, TranslationDictionary> = {
       code: 'Code',
       study: 'Léieren',
       writing: 'Schreiwen',
-      admin: 'Reunioun/Admin',
+      other: 'Aneres',
     },
 
     energy: {
