@@ -33,6 +33,7 @@ export interface TranslationDictionary {
   energyLevelLabel: string;
   moodThemeLabel: string;
   moodThemes: Record<'daylight' | 'dawn' | 'forest' | 'sunset' | 'ocean', string>;
+  languageLabel: string;
   customizeBtn: string;
   cycleShort: string;
   intentionPlaceholder: string;
@@ -227,6 +228,7 @@ export const TRANSLATIONS: Record<Locale, TranslationDictionary> = {
     sessionContextLabel: 'Atividade de foco',
     energyLevelLabel: 'Nível de energia atual',
     moodThemeLabel: 'Clima & Cores',
+    languageLabel: 'Idioma',
     moodThemes: {
       daylight: 'Luz do Dia',
       dawn: 'Céu Suave',
@@ -444,6 +446,7 @@ export const TRANSLATIONS: Record<Locale, TranslationDictionary> = {
     sessionContextLabel: 'Focus Activity',
     energyLevelLabel: 'Current Energy Level',
     moodThemeLabel: 'Mood & Colors',
+    languageLabel: 'Language',
     moodThemes: {
       daylight: 'Daylight',
       dawn: 'Soft Sky',
@@ -661,6 +664,7 @@ export const TRANSLATIONS: Record<Locale, TranslationDictionary> = {
     sessionContextLabel: 'Activité de focus',
     energyLevelLabel: 'Niveau d’énergie actuel',
     moodThemeLabel: 'Ambiance & Couleurs',
+    languageLabel: 'Langue',
     moodThemes: {
       daylight: 'Lumière',
       dawn: 'Ciel Doux',
@@ -878,6 +882,7 @@ export const TRANSLATIONS: Record<Locale, TranslationDictionary> = {
     sessionContextLabel: 'Actividad de enfoque',
     energyLevelLabel: 'Nivel de energía actual',
     moodThemeLabel: 'Ambiente y Colores',
+    languageLabel: 'Idioma',
     moodThemes: {
       daylight: 'Luz de Día',
       dawn: 'Cielo Suave',
@@ -1095,6 +1100,7 @@ export const TRANSLATIONS: Record<Locale, TranslationDictionary> = {
     sessionContextLabel: 'Fokus-Aktivität',
     energyLevelLabel: 'Aktuelles Energielevel',
     moodThemeLabel: 'Stimmung & Farben',
+    languageLabel: 'Sprache',
     moodThemes: {
       daylight: 'Tageslicht',
       dawn: 'Sanfter Himmel',
@@ -1312,6 +1318,7 @@ export const TRANSLATIONS: Record<Locale, TranslationDictionary> = {
     sessionContextLabel: 'Fokus-Aktivitéit',
     energyLevelLabel: 'Aktuellt Energieniveau',
     moodThemeLabel: 'Stëmmung & Faarwen',
+    languageLabel: 'Sprooch',
     moodThemes: {
       daylight: 'Dagesliicht',
       dawn: 'Mëllen Himmel',
