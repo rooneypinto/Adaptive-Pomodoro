@@ -6,10 +6,11 @@
 
 > **A free, open-source, privacy-first, multiplatform Adaptive Pomodoro Companion** that replaces rigid timers and jarring alarms with energy-aware cycles, silent flow overtime, dynamic offline nature soundscapes, free focus radio & Spotify embeds, and active restorative breaks.
 
-[![Release v1.3.1](https://img.shields.io/badge/Release-v1.3.1-10b981.svg)](https://github.com/rooneypinto/Adaptive-Pomodoro/releases/latest)
+[![Release v1.3.2](https://img.shields.io/badge/Release-v1.3.2-10b981.svg)](https://github.com/rooneypinto/Adaptive-Pomodoro/releases/latest)
 [![Desktop App](https://img.shields.io/badge/Desktop_App-macOS_%7C_Win_%7C_Linux-5eead4.svg)](#quick-install-macos-linux--windows)
 [![Languages: 6](https://img.shields.io/badge/Languages-PT%20%7C%20EN%20%7C%20FR%20%7C%20ES%20%7C%20DE%20%7C%20LB-a78bfa.svg)](#multilingual-support)
 [![Local-First](https://img.shields.io/badge/Privacy-100%25%20Local--First-34d399.svg)](./docs/SAFETY_AND_ETHICS.md)
+[![Stars](https://img.shields.io/github/stars/rooneypinto/Adaptive-Pomodoro?style=social)](https://github.com/rooneypinto/Adaptive-Pomodoro/stargazers)
 [![Node.js >= 20](https://img.shields.io/badge/node-%3E%3D20-339933?logo=node.js&logoColor=white)](./package.json)
 [![License: MIT](https://img.shields.io/badge/License-MIT-38bdf8.svg)](./LICENSE)
 
