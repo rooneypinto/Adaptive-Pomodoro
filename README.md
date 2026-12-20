@@ -13,7 +13,6 @@
 [![Node.js >= 20](https://img.shields.io/badge/node-%3E%3D20-339933?logo=node.js&logoColor=white)](./package.json)
 [![License: MIT](https://img.shields.io/badge/License-MIT-38bdf8.svg)](./LICENSE)
 
-> *Made using AI agents, supervised by [Rooney Pinto](https://github.com/rooneypinto).*
 
 **Website & Live Web App:** https://rooneypinto.github.io/Adaptive-Pomodoro/ · **Source:** [about.html](https://github.com/rooneypinto/Adaptive-Pomodoro/blob/main/about.html)
 
@@ -177,5 +176,7 @@ See [docs/MULTIPLATFORM_ROADMAP.md](./docs/MULTIPLATFORM_ROADMAP.md) and [docs/r
 ## Contributing & License
 
 Contributions are welcome! Please read [CONTRIBUTING.md](./CONTRIBUTING.md) and our [CODE_OF_CONDUCT.md](./CODE_OF_CONDUCT.md).
+
+> *Made using AI agents, supervised by [Rooney Pinto](https://github.com/rooneypinto).*
 
 Released under the [MIT License](./LICENSE).
