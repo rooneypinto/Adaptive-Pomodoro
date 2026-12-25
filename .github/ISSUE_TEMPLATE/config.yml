@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Security & Privacy Vulnerability Report
+    url: https://github.com/rooneypinto/Adaptive-Pomodoro/security/advisories
+    about: Privately report a security or privacy issue.
+  - name: Live Web App & About Page
+    url: https://rooneypinto.github.io/Adaptive-Pomodoro/
+    about: Try Adaptive Pomodoro directly in your browser.

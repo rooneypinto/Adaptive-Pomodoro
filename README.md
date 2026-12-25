@@ -6,6 +6,7 @@
 
 > **A free, open-source, privacy-first, multiplatform Adaptive Pomodoro Companion** that replaces rigid timers and jarring alarms with energy-aware cycles, silent flow overtime, dynamic offline nature soundscapes, free focus radio & Spotify embeds, and active restorative breaks.
 
+[![CI](https://github.com/rooneypinto/Adaptive-Pomodoro/actions/workflows/ci.yml/badge.svg)](https://github.com/rooneypinto/Adaptive-Pomodoro/actions/workflows/ci.yml)
 [![Release v1.3.2](https://img.shields.io/badge/Release-v1.3.2-10b981.svg)](https://github.com/rooneypinto/Adaptive-Pomodoro/releases/latest)
 [![Desktop App](https://img.shields.io/badge/Desktop_App-macOS_%7C_Win_%7C_Linux-5eead4.svg)](#quick-install-macos-linux--windows)
 [![Languages: 6](https://img.shields.io/badge/Languages-PT%20%7C%20EN%20%7C%20FR%20%7C%20ES%20%7C%20DE%20%7C%20LB-a78bfa.svg)](#multilingual-support)
@@ -35,12 +36,13 @@
 
 Download the standalone native desktop app (~6 MB on macOS, ~2.3 MB on Windows, built with **Tauri v2**, zero browser chrome):
 
-| Platform | Direct Download (v1.3.1) | Size |
+| Platform | Direct Download (v1.3.2) | Size |
 | :--- | :--- | :---: |
-| **macOS** *(Apple Silicon & Intel)* | [**Download Universal `.dmg`**](https://github.com/rooneypinto/Adaptive-Pomodoro/releases/download/v1.3.1/Adaptive.Pomodoro_1.3.1_universal.dmg) | ~6 MB |
-| **Windows** *(64-bit)* | [**Download `.exe` Installer**](https://github.com/rooneypinto/Adaptive-Pomodoro/releases/download/v1.3.1/Adaptive.Pomodoro_1.3.1_x64-setup.exe) · [`.msi`](https://github.com/rooneypinto/Adaptive-Pomodoro/releases/download/v1.3.1/Adaptive.Pomodoro_1.3.1_x64_en-US.msi) | ~2.3 MB |
-| **Linux** *(x86\_64)* | [**Download `.deb`**](https://github.com/rooneypinto/Adaptive-Pomodoro/releases/download/v1.3.1/Adaptive.Pomodoro_1.3.1_amd64.deb) · [`.rpm`](https://github.com/rooneypinto/Adaptive-Pomodoro/releases/download/v1.3.1/Adaptive.Pomodoro-1.3.1-1.x86_64.rpm) · [`.AppImage`](https://github.com/rooneypinto/Adaptive-Pomodoro/releases/download/v1.3.1/Adaptive.Pomodoro_1.3.1_amd64.AppImage) | ~3.1 MB |
-| **Verification** | [**`SHA256SUMS.txt`**](https://github.com/rooneypinto/Adaptive-Pomodoro/releases/download/v1.3.1/SHA256SUMS.txt) · [All Releases](https://github.com/rooneypinto/Adaptive-Pomodoro/releases/latest) | — |
+| **macOS** *(Apple Silicon & Intel)* | [**Download Universal `.dmg`**](https://github.com/rooneypinto/Adaptive-Pomodoro/releases/download/v1.3.2/Adaptive.Pomodoro_1.3.2_universal.dmg) | ~7.1 MB |
+| **Windows** *(64-bit)* | [**Download `.exe` Installer**](https://github.com/rooneypinto/Adaptive-Pomodoro/releases/download/v1.3.2/Adaptive.Pomodoro_1.3.2_x64-setup.exe) · [`.msi`](https://github.com/rooneypinto/Adaptive-Pomodoro/releases/download/v1.3.2/Adaptive.Pomodoro_1.3.2_x64_en-US.msi) | ~2.9 MB |
+| **Linux** *(x86\_64)* | [**Download `.deb`**](https://github.com/rooneypinto/Adaptive-Pomodoro/releases/download/v1.3.2/Adaptive.Pomodoro_1.3.2_amd64.deb) · [`.rpm`](https://github.com/rooneypinto/Adaptive-Pomodoro/releases/download/v1.3.2/Adaptive.Pomodoro-1.3.2-1.x86_64.rpm) · [`.AppImage`](https://github.com/rooneypinto/Adaptive-Pomodoro/releases/download/v1.3.2/Adaptive.Pomodoro_1.3.2_amd64.AppImage) | ~3.6 MB (`.deb`/`.rpm`) · ~82 MB (`.AppImage`) |
+| **Android** *(sideload)* | [**Download `.apk`**](https://github.com/rooneypinto/Adaptive-Pomodoro/releases/download/v1.3.2/Adaptive.Pomodoro_1.3.2_android.apk) | ~4.1 MB |
+| **Verification** | [**`SHA256SUMS.txt`**](https://github.com/rooneypinto/Adaptive-Pomodoro/releases/latest/download/SHA256SUMS.txt) · [All Releases](https://github.com/rooneypinto/Adaptive-Pomodoro/releases/latest) | — |
 
 * **macOS:** Open the `.dmg` and drag **Adaptive Pomodoro** into **Applications**. On first launch (unsigned open-source build), allow it via **System Settings → Privacy & Security → Open Anyway**, or run:
   ```bash

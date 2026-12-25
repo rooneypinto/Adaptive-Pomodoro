@@ -1,0 +1,25 @@
+name: Feature Request
+description: Suggest an improvement, new language, audio option, or break mission.
+title: "[Feature]: "
+labels: ["enhancement"]
+body:
+  - type: textarea
+    id: idea
+    attributes:
+      label: Idea & use case
+      description: Describe the improvement and how it supports Calm Tech, energy-aware focus, or restorative breaks.
+    validations:
+      required: true
+
+  - type: textarea
+    id: context
+    attributes:
+      label: Additional context
+      description: Add any mockups, audio ideas, or platform notes (Desktop / Tablet / Mobile).
+
+  - type: checkboxes
+    id: alignment
+    attributes:
+      label: Privacy & Ethics Alignment
+      options:
+        - label: This feature stays 100% local-first with zero telemetry, ads, or jarring alarms.
