@@ -183,3 +183,7 @@ Contributions are welcome! Please read [CONTRIBUTING.md](./CONTRIBUTING.md) and 
 > *Made using AI agents, supervised by [Rooney Pinto](https://github.com/rooneypinto).*
 
 Released under the [MIT License](./LICENSE).
+
+---
+
+**If Adaptive Pomodoro helps you stay focused without burning out, consider giving it a ⭐ on GitHub — and [open an issue](https://github.com/rooneypinto/Adaptive-Pomodoro/issues/new/choose) with an idea, a new language, an audio suggestion or an accessibility improvement.**
