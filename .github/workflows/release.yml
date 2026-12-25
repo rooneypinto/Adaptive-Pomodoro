@@ -212,7 +212,7 @@ jobs:
           java-version: "21"
 
       - name: Setup Android SDK
-        uses: android-actions/setup-android@v3
+        uses: android-actions/setup-android@v4
         with:
           # Override the action's default `tools platform-tools`: the legacy
           # `tools` package was removed from Google's repo and breaks sdkmanager.
