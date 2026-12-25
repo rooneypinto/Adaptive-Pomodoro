@@ -1,0 +1,56 @@
+name: Bug Report
+description: Report a bug or unexpected behavior in Adaptive Pomodoro.
+title: "[Bug]: "
+labels: ["bug"]
+body:
+  - type: textarea
+    id: description
+    attributes:
+      label: Describe the bug
+      description: A clear and concise description of what happened.
+    validations:
+      required: true
+
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      description: How can we reproduce the issue?
+      placeholder: |
+        1. Go to '...'
+        2. Click on '...'
+        3. Observe '...'
+    validations:
+      required: true
+
+  - type: dropdown
+    id: platform
+    attributes:
+      label: Platform / Device
+      options:
+        - Desktop — macOS
+        - Desktop — Windows
+        - Desktop — Linux
+        - Web / PWA
+        - Android
+        - iOS / iPadOS
+    validations:
+      required: true
+
+  - type: input
+    id: environment
+    attributes:
+      label: App version, OS & browser (if Web)
+      placeholder: "e.g., v1.3.2, macOS 15, Safari"
+
+  - type: dropdown
+    id: language
+    attributes:
+      label: Language selected
+      options:
+        - English (EN)
+        - Português (PT)
+        - Français (FR)
+        - Español (ES)
+        - Deutsch (DE)
+        - Lëtzebuergesch (LB)
