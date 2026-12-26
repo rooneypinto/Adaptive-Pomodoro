@@ -6,7 +6,15 @@ All notable changes to **Adaptive Pomodoro** are documented in this file.
 ### Added
 - **My music:** import your own audio files. They stay on the device, play during focus, pause on breaks, soften near the end of a session and layer with the nature sounds.
 
+### Fixed
+- Thunder in "Rain & Thunder" is now audible.
+- Volume sliders have a visible label and value.
+- Nature sounds and imported music no longer play on top of each other.
+- The app showed version 1.2.0; it now reads the version from `package.json`.
+
 ### Changed
+- Pink noise merged into brown noise; the calm pad was replaced by ocean waves.
+- The web app now shows a "new version" notice with a reload button.
 - **Jango links:** now point to Jango's genre pages (Focus, Chill, Classical & Opera).
 - **Radio licensing review:** the built-in streams (SomaFM, Radio Paradise, France Musique and FluxFM) were removed. Those broadcasters, plus Classicals.de, are now reached through links that open their official sites in a new tab.
 - **Attribution:** every official-site link group now shows a notice that streams and music belong to their broadcasters and that the app is not affiliated with them (six languages).

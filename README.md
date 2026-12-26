@@ -77,7 +77,7 @@ Native **Android** and **iOS / iPadOS** apps are in progress, built from this sa
   * **Orbital HUD:** Peaceful Jarvis-inspired dynamic holographic core with counter-rotating telemetry rings in serene cyan, bioluminescent teal, and warm amber tones (`prefers-reduced-motion` compliant).
   * **Zen:** Distraction-free typography-only focus view.
 * **Dynamic Offline Nature & Ambient Audio (Web Audio API):**
-  * **Forest (recorded)** field recordings, **Light Rain**, **Heavy Rain**, **Rain & Distant Thunder**, **Brown Noise**, **Pink Noise**, and **Calm Pad**—all reacting subtly during the last 2 minutes and Flow Overtime.
+  * **Forest (recorded)** field recordings, **Light Rain**, **Heavy Rain**, **Rain & Distant Thunder**, **Brown Noise**, and **Ocean Waves**—all reacting subtly during the last 2 minutes and Flow Overtime.
   * Plus an optional **Forest (recorded)** layer built from **public-domain field recordings** (see [CREDITS.md](./CREDITS.md))—the one non-synthesized option, for when you want the real thing.
 * **My music:** import your own audio files; they stay on your device, play during focus and pause on breaks.
 * **Focus radio links & Spotify:**

@@ -20,8 +20,7 @@ export type SoundscapeMode =
   | 'rain_heavy'
   | 'rain_storm'
   | 'brown'
-  | 'pink'
-  | 'drone';
+  | 'ocean';
 
 export interface ParkedThought {
   id: string;

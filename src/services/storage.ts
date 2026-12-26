@@ -131,6 +131,11 @@ export function loadPreferences(): UserPreferences {
     const merged = { ...DEFAULT_PREFERENCES, ...(JSON.parse(raw) as Partial<UserPreferences>) };
     // The synthesised birdsong was removed; saved choices fall back to "off".
     if ((merged.soundscape as string) === 'birds') merged.soundscape = 'off';
+    // Pink noise was merged into brown; the calm pad became ocean waves.
+    const saved = merged.soundscape as string;
+    if (saved === 'pink') merged.soundscape = 'brown';
+    if (saved === 'drone') merged.soundscape = 'ocean';
+    if (merged.soundscape !== 'off') merged.musicEnabled = false;
     return merged;
   } catch {
     return DEFAULT_PREFERENCES;

@@ -259,7 +259,8 @@ export function usePomodoro({
   }, []);
 
   const setSoundscape = useCallback((soundscape: SoundscapeMode) => {
-    setPrefs((prev) => ({ ...prev, soundscape }));
+    // Only one sound source at a time.
+    setPrefs((prev) => ({ ...prev, soundscape, musicEnabled: soundscape === 'off' && prev.musicEnabled }));
   }, []);
 
   const setSoundscapeVolume = useCallback((soundscapeVolume: number) => {
@@ -267,7 +268,7 @@ export function usePomodoro({
   }, []);
 
   const setMusicEnabled = useCallback((musicEnabled: boolean) => {
-    setPrefs((prev) => ({ ...prev, musicEnabled }));
+    setPrefs((prev) => ({ ...prev, musicEnabled, soundscape: musicEnabled ? 'off' : prev.soundscape }));
   }, []);
 
   const setMusicVolume = useCallback((musicVolume: number) => {

@@ -6,7 +6,7 @@
 
 ## 1. Hearing & Audio Safety
 * **No Jarring Alarms:** Reaching `00:00` never triggers loud sirens or abrupt buzzers. Transitions use soft, low-gain harmonic sine chimes with gentle attack/decay envelopes.
-* **Capped Output & Smooth Fades:** All Web Audio API generative soundscapes (Rain, Distant Thunder, Brown/Pink Noise, Calm Pad) use conservative internal gain caps and smooth fade-in / fade-out ramps (`0.45s–0.9s`) to prevent sudden volume spikes or speaker pops.
+* **Capped Output & Smooth Fades:** All Web Audio API generative soundscapes (Rain, Distant Thunder, Brown Noise, Ocean Waves) use conservative internal gain caps and smooth fade-in / fade-out ramps (`0.45s–0.9s`) to prevent sudden volume spikes or speaker pops.
 * **Responsible Listening:** When using headphones for long focus blocks, we recommend keeping device volume at a comfortable, low-to-moderate background level (≤ 60%) and taking the proportional `5:1` breaks to rest both ears and eyes.
 
 ---
@@ -14,7 +14,7 @@
 ## 2. Music, Radio & Copyright Ethics
 We strictly respect artists, broadcasters, and platform terms of service:
 
-* **Offline Generative Soundscapes (100% Original Synthesis):** *Light Rain*, *Heavy Rain*, *Rain & Distant Thunder*, *Brown Noise*, *Pink Noise*, and *Calm Pad* are generated mathematically in real time via the browser's Web Audio API. No audio is bundled for these. The *Forest (recorded)* soundscape uses the public-domain recordings listed in `CREDITS.md`.
+* **Offline Generative Soundscapes (100% Original Synthesis):** *Light Rain*, *Heavy Rain*, *Rain & Distant Thunder*, *Brown Noise*, and *Ocean Waves* are generated mathematically in real time via the browser's Web Audio API. No audio is bundled for these. The *Forest (recorded)* soundscape uses the public-domain recordings listed in `CREDITS.md`.
 * **Forest (recorded) Soundscape — Public-Domain Field Recordings:** The optional *Forest (recorded)* soundscape is the one exception to pure synthesis: it layers genuine field recordings that are **Public Domain / CC0** (no NonCommercial, no ShareAlike), sourced from Wikimedia Commons and license-verified per file. Full source, author, license, and SHA-256 inventory is in [CREDITS.md](../CREDITS.md). No ripped, DRM-protected, or streaming-platform audio is ever bundled.
 * **My Music:** Files you import are stored only in your browser (IndexedDB). The app does not upload, share or redistribute them. You are responsible for having the right to use them.
 * **Focus Radio:** The app has no built-in radio stream. *Jango*, *FluxFM*, *SomaFM*, *Radio Paradise*, *France Musique* and *Classicals.de* are reached only through links that open their official sites in a new tab, with a notice that this app is not affiliated with them. *SomaFM*'s terms of service expressly forbid embedding or restreaming its content without permission.

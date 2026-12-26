@@ -36,6 +36,7 @@ import { useMiniTimerPiP } from './hooks/useMiniTimerPiP';
 import { useParkingLot } from './hooks/useParkingLot';
 import { usePomodoro } from './hooks/usePomodoro';
 import { useSessionHistory } from './hooks/useSessionHistory';
+import { useWebUpdate } from './hooks/useWebUpdate';
 import { useI18n } from './i18n/I18nContext';
 import { LOCALE_OPTIONS } from './i18n/translations';
 import {
@@ -172,6 +173,7 @@ export function App() {
     };
   });
   const [shortcutBusy, setShortcutBusy] = useState(false);
+  const webUpdateReady = useWebUpdate();
   const [updateInfo, setUpdateInfo] = useState<AppUpdateInfo | null>(null);
   const [updateBusy, setUpdateBusy] = useState(false);
   const [updateBannerDismissed, setUpdateBannerDismissed] = useState(false);
@@ -779,6 +781,23 @@ export function App() {
             </button>
           </div>
         </header>
+
+        {!desktopMode && webUpdateReady && (
+          <div
+            role="status"
+            data-testid="web-update-banner"
+            className="mx-5 mb-2 px-3 py-2 rounded-xl bg-teal-500/15 border border-teal-400/40 flex items-center justify-between gap-2 text-xs text-teal-100"
+          >
+            <span>{t.updateAvailableLabel}</span>
+            <button
+              type="button"
+              onClick={() => window.location.reload()}
+              className="px-2.5 py-1 rounded-lg bg-teal-400/25 font-medium cursor-pointer"
+            >
+              {t.reloadBtn}
+            </button>
+          </div>
+        )}
 
         {/* Calm 1-Click In-App Update Alert Banner (Desktop) */}
         {desktopMode &&
