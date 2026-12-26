@@ -16,9 +16,15 @@ export interface TranslationDictionary {
   footerRight: string;
   installApp: string;
   insightsBtn: string;
-  muteCues: string;
-  enableCues: string;
   layoutLabel: string;
+  settingsLabel: string;
+  soundCuesLabel: string;
+  focusDurationLabel: string;
+  layoutHints: {
+    calm: string;
+    jarvis: string;
+    zen: string;
+  };
   layouts: {
     calm: string;
     jarvis: string;
@@ -215,9 +221,15 @@ export const TRANSLATIONS: Record<Locale, TranslationDictionary> = {
     footerRight: 'Sem vigilância • Sem alarmes intrusivos',
     installApp: 'Instalar app',
     insightsBtn: 'Insights',
-    muteCues: 'Silenciar sinais sonoros',
-    enableCues: 'Ativar sinais sonoros',
     layoutLabel: 'Layout',
+    settingsLabel: 'Definições',
+    soundCuesLabel: 'Avisos sonoros',
+    focusDurationLabel: 'Duração do foco',
+    layoutHints: {
+      calm: 'Ecrã simples, com tudo à vista.',
+      jarvis: 'O temporizador dentro de anéis orbitais animados.',
+      zen: 'Só o essencial: o resto esbate-se durante o foco.',
+    },
     layouts: {
       calm: 'Sereno',
       jarvis: 'Orbital HUD',
@@ -435,9 +447,15 @@ export const TRANSLATIONS: Record<Locale, TranslationDictionary> = {
     footerRight: 'Zero surveillance • No jarring alarms',
     installApp: 'Install app',
     insightsBtn: 'Insights',
-    muteCues: 'Mute sound cues',
-    enableCues: 'Enable sound cues',
     layoutLabel: 'Layout',
+    settingsLabel: 'Settings',
+    soundCuesLabel: 'Sound cues',
+    focusDurationLabel: 'Focus duration',
+    layoutHints: {
+      calm: 'Simple screen with everything in view.',
+      jarvis: 'The timer inside animated orbital rings.',
+      zen: 'Only the essentials: the rest fades during focus.',
+    },
     layouts: {
       calm: 'Calm',
       jarvis: 'Orbital HUD',
@@ -655,9 +673,15 @@ export const TRANSLATIONS: Record<Locale, TranslationDictionary> = {
     footerRight: 'Zéro surveillance • Sans alarmes brusques',
     installApp: "Installer l'app",
     insightsBtn: 'Aperçus',
-    muteCues: 'Couper les signaux sonores',
-    enableCues: 'Activer les signaux sonores',
     layoutLabel: 'Interface',
+    settingsLabel: 'Réglages',
+    soundCuesLabel: 'Signaux sonores',
+    focusDurationLabel: 'Durée du focus',
+    layoutHints: {
+      calm: 'Écran simple, tout est visible.',
+      jarvis: 'Le minuteur au centre d’anneaux orbitaux animés.',
+      zen: 'L’essentiel : le reste s’estompe pendant le focus.',
+    },
     layouts: {
       calm: 'Serein',
       jarvis: 'HUD Orbital',
@@ -875,9 +899,15 @@ export const TRANSLATIONS: Record<Locale, TranslationDictionary> = {
     footerRight: 'Sin vigilancia • Sin alarmas bruscas',
     installApp: 'Instalar app',
     insightsBtn: 'Insights',
-    muteCues: 'Silenciar señales sonoras',
-    enableCues: 'Activar señales sonoras',
     layoutLabel: 'Diseño',
+    settingsLabel: 'Ajustes',
+    soundCuesLabel: 'Señales sonoras',
+    focusDurationLabel: 'Duración del foco',
+    layoutHints: {
+      calm: 'Pantalla simple, con todo a la vista.',
+      jarvis: 'El temporizador dentro de anillos orbitales animados.',
+      zen: 'Solo lo esencial: el resto se atenúa durante el foco.',
+    },
     layouts: {
       calm: 'Sereno',
       jarvis: 'HUD Orbital',
@@ -1095,9 +1125,15 @@ export const TRANSLATIONS: Record<Locale, TranslationDictionary> = {
     footerRight: 'Kein Tracking • Keine schrillen Alarme',
     installApp: 'App installieren',
     insightsBtn: 'Einblicke',
-    muteCues: 'Signaltöne stumm',
-    enableCues: 'Signaltöne an',
     layoutLabel: 'Layout',
+    settingsLabel: 'Einstellungen',
+    soundCuesLabel: 'Signaltöne',
+    focusDurationLabel: 'Fokusdauer',
+    layoutHints: {
+      calm: 'Einfache Ansicht, alles im Blick.',
+      jarvis: 'Der Timer in animierten Umlaufringen.',
+      zen: 'Nur das Wesentliche: Der Rest verblasst beim Fokus.',
+    },
     layouts: {
       calm: 'Ruhig',
       jarvis: 'Orbital HUD',
@@ -1315,9 +1351,15 @@ export const TRANSLATIONS: Record<Locale, TranslationDictionary> = {
     footerRight: 'Keng Iwwerwaachung • Keng haart Alarmer',
     installApp: 'App installéieren',
     insightsBtn: 'Ablécker',
-    muteCues: 'Téin ausmaachen',
-    enableCues: 'Téin umaachen',
     layoutLabel: 'Layout',
+    settingsLabel: 'Astellungen',
+    soundCuesLabel: 'Tounsignaler',
+    focusDurationLabel: 'Fokusdauer',
+    layoutHints: {
+      calm: 'Einfach Usiicht, alles am Bléck.',
+      jarvis: 'Den Timer an animéierte Réng.',
+      zen: 'Nëmmen dat Wesentlecht: de Rescht verblatzt beim Fokus.',
+    },
     layouts: {
       calm: 'Roueg',
       jarvis: 'Orbital HUD',
