@@ -53,14 +53,14 @@ Download the standalone native desktop app (~9 MB on macOS, ~4 MB on Windows, bu
 
 ---
 
-## 📱 Mobile Apps — *Coming Soon*
+## 📱 Mobile
 
-Native **Android** and **iOS / iPadOS** apps are in progress, built from this same privacy-first codebase with **Capacitor**.
+The **Android** app is available as an `.apk`; store listings and a native **iOS / iPadOS** app are planned. Both are built from this same privacy-first codebase with **Capacitor**.
 
 | Platform | How to get it | Status |
 | :--- | :--- | :---: |
 | **Any phone / tablet** *(available today)* | [Open the Web App](https://rooneypinto.github.io/Adaptive-Pomodoro/app.html) → **Add to Home Screen** (iOS/iPadOS) or **Install app** (Android) | ✅ Live |
-| **Android** *(sideload)* | Download the `.apk` attached to each [GitHub Release](https://github.com/rooneypinto/Adaptive-Pomodoro/releases/latest) and open it (allow "install unknown apps") | 🚧 Coming soon |
+| **Android** *(sideload)* | Download the `.apk` attached to each [GitHub Release](https://github.com/rooneypinto/Adaptive-Pomodoro/releases/latest) and open it (allow "install unknown apps") | ✅ Available |
 | **Android** *(Google Play)* | Play Store listing | ⏳ Planned |
 | **iOS / iPadOS** *(App Store)* | App Store listing — TestFlight beta first | ⏳ Planned |
 
