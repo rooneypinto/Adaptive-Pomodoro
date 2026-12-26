@@ -3,10 +3,13 @@
 All notable changes to **Adaptive Pomodoro** are documented in this file.
 
 ## [Unreleased]
+
+## [1.4.0] - 2026-12-26
 ### Added
 - **My playlist:** import your own audio files. They stay on the device, play during focus, pause on breaks, soften near the end of a session and layer with the nature sounds.
 
 ### Fixed
+- Web app: the offline cache no longer shows the overview page in place of the app.
 - The "Overview" link now uses a relative path, so it works under GitHub Pages.
 - Optional notification when focus or a break ends, and an option to keep the screen on during focus.
 - Desktop app: links to radio and other sites now open in the system browser.
