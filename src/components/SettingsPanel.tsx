@@ -1,3 +1,6 @@
+import { useState } from 'react';
+import { wakeLockSupported } from '../hooks/useWakeLock';
+import { notificationsSupported, requestNotificationPermission } from '../services/notifications';
 import {
   AlertTriangle,
   CheckCircle2,
@@ -60,6 +63,10 @@ interface SettingsPanelProps {
   onSelectMoodTheme: (mood: MoodTheme) => void;
   onSelectCustomMinutes: (mins: number) => void;
   onToggleSound: () => void;
+  notifyEnabled: boolean;
+  onSetNotify: (enabled: boolean) => void;
+  keepAwake: boolean;
+  onToggleKeepAwake: () => void;
   onToggleGlobalShortcut?: (enabled: boolean) => void;
   onChangeGlobalShortcut?: (shortcut: string) => void;
   onCheckUpdate?: () => void;
@@ -90,6 +97,10 @@ export function SettingsPanel({
   onSelectMoodTheme,
   onSelectCustomMinutes,
   onToggleSound,
+  notifyEnabled,
+  onSetNotify,
+  keepAwake,
+  onToggleKeepAwake,
   onToggleGlobalShortcut,
   onChangeGlobalShortcut,
   onCheckUpdate,
@@ -97,6 +108,19 @@ export function SettingsPanel({
 }: SettingsPanelProps) {
   const { locale, t, setLocale } = useI18n();
   const displayVersion = desktopVersion || APP_VERSION;
+  const [notifyBlocked, setNotifyBlocked] = useState(false);
+  // On only while the system still allows it.
+  const notifyOn = notifyEnabled && notificationsSupported() && Notification.permission === 'granted';
+
+  const toggleNotify = async () => {
+    if (notifyOn) {
+      onSetNotify(false);
+      return;
+    }
+    const granted = await requestNotificationPermission();
+    setNotifyBlocked(!granted);
+    onSetNotify(granted);
+  };
   const currentShortcut = shortcutStatus?.shortcut || DEFAULT_PARKING_LOT_SHORTCUT;
   const shortcutEnabled = shortcutStatus?.enabled ?? true;
   const shortcutRegistered = shortcutStatus?.registered ?? true;
@@ -240,6 +264,39 @@ export function SettingsPanel({
             )}
           </button>
         </div>
+        {notificationsSupported() && (
+          <div className="flex items-center justify-between gap-3">
+            <span className="text-xs text-slate-300">{t.notifyLabel}</span>
+            <button
+              type="button"
+              role="switch"
+              data-testid="notify-switch"
+              aria-checked={notifyOn}
+              aria-label={t.notifyLabel}
+              onClick={() => void toggleNotify()}
+              className="shrink-0 inline-flex items-center px-3 py-1.5 rounded-xl text-xs font-medium bg-slate-900/70 hover:bg-slate-800 border border-slate-700/60 text-slate-200 cursor-pointer"
+            >
+              {notifyOn ? 'On' : 'Off'}
+            </button>
+          </div>
+        )}
+        {notifyBlocked && <p className="text-[11px] text-amber-300">{t.notifyBlocked}</p>}
+        {wakeLockSupported() && (
+          <div className="flex items-center justify-between gap-3">
+            <span className="text-xs text-slate-300">{t.keepAwakeLabel}</span>
+            <button
+              type="button"
+              role="switch"
+              data-testid="awake-switch"
+              aria-checked={keepAwake}
+              aria-label={t.keepAwakeLabel}
+              onClick={onToggleKeepAwake}
+              className="shrink-0 inline-flex items-center px-3 py-1.5 rounded-xl text-xs font-medium bg-slate-900/70 hover:bg-slate-800 border border-slate-700/60 text-slate-200 cursor-pointer"
+            >
+              {keepAwake ? 'On' : 'Off'}
+            </button>
+          </div>
+        )}
       </div>
 
       {/* Desktop App & Updates (Tauri Desktop Only) */}

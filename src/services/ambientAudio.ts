@@ -11,7 +11,6 @@ export const SOUNDSCAPE_ORDER: SoundscapeMode[] = [
   'forest',
   'rain_light',
   'rain_heavy',
-  'rain_storm',
   'brown',
   'ocean',
 ];
@@ -99,8 +98,6 @@ class AmbientAudioEngine {
       case 'rain_light':
         return dynamics === 'closing' ? 3200 : dynamics === 'flow' ? 1900 : 2400;
       case 'rain_heavy':
-        return dynamics === 'closing' ? 2300 : dynamics === 'flow' ? 1300 : 1750;
-      case 'rain_storm':
         return dynamics === 'closing' ? 1900 : dynamics === 'flow' ? 1050 : 1450;
       case 'brown':
         return dynamics === 'closing' ? 820 : dynamics === 'flow' ? 420 : 560;
@@ -112,9 +109,9 @@ class AmbientAudioEngine {
 
   private getBaseScale(mode: SoundscapeMode): number {
     if (mode === 'ocean') return 0.34;
-    if (mode === 'forest') return 0.7;
+    if (mode === 'forest') return 1;
     if (mode === 'rain_light') return 0.24;
-    if (mode === 'rain_heavy' || mode === 'rain_storm') return 0.3;
+    if (mode === 'rain_heavy') return 0.45;
     return 0.28;
   }
 
@@ -154,7 +151,7 @@ class AmbientAudioEngine {
     brownBuffer: AudioBuffer,
   ): void {
     const triggerRumble = () => {
-      if (!this.isPlaying || this.currentMode !== 'rain_storm') return;
+      if (!this.isPlaying || this.currentMode !== 'rain_heavy') return;
 
       const src = ctx.createBufferSource();
       src.buffer = brownBuffer;
@@ -277,7 +274,7 @@ class AmbientAudioEngine {
       this.currentMode = mode;
       this.isPlaying = true;
       this.scheduleLightDroplets(ctx, masterGain);
-    } else if (mode === 'rain_heavy' || mode === 'rain_storm') {
+    } else if (mode === 'rain_heavy') {
       // Layer 1: Mid-high rainfall wash (pink noise)
       const showerFilter = ctx.createBiquadFilter();
       showerFilter.type = 'bandpass';
@@ -306,10 +303,7 @@ class AmbientAudioEngine {
       nodes.push(showerSrc, showerFilter, downpourSrc, downpourGain);
       this.currentMode = mode;
       this.isPlaying = true;
-
-      if (mode === 'rain_storm') {
-        this.scheduleDistantThunder(ctx, masterGain, brownBuf);
-      }
+      this.scheduleDistantThunder(ctx, masterGain, brownBuf);
     } else if (mode === 'brown') {
       const source = ctx.createBufferSource();
       source.buffer = this.createNoiseBuffer(ctx, mode);

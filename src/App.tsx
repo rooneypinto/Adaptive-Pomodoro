@@ -13,6 +13,7 @@ import {
 } from 'lucide-react';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { AudioPanel } from './components/AudioPanel';
+import { MusicPanel } from './components/MusicPanel';
 import { BreakView } from './components/BreakView';
 import { DynamicBackground } from './components/DynamicBackground';
 import { EnergyCheckIn } from './components/EnergyCheckIn';
@@ -462,6 +463,8 @@ export function App() {
     finishBreak,
     cancelToIdle,
     toggleSound,
+    setNotifyEnabled,
+    toggleKeepAwake,
     setCustomFocusMinutes,
     setSoundscape,
     setMusicEnabled,
@@ -573,6 +576,16 @@ export function App() {
     desktopMode && shortcutStatus.enabled
       ? formatShortcutForDisplay(shortcutStatus.shortcut, desktopOs)
       : undefined;
+
+  const quickPlaylist = (
+    <MusicPanel
+      compact
+      enabled={prefs.musicEnabled}
+      volume={prefs.musicVolume}
+      onToggle={setMusicEnabled}
+      onChangeVolume={setMusicVolume}
+    />
+  );
 
   return (
     <div
@@ -864,6 +877,10 @@ export function App() {
                   />
                 )}
 
+                {(state.phase === 'IDLE' || state.phase === 'CHECK_IN') && (
+                  <div className="w-full max-w-lg mx-auto mt-4">{quickPlaylist}</div>
+                )}
+
                 {(state.phase === 'FOCUSING' ||
                   state.phase === 'FLOW_OVERTIME') && (
                   <TimerDisplay
@@ -883,6 +900,7 @@ export function App() {
                     onTogglePause={togglePause}
                     onFinishFocus={finishFocusAndTakeBreak}
                     onCancel={cancelToIdle}
+                    playlist={quickPlaylist}
                   />
                 )}
 
@@ -949,6 +967,10 @@ export function App() {
                 onSelectMoodTheme={setMoodTheme}
                 onSelectCustomMinutes={setCustomFocusMinutes}
                 onToggleSound={toggleSound}
+                notifyEnabled={prefs.notifyEnabled}
+                onSetNotify={setNotifyEnabled}
+                keepAwake={prefs.keepAwake}
+                onToggleKeepAwake={toggleKeepAwake}
                 onToggleGlobalShortcut={(enabled) => {
                   void handleToggleGlobalShortcut(enabled);
                 }}

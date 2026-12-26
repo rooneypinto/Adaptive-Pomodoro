@@ -6,16 +6,18 @@ import { musicPlayer } from '../services/musicPlayer';
 interface MusicPanelProps {
   enabled: boolean;
   volume: number;
+  /** Short form for the focus screen: on/off, volume and import only. */
+  compact?: boolean;
   onToggle: (enabled: boolean) => void;
   onChangeVolume: (volume: number) => void;
 }
 
-export function MusicPanel({ enabled, volume, onToggle, onChangeVolume }: MusicPanelProps) {
+export function MusicPanel({ enabled, volume, compact, onToggle, onChangeVolume }: MusicPanelProps) {
   const { t } = useI18n();
   const { tracks, currentId, error } = useSyncExternalStore(musicPlayer.subscribe, musicPlayer.getSnapshot);
 
   return (
-    <div className="rounded-2xl bg-slate-950/40 border border-slate-700/45 p-4 space-y-3">
+    <div data-testid="music-panel" className="w-full text-left rounded-2xl bg-slate-950/40 border border-slate-700/45 p-4 space-y-3">
       <div className="flex items-center justify-between gap-2">
         <label className="inline-flex items-center gap-2 text-xs font-medium text-violet-200 cursor-pointer">
           <input
@@ -45,9 +47,9 @@ export function MusicPanel({ enabled, volume, onToggle, onChangeVolume }: MusicP
         )}
       </div>
 
-      <p className="text-[10px] text-slate-500 leading-snug">{t.musicHint}</p>
+      {!compact && <p className="text-[10px] text-slate-500 leading-snug">{t.musicHint}</p>}
 
-      {tracks.length > 0 && (
+      {!compact && tracks.length > 0 && (
         <ul className="max-h-40 overflow-y-auto space-y-1">
           {tracks.map((track) => (
             <li key={track.id} className="flex items-center gap-1">
@@ -73,6 +75,7 @@ export function MusicPanel({ enabled, volume, onToggle, onChangeVolume }: MusicP
         </ul>
       )}
 
+      {(!compact || tracks.length === 0) && (
       <label className="inline-block px-3 py-1.5 rounded-xl text-xs font-medium border border-violet-400/35 bg-violet-400/15 text-violet-100 cursor-pointer">
         {t.musicImport}
         <input
@@ -87,6 +90,7 @@ export function MusicPanel({ enabled, volume, onToggle, onChangeVolume }: MusicP
           }}
         />
       </label>
+      )}
       {error && <p className="text-[11px] text-amber-300">{t.musicError}</p>}
     </div>
   );

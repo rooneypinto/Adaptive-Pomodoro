@@ -19,6 +19,13 @@ export interface TranslationDictionary {
   layoutLabel: string;
   settingsLabel: string;
   soundCuesLabel: string;
+  notifyLabel: string;
+  keepAwakeLabel: string;
+  notifyBlocked: string;
+  notifyFocusTitle: string;
+  notifyFocusBody: string;
+  notifyBreakTitle: string;
+  notifyBreakBody: string;
   focusDurationLabel: string;
   layoutHints: {
     calm: string;
@@ -97,7 +104,6 @@ export interface TranslationDictionary {
     forest: string;
     rain_light: string;
     rain_heavy: string;
-    rain_storm: string;
     brown: string;
     ocean: string;
   };
@@ -224,6 +230,13 @@ export const TRANSLATIONS: Record<Locale, TranslationDictionary> = {
     layoutLabel: 'Layout',
     settingsLabel: 'Definições',
     soundCuesLabel: 'Avisos sonoros',
+    notifyLabel: 'Notificações',
+    keepAwakeLabel: 'Manter o ecrã ligado no foco',
+    notifyBlocked: 'As notificações estão bloqueadas. Permita-as nas definições do navegador ou do sistema.',
+    notifyFocusTitle: 'Foco concluído',
+    notifyFocusBody: 'O tempo de flow começou. Faça a pausa quando quiser.',
+    notifyBreakTitle: 'Pausa concluída',
+    notifyBreakBody: 'Pronto para o próximo ciclo.',
     focusDurationLabel: 'Duração do foco',
     layoutHints: {
       calm: 'Ecrã simples, com tudo à vista.',
@@ -315,11 +328,10 @@ export const TRANSLATIONS: Record<Locale, TranslationDictionary> = {
       forest: 'Floresta (gravada)',
       rain_light: 'Chuva Leve',
       rain_heavy: 'Chuva Forte',
-      rain_storm: 'Chuva & Trovões',
-      brown: 'Ruído Marrom',
+      brown: 'Vento Suave',
       ocean: 'Ondas do Mar',
     },
-    musicTitle: 'A minha música',
+    musicTitle: 'A minha playlist',
     musicHint: 'Importe ficheiros de áudio seus. Ficam só neste dispositivo, tocam no foco e param nas pausas. Use apenas música que tenha direito de ouvir.',
     musicImport: 'Importar música',
     musicRemove: 'Remover',
@@ -450,6 +462,13 @@ export const TRANSLATIONS: Record<Locale, TranslationDictionary> = {
     layoutLabel: 'Layout',
     settingsLabel: 'Settings',
     soundCuesLabel: 'Sound cues',
+    notifyLabel: 'Notifications',
+    keepAwakeLabel: 'Keep screen on during focus',
+    notifyBlocked: 'Notifications are blocked. Allow them in your browser or system settings.',
+    notifyFocusTitle: 'Focus complete',
+    notifyFocusBody: 'Flow time has started. Take your break when ready.',
+    notifyBreakTitle: 'Break over',
+    notifyBreakBody: 'Ready for the next cycle.',
     focusDurationLabel: 'Focus duration',
     layoutHints: {
       calm: 'Simple screen with everything in view.',
@@ -541,11 +560,10 @@ export const TRANSLATIONS: Record<Locale, TranslationDictionary> = {
       forest: 'Forest (recorded)',
       rain_light: 'Light Rain',
       rain_heavy: 'Heavy Rain',
-      rain_storm: 'Rain & Thunder',
-      brown: 'Brown Noise',
+      brown: 'Soft Wind',
       ocean: 'Ocean Waves',
     },
-    musicTitle: 'My music',
+    musicTitle: 'My playlist',
     musicHint: 'Import your own audio files. They stay on this device, play during focus and pause on breaks. Only use music you have the right to listen to.',
     musicImport: 'Import music',
     musicRemove: 'Remove',
@@ -676,6 +694,13 @@ export const TRANSLATIONS: Record<Locale, TranslationDictionary> = {
     layoutLabel: 'Interface',
     settingsLabel: 'Réglages',
     soundCuesLabel: 'Signaux sonores',
+    notifyLabel: 'Notifications',
+    keepAwakeLabel: 'Garder l’écran allumé pendant le focus',
+    notifyBlocked: 'Les notifications sont bloquées. Autorisez-les dans les réglages du navigateur ou du système.',
+    notifyFocusTitle: 'Focus terminé',
+    notifyFocusBody: 'Le temps de flow a commencé. Faites une pause quand vous voulez.',
+    notifyBreakTitle: 'Pause terminée',
+    notifyBreakBody: 'Prêt pour le prochain cycle.',
     focusDurationLabel: 'Durée du focus',
     layoutHints: {
       calm: 'Écran simple, tout est visible.',
@@ -767,11 +792,10 @@ export const TRANSLATIONS: Record<Locale, TranslationDictionary> = {
       forest: 'Forêt (enregistrée)',
       rain_light: 'Pluie Fine',
       rain_heavy: 'Pluie Forte',
-      rain_storm: 'Pluie & Orage',
-      brown: 'Bruit Brun',
+      brown: 'Vent Doux',
       ocean: 'Vagues',
     },
-    musicTitle: 'Ma musique',
+    musicTitle: 'Ma playlist',
     musicHint: 'Importez vos propres fichiers audio. Ils restent sur cet appareil, jouent pendant le focus et s’arrêtent aux pauses. N’utilisez que de la musique que vous avez le droit d’écouter.',
     musicImport: 'Importer de la musique',
     musicRemove: 'Supprimer',
@@ -902,6 +926,13 @@ export const TRANSLATIONS: Record<Locale, TranslationDictionary> = {
     layoutLabel: 'Diseño',
     settingsLabel: 'Ajustes',
     soundCuesLabel: 'Señales sonoras',
+    notifyLabel: 'Notificaciones',
+    keepAwakeLabel: 'Mantener la pantalla encendida en el foco',
+    notifyBlocked: 'Las notificaciones están bloqueadas. Permítelas en los ajustes del navegador o del sistema.',
+    notifyFocusTitle: 'Foco completado',
+    notifyFocusBody: 'Ha empezado el tiempo de flow. Descansa cuando quieras.',
+    notifyBreakTitle: 'Fin del descanso',
+    notifyBreakBody: 'Listo para el siguiente ciclo.',
     focusDurationLabel: 'Duración del foco',
     layoutHints: {
       calm: 'Pantalla simple, con todo a la vista.',
@@ -993,11 +1024,10 @@ export const TRANSLATIONS: Record<Locale, TranslationDictionary> = {
       forest: 'Bosque (grabado)',
       rain_light: 'Lluvia Suave',
       rain_heavy: 'Lluvia Fuerte',
-      rain_storm: 'Lluvia y Truenos',
-      brown: 'Ruido Marrón',
+      brown: 'Viento Suave',
       ocean: 'Olas del Mar',
     },
-    musicTitle: 'Mi música',
+    musicTitle: 'Mi playlist',
     musicHint: 'Importa tus propios archivos de audio. Se quedan en este dispositivo, suenan durante el foco y se pausan en los descansos. Usa solo música que tengas derecho a escuchar.',
     musicImport: 'Importar música',
     musicRemove: 'Eliminar',
@@ -1128,6 +1158,13 @@ export const TRANSLATIONS: Record<Locale, TranslationDictionary> = {
     layoutLabel: 'Layout',
     settingsLabel: 'Einstellungen',
     soundCuesLabel: 'Signaltöne',
+    notifyLabel: 'Benachrichtigungen',
+    keepAwakeLabel: 'Bildschirm im Fokus eingeschaltet lassen',
+    notifyBlocked: 'Benachrichtigungen sind blockiert. Erlauben Sie sie in den Browser- oder Systemeinstellungen.',
+    notifyFocusTitle: 'Fokus beendet',
+    notifyFocusBody: 'Die Flow-Zeit hat begonnen. Machen Sie Pause, wenn Sie möchten.',
+    notifyBreakTitle: 'Pause beendet',
+    notifyBreakBody: 'Bereit für den nächsten Zyklus.',
     focusDurationLabel: 'Fokusdauer',
     layoutHints: {
       calm: 'Einfache Ansicht, alles im Blick.',
@@ -1219,11 +1256,10 @@ export const TRANSLATIONS: Record<Locale, TranslationDictionary> = {
       forest: 'Wald (Aufnahme)',
       rain_light: 'Leichter Regen',
       rain_heavy: 'Starker Regen',
-      rain_storm: 'Regen & Donner',
-      brown: 'Braunes Rauschen',
+      brown: 'Sanfter Wind',
       ocean: 'Meeresrauschen',
     },
-    musicTitle: 'Meine Musik',
+    musicTitle: 'Meine Playlist',
     musicHint: 'Importiere eigene Audiodateien. Sie bleiben auf diesem Gerät, laufen während der Fokuszeit und pausieren in den Pausen. Verwende nur Musik, die du hören darfst.',
     musicImport: 'Musik importieren',
     musicRemove: 'Entfernen',
@@ -1354,6 +1390,13 @@ export const TRANSLATIONS: Record<Locale, TranslationDictionary> = {
     layoutLabel: 'Layout',
     settingsLabel: 'Astellungen',
     soundCuesLabel: 'Tounsignaler',
+    notifyLabel: 'Notifikatiounen',
+    keepAwakeLabel: 'Écran beim Fokus un loossen',
+    notifyBlocked: 'D’Notifikatioune si blockéiert. Erlaabt se an den Astellunge vum Browser oder System.',
+    notifyFocusTitle: 'Fokus fäerdeg',
+    notifyFocusBody: 'D’Flow-Zäit huet ugefaang. Maacht Paus, wann Dir wëllt.',
+    notifyBreakTitle: 'Paus eriwwer',
+    notifyBreakBody: 'Prett fir den nächste Zyklus.',
     focusDurationLabel: 'Fokusdauer',
     layoutHints: {
       calm: 'Einfach Usiicht, alles am Bléck.',
@@ -1445,11 +1488,10 @@ export const TRANSLATIONS: Record<Locale, TranslationDictionary> = {
       forest: 'Bësch (Opnam)',
       rain_light: 'Liichte Reen',
       rain_heavy: 'Staarke Reen',
-      rain_storm: 'Reen & Donner',
-      brown: 'Bronge Kaméidi',
+      brown: 'Sagte Wind',
       ocean: 'Mieresrauschen',
     },
-    musicTitle: 'Meng Musek',
+    musicTitle: 'Meng Playlist',
     musicHint: 'Importéiert Är eege Audiofichieren. Si bleiwen op dësem Apparat, lafe beim Fokus an halen an de Pausen un. Benotzt nëmme Musek, déi Dir däerft lauschteren.',
     musicImport: 'Musek importéieren',
     musicRemove: 'Ewechhuelen',

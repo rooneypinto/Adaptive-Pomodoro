@@ -4,11 +4,15 @@ All notable changes to **Adaptive Pomodoro** are documented in this file.
 
 ## [Unreleased]
 ### Added
-- **My music:** import your own audio files. They stay on the device, play during focus, pause on breaks, soften near the end of a session and layer with the nature sounds.
+- **My playlist:** import your own audio files. They stay on the device, play during focus, pause on breaks, soften near the end of a session and layer with the nature sounds.
 
 ### Fixed
 - The "Overview" link now uses a relative path, so it works under GitHub Pages.
-- Thunder in "Rain & Thunder" is now audible.
+- Optional notification when focus or a break ends, and an option to keep the screen on during focus.
+- Desktop app: links to radio and other sites now open in the system browser.
+- "Heavy Rain" and "Rain & Thunder" are now one louder sound, with audible distant thunder.
+- "Brown Noise" is now labelled "Soft Wind"; the forest recording is louder.
+- Added a Spotify preset with Gregor Quendel, who records most of the Classicals.de catalogue.
 - Volume sliders have a visible label and value.
 - Nature sounds and imported music no longer play on top of each other.
 - The app showed version 1.2.0; it now reads the version from `package.json`.
@@ -17,7 +21,7 @@ All notable changes to **Adaptive Pomodoro** are documented in this file.
 - Settings screen: clearer names, a sound-cues switch, a language list, a one-line description of each layout and no duplicate install button.
 - Pink noise merged into brown noise; the calm pad was replaced by ocean waves.
 - The web app now shows a "new version" notice with a reload button.
-- **Jango links:** now point to Jango's genre pages (Focus, Chill, Classical & Opera).
+- **Jango:** a single link to the official site.
 - **Radio licensing review:** the built-in streams (SomaFM, Radio Paradise, France Musique and FluxFM) were removed. Those broadcasters, plus Classicals.de, are now reached through links that open their official sites in a new tab.
 - **Attribution:** every official-site link group now shows a notice that streams and music belong to their broadcasters and that the app is not affiliated with them (six languages).
 - **Removed the synthesised birdsong soundscape** (barely audible, low quality). Saved preferences that used it reset to "off". The recorded Forest soundscape remains.
