@@ -3,6 +3,11 @@
 All notable changes to **Adaptive Pomodoro** are documented in this file.
 
 ## [Unreleased]
+### Changed
+- **Jango links:** now point to Jango's genre pages (Focus, Chill, Classical & Opera).
+- **Radio licensing review:** the built-in streams (SomaFM, Radio Paradise, France Musique and FluxFM) were removed. Those broadcasters, plus Classicals.de, are now reached through links that open their official sites in a new tab.
+- **Attribution:** every official-site link group now shows a notice that streams and music belong to their broadcasters and that the app is not affiliated with them (six languages).
+- **Removed the synthesised birdsong soundscape** (barely audible, low quality). Saved preferences that used it reset to "off". The recorded Forest soundscape remains.
 
 ## [1.3.2] — 2026-12-17
 ### Added
