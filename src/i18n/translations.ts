@@ -96,6 +96,11 @@ export interface TranslationDictionary {
     pink: string;
     drone: string;
   };
+  musicTitle: string;
+  musicHint: string;
+  musicImport: string;
+  musicRemove: string;
+  musicError: string;
   externalSitesLabel: string;
   radioAttribution: string;
 
@@ -302,6 +307,11 @@ export const TRANSLATIONS: Record<Locale, TranslationDictionary> = {
       pink: 'Ruído Rosa',
       drone: 'Pad Calmo',
     },
+    musicTitle: 'A minha música',
+    musicHint: 'Importe ficheiros de áudio seus. Ficam só neste dispositivo, tocam no foco e param nas pausas. Use apenas música que tenha direito de ouvir.',
+    musicImport: 'Importar música',
+    musicRemove: 'Remover',
+    musicError: 'Não foi possível guardar ou tocar esse ficheiro.',
     externalSitesLabel: 'Abrir no site oficial (grátis):',
     radioAttribution: 'Os streams e as músicas pertencem às respectivas emissoras. Este app não os hospeda nem é afiliado a elas.',
 
@@ -516,6 +526,11 @@ export const TRANSLATIONS: Record<Locale, TranslationDictionary> = {
       pink: 'Pink Noise',
       drone: 'Calm Pad',
     },
+    musicTitle: 'My music',
+    musicHint: 'Import your own audio files. They stay on this device, play during focus and pause on breaks. Only use music you have the right to listen to.',
+    musicImport: 'Import music',
+    musicRemove: 'Remove',
+    musicError: 'Could not save or play that file.',
     externalSitesLabel: 'Open on the official site (free):',
     radioAttribution: 'Streams and music belong to their respective broadcasters. This app does not host them and is not affiliated with them.',
 
@@ -730,6 +745,11 @@ export const TRANSLATIONS: Record<Locale, TranslationDictionary> = {
       pink: 'Bruit Rose',
       drone: 'Nappe Calme',
     },
+    musicTitle: 'Ma musique',
+    musicHint: 'Importez vos propres fichiers audio. Ils restent sur cet appareil, jouent pendant le focus et s’arrêtent aux pauses. N’utilisez que de la musique que vous avez le droit d’écouter.',
+    musicImport: 'Importer de la musique',
+    musicRemove: 'Supprimer',
+    musicError: 'Impossible d’enregistrer ou de lire ce fichier.',
     externalSitesLabel: 'Ouvrir sur le site officiel (gratuit) :',
     radioAttribution: 'Les flux et la musique appartiennent à leurs diffuseurs respectifs. Cette application ne les héberge pas et n\'y est pas affiliée.',
 
@@ -944,6 +964,11 @@ export const TRANSLATIONS: Record<Locale, TranslationDictionary> = {
       pink: 'Ruido Rosa',
       drone: 'Pad Calmado',
     },
+    musicTitle: 'Mi música',
+    musicHint: 'Importa tus propios archivos de audio. Se quedan en este dispositivo, suenan durante el foco y se pausan en los descansos. Usa solo música que tengas derecho a escuchar.',
+    musicImport: 'Importar música',
+    musicRemove: 'Eliminar',
+    musicError: 'No se pudo guardar o reproducir ese archivo.',
     externalSitesLabel: 'Abrir en el sitio oficial (gratis):',
     radioAttribution: 'Los streams y la música pertenecen a sus respectivas emisoras. Esta app no los aloja ni está afiliada a ellas.',
 
@@ -1158,6 +1183,11 @@ export const TRANSLATIONS: Record<Locale, TranslationDictionary> = {
       pink: 'Rosa Rauschen',
       drone: 'Ruhiger Pad',
     },
+    musicTitle: 'Meine Musik',
+    musicHint: 'Importiere eigene Audiodateien. Sie bleiben auf diesem Gerät, laufen während der Fokuszeit und pausieren in den Pausen. Verwende nur Musik, die du hören darfst.',
+    musicImport: 'Musik importieren',
+    musicRemove: 'Entfernen',
+    musicError: 'Die Datei konnte nicht gespeichert oder abgespielt werden.',
     externalSitesLabel: 'Auf der offiziellen Seite öffnen (kostenlos):',
     radioAttribution: 'Streams und Musik gehören den jeweiligen Sendern. Diese App hostet sie nicht und ist nicht mit ihnen verbunden.',
 
@@ -1372,6 +1402,11 @@ export const TRANSLATIONS: Record<Locale, TranslationDictionary> = {
       pink: 'Rosa Kaméidi',
       drone: 'Rouege Pad',
     },
+    musicTitle: 'Meng Musek',
+    musicHint: 'Importéiert Är eege Audiofichieren. Si bleiwen op dësem Apparat, lafe beim Fokus an halen an de Pausen un. Benotzt nëmme Musek, déi Dir däerft lauschteren.',
+    musicImport: 'Musek importéieren',
+    musicRemove: 'Ewechhuelen',
+    musicError: 'De Fichier konnt net gespäichert oder ofgespillt ginn.',
     externalSitesLabel: 'Op der offizieller Säit opmaachen (gratis):',
     radioAttribution: 'D\'Streams an d\'Musek gehéieren de jeweilege Sender. Dës App hëscht se net a ass net mat hinnen verbonnen.',
 

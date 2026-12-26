@@ -17,6 +17,7 @@ import type {
 } from '../domain/types';
 import { useI18n } from '../i18n/I18nContext';
 import { ambientAudio, type SoundscapeDynamics } from '../services/ambientAudio';
+import { musicPlayer } from '../services/musicPlayer';
 import { soundEngine } from '../services/soundEngine';
 import { loadPreferences, savePreferences } from '../services/storage';
 
@@ -112,7 +113,28 @@ export function usePomodoro({
   ]);
 
   useEffect(() => {
+    void musicPlayer.load();
+  }, []);
+
+  // Imported music plays during focus only, softer in the last 2 minutes and Flow.
+  const isMusicPhase =
+    (state.phase === 'FOCUSING' || state.phase === 'FLOW_OVERTIME') &&
+    !state.isPaused;
+  const isMusicSoft =
+    state.phase === 'FLOW_OVERTIME' ||
+    (state.phase === 'FOCUSING' && getFocusRemainingSeconds(state) <= 120);
+
+  useEffect(() => {
+    if (!isMusicPhase || !prefs.musicEnabled) {
+      musicPlayer.pause();
+      return;
+    }
+    musicPlayer.play(prefs.musicVolume * (isMusicSoft ? 0.6 : 1));
+  }, [isMusicPhase, isMusicSoft, prefs.musicEnabled, prefs.musicVolume]);
+
+  useEffect(() => {
     return () => {
+      musicPlayer.pause();
       ambientAudio.stop();
     };
   }, []);
@@ -164,6 +186,9 @@ export function usePomodoro({
       if (prefs.soundEnabled) {
         soundEngine.playStartCue();
       }
+      if (prefs.musicEnabled) {
+        musicPlayer.play(prefs.musicVolume);
+      }
       setPrefs((prev) => ({ ...prev, lastContext: contextToUse }));
       const resolvedCustom =
         options?.customMinutesOverride ??
@@ -182,6 +207,8 @@ export function usePomodoro({
       prefs.soundEnabled,
       prefs.useCustomForStandard,
       prefs.customFocusMinutes,
+      prefs.musicEnabled,
+      prefs.musicVolume,
     ],
   );
 
@@ -239,6 +266,14 @@ export function usePomodoro({
     setPrefs((prev) => ({ ...prev, soundscapeVolume }));
   }, []);
 
+  const setMusicEnabled = useCallback((musicEnabled: boolean) => {
+    setPrefs((prev) => ({ ...prev, musicEnabled }));
+  }, []);
+
+  const setMusicVolume = useCallback((musicVolume: number) => {
+    setPrefs((prev) => ({ ...prev, musicVolume }));
+  }, []);
+
   const setLayoutMode = useCallback((layoutMode: LayoutMode) => {
     setPrefs((prev) => ({ ...prev, layoutMode }));
   }, []);
@@ -257,6 +292,8 @@ export function usePomodoro({
     setCustomFocusMinutes,
     setSoundscape,
     setSoundscapeVolume,
+    setMusicEnabled,
+    setMusicVolume,
     setLayoutMode,
   };
 }

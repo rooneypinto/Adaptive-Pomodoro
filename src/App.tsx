@@ -462,6 +462,8 @@ export function App() {
     toggleSound,
     setCustomFocusMinutes,
     setSoundscape,
+    setMusicEnabled,
+    setMusicVolume,
     setSoundscapeVolume,
     setLayoutMode,
   } = usePomodoro({
@@ -556,7 +558,7 @@ export function App() {
     (state.phase === 'FOCUSING' || state.phase === 'FLOW_OVERTIME');
 
   const isAudioPlaying =
-    prefs.soundscape !== 'off';
+    prefs.soundscape !== 'off' || prefs.musicEnabled;
 
   const dockTabs: { id: AppTab; label: string; icon: typeof Flame; dot?: boolean }[] = [
     { id: 'focus', label: t.focusAbbr, icon: Flame },
@@ -889,6 +891,10 @@ export function App() {
                 soundscapeVolume={prefs.soundscapeVolume}
                 onSelectSoundscape={setSoundscape}
                 onChangeSoundscapeVolume={setSoundscapeVolume}
+                musicEnabled={prefs.musicEnabled}
+                musicVolume={prefs.musicVolume}
+                onToggleMusic={setMusicEnabled}
+                onChangeMusicVolume={setMusicVolume}
               />
             )}
 
