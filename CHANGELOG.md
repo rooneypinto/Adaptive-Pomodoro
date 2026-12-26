@@ -2,7 +2,7 @@
 
 All notable changes to **Adaptive Pomodoro** are documented in this file.
 
-## [Unreleased]
+## [1.4.1] - 2026-12-27
 
 ### Fixed
 - Spotify keeps playing when you leave the Audio tab; starting a built-in sound closes it.
