@@ -4,6 +4,9 @@ import react from '@vitejs/plugin-react';
 import tailwindcss from '@tailwindcss/vite';
 import { VitePWA } from 'vite-plugin-pwa';
 
+// GitHub Pages serves the overview page as index.html and the app as app.html (see pages.yml).
+const forPages = process.env.PAGES_BUILD === '1';
+
 export default defineConfig({
   base: './',
   plugins: [
@@ -14,6 +17,7 @@ export default defineConfig({
       includeAssets: ['favicon.svg', 'icons/icon.svg', 'icons/icon-192.png', 'icons/icon-512.png'],
       manifest: {
         id: './',
+        start_url: forPages ? './app.html' : './',
         name: 'Adaptive Pomodoro — Calm Focus Companion',
         short_name: 'Adaptive Pomodoro',
         description:
@@ -46,6 +50,17 @@ export default defineConfig({
       },
       workbox: {
         globPatterns: ['**/*.{js,css,html,svg,png,ico,ogg}'],
+        // Without this the offline cache answers app.html with the overview page.
+        ...(forPages && {
+          navigateFallback: 'app.html',
+          navigateFallbackDenylist: [/\/$/, /\/about\.html/],
+          manifestTransforms: [
+            async (entries) => ({
+              manifest: entries.map((e) => (e.url === 'index.html' ? { ...e, url: 'app.html' } : e)),
+              warnings: [],
+            }),
+          ],
+        }),
       },
     }),
   ],

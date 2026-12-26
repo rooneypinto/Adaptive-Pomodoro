@@ -36,6 +36,8 @@ jobs:
 
       - name: Build production web & overview pages
         run: npm run build
+        env:
+          PAGES_BUILD: "1"
 
       - name: Prepare GitHub Pages site (Overview landing + live Web App)
         run: |
