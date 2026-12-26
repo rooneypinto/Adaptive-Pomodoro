@@ -1,10 +1,11 @@
 import { AudioLines, ExternalLink, Music2, Radio } from 'lucide-react';
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import type { SoundscapeMode } from '../domain/types';
 import { useI18n } from '../i18n/I18nContext';
 import { SOUNDSCAPE_ORDER } from '../services/ambientAudio';
 import { EXTERNAL_RADIO_LINKS } from '../services/radioLinks';
 import { MusicPanel } from './MusicPanel';
+import { SourceBadge } from './SourceBadge';
 import { SpotifyEmbedPanel } from './SpotifyEmbedPanel';
 
 interface AudioPanelProps {
@@ -31,6 +32,19 @@ export function AudioPanel({
   const { t } = useI18n();
   const [spotifyOpen, setSpotifyOpen] = useState(false);
 
+  // One audio source at a time: starting a built-in sound closes Spotify.
+  useEffect(() => {
+    if (soundscape !== 'off' || musicEnabled) setSpotifyOpen(false);
+  }, [soundscape, musicEnabled]);
+
+  const toggleSpotify = () => {
+    if (!spotifyOpen) {
+      onSelectSoundscape('off');
+      onToggleMusic(false);
+    }
+    setSpotifyOpen(!spotifyOpen);
+  };
+
   return (
     <section className="w-full space-y-4 text-left py-1">
       {/* Offline Reactive Nature & Ambient Audio */}
@@ -39,6 +53,7 @@ export function AudioPanel({
           <span className="inline-flex items-center gap-1.5 text-xs font-medium text-sky-200">
             <AudioLines className="w-4 h-4 text-sky-300" />
             {t.reactiveAudioLabel}
+            <SourceBadge />
           </span>
           {soundscape !== 'off' && (
             <span className="inline-flex items-center gap-1.5 text-[10px] text-slate-400">
@@ -94,6 +109,7 @@ export function AudioPanel({
           <span className="inline-flex items-center gap-1.5 text-xs font-medium text-teal-200">
             <Radio className="w-4 h-4 text-teal-300" />
             {t.freeRadioLabel}
+            <SourceBadge online />
           </span>
         </div>
 
@@ -118,7 +134,7 @@ export function AudioPanel({
           <button
             type="button"
             data-testid="toggle-spotify-btn"
-            onClick={() => setSpotifyOpen((v) => !v)}
+            onClick={toggleSpotify}
             className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-emerald-400/15 hover:bg-emerald-400/25 border border-emerald-400/35 text-emerald-200 font-medium cursor-pointer"
           >
             <Music2 className="w-3 h-3" />

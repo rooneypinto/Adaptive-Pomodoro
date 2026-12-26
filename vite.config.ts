@@ -49,7 +49,7 @@ export default defineConfig({
         ],
       },
       workbox: {
-        globPatterns: ['**/*.{js,css,html,svg,png,ico,ogg}'],
+        globPatterns: ['**/*.{js,css,html,svg,png,ico,ogg}', '**/*-latin-*.woff2'],
         // Without this the offline cache answers app.html with the overview page.
         ...(forPages && {
           navigateFallback: 'app.html',

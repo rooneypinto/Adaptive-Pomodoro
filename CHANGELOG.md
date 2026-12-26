@@ -4,6 +4,14 @@ All notable changes to **Adaptive Pomodoro** are documented in this file.
 
 ## [Unreleased]
 
+### Fixed
+- Spotify keeps playing when you leave the Audio tab; starting a built-in sound closes it.
+
+### Changed
+- Sound sources are labelled "Offline" or "Needs internet".
+- Inter and JetBrains Mono are now bundled with the app and page (no Google Fonts requests).
+
+
 ## [1.4.0] - 2026-12-26
 ### Added
 - **My playlist:** import your own audio files. They stay on the device, play during focus, pause on breaks, soften near the end of a session and layer with the nature sounds.

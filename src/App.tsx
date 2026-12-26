@@ -157,6 +157,9 @@ function resolveDesktopOs(os?: string): PlatformOS {
 export function App() {
   const { t, locale, setLocale } = useI18n();
   const [activeTab, setActiveTab] = useState<AppTab>('focus');
+  // Once opened, the audio tab stays mounted so Spotify keeps playing.
+  const [audioOpened, setAudioOpened] = useState(false);
+  if (activeTab === 'audio' && !audioOpened) setAudioOpened(true);
   const [parkingModalOpen, setParkingModalOpen] = useState(false);
   const [parkingFocusTrigger, setParkingFocusTrigger] = useState(0);
   const [installModalOpen, setInstallModalOpen] = useState(false);
@@ -922,7 +925,8 @@ export function App() {
               </>
             )}
 
-            {activeTab === 'audio' && (
+            {audioOpened && (
+              <div hidden={activeTab !== 'audio'}>
               <AudioPanel
                 soundscape={prefs.soundscape}
                 soundscapeVolume={prefs.soundscapeVolume}
@@ -933,6 +937,7 @@ export function App() {
                 onToggleMusic={setMusicEnabled}
                 onChangeMusicVolume={setMusicVolume}
               />
+              </div>
             )}
 
             {activeTab === 'insights' && (
