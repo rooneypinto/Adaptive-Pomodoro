@@ -7,7 +7,7 @@
 - [x] Micro-Pomodoro (`10m / 3m`) for low-energy days + custom standard cycles
 - [x] Silent Overtime (`FLOW_OVERTIME` `+00:01...`) & `5:1` proportional breaks
 - [x] 12 evidence-based ergonomic micro-break exercises with category filters & smart rotation
-- [x] Offline Web Audio synthesis: 3 rain textures, brown/pink noise, calm pad
+- [x] Offline Web Audio synthesis: 3 rain textures, brown noise, ocean waves
 - [x] Focus radio via official-site links (Jango, FluxFM, SomaFM, Radio Paradise, France Musique, Classicals.de) & official Spotify embed
 - [x] "My music": import your own audio files (stored on the device; plays during focus, pauses on breaks, layers with nature sounds)
 - [x] Thought Parking Lot (`Cmd/Ctrl + K`), Daily Cognitive Battery, & 4×4 Cognitive Heatmap

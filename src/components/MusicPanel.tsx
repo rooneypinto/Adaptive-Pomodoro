@@ -29,16 +29,19 @@ export function MusicPanel({ enabled, volume, onToggle, onChangeVolume }: MusicP
           {t.musicTitle}
         </label>
         {enabled && (
-          <input
-            type="range"
-            aria-label={t.musicTitle}
-            min={0.05}
-            max={1}
-            step={0.05}
-            value={volume}
-            onChange={(e) => onChangeVolume(parseFloat(e.target.value))}
-            className="w-20 accent-violet-400 cursor-pointer"
-          />
+          <span className="inline-flex items-center gap-1.5 text-[10px] text-slate-400">
+            {t.volumeLabel} {Math.round(volume * 100)}%
+            <input
+              type="range"
+              aria-label={t.musicTitle}
+              min={0.05}
+              max={1}
+              step={0.05}
+              value={volume}
+              onChange={(e) => onChangeVolume(parseFloat(e.target.value))}
+              className="w-20 accent-violet-400 cursor-pointer"
+            />
+          </span>
         )}
       </div>
 

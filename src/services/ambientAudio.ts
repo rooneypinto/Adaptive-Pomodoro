@@ -13,14 +13,13 @@ export const SOUNDSCAPE_ORDER: SoundscapeMode[] = [
   'rain_heavy',
   'rain_storm',
   'brown',
-  'pink',
-  'drone',
+  'ocean',
 ];
 
 /**
  * Pure Web Audio API reactive generative soundscape engine.
  * Synthesizes 3 rain textures (light, heavy, rain & distant thunder),
- * brown/pink noise, and a calm harmonic pad — 100% offline.
+ * brown noise and ocean waves — 100% offline.
  * Subtly modulates filter warmth during the final 2 minutes of focus and Flow Overtime.
  */
 class AmbientAudioEngine {
@@ -105,16 +104,14 @@ class AmbientAudioEngine {
         return dynamics === 'closing' ? 1900 : dynamics === 'flow' ? 1050 : 1450;
       case 'brown':
         return dynamics === 'closing' ? 820 : dynamics === 'flow' ? 420 : 560;
-      case 'pink':
-        return dynamics === 'closing' ? 1350 : dynamics === 'flow' ? 720 : 950;
-      case 'drone':
+      case 'ocean':
       default:
-        return dynamics === 'closing' ? 680 : dynamics === 'flow' ? 380 : 480;
+        return dynamics === 'closing' ? 1800 : dynamics === 'flow' ? 900 : 1300;
     }
   }
 
   private getBaseScale(mode: SoundscapeMode): number {
-    if (mode === 'drone') return 0.12;
+    if (mode === 'ocean') return 0.34;
     if (mode === 'forest') return 0.7;
     if (mode === 'rain_light') return 0.24;
     if (mode === 'rain_heavy' || mode === 'rain_storm') return 0.3;
@@ -165,15 +162,16 @@ class AmbientAudioEngine {
 
       const lowpass = ctx.createBiquadFilter();
       lowpass.type = 'lowpass';
-      lowpass.frequency.setValueAtTime(110 + Math.random() * 55, ctx.currentTime);
+      lowpass.frequency.setValueAtTime(450 + Math.random() * 250, ctx.currentTime);
+      lowpass.frequency.exponentialRampToValueAtTime(100, ctx.currentTime + 4);
 
       const env = ctx.createGain();
       const now = ctx.currentTime;
-      const attack = 1.4 + Math.random() * 0.8;
+      const attack = 0.15 + Math.random() * 0.35;
       const decay = 3.8 + Math.random() * 1.8;
 
       env.gain.setValueAtTime(0.0001, now);
-      env.gain.exponentialRampToValueAtTime(0.22, now + attack);
+      env.gain.exponentialRampToValueAtTime(1.6, now + attack);
       env.gain.exponentialRampToValueAtTime(0.0001, now + attack + decay);
 
       src.connect(lowpass);
@@ -183,12 +181,12 @@ class AmbientAudioEngine {
       src.start(now);
       src.stop(now + attack + decay + 0.2);
 
-      const nextMs = 14_000 + Math.random() * 12_000;
+      const nextMs = 9_000 + Math.random() * 9_000;
       const timerId = window.setTimeout(triggerRumble, nextMs);
       this.activeTimers.push(timerId);
     };
 
-    const first = window.setTimeout(triggerRumble, 4500);
+    const first = window.setTimeout(triggerRumble, 2000);
     this.activeTimers.push(first);
   }
 
@@ -312,7 +310,7 @@ class AmbientAudioEngine {
       if (mode === 'rain_storm') {
         this.scheduleDistantThunder(ctx, masterGain, brownBuf);
       }
-    } else if (mode === 'brown' || mode === 'pink') {
+    } else if (mode === 'brown') {
       const source = ctx.createBufferSource();
       source.buffer = this.createNoiseBuffer(ctx, mode);
       source.loop = true;
@@ -321,16 +319,25 @@ class AmbientAudioEngine {
       nodes.push(source);
       this.currentMode = mode;
       this.isPlaying = true;
-    } else if (mode === 'drone') {
-      const freqs = [130.81, 196.0, 261.63];
-      for (const f of freqs) {
-        const osc = ctx.createOscillator();
-        osc.type = 'sine';
-        osc.frequency.setValueAtTime(f, ctx.currentTime);
-        osc.detune.setValueAtTime((Math.random() - 0.5) * 6, ctx.currentTime);
-        osc.connect(filter);
-        osc.start();
-        nodes.push(osc);
+    } else if (mode === 'ocean') {
+      // Deep swell and lighter foam, each rising and falling every 9 to 13 seconds.
+      for (const [color, level, period] of [['brown', 0.6, 11], ['pink', 0.3, 9]] as const) {
+        const source = ctx.createBufferSource();
+        source.buffer = this.createNoiseBuffer(ctx, color);
+        source.loop = true;
+        const swell = ctx.createGain();
+        swell.gain.setValueAtTime(level, ctx.currentTime);
+        const lfo = ctx.createOscillator();
+        lfo.frequency.setValueAtTime(1 / period, ctx.currentTime);
+        const depth = ctx.createGain();
+        depth.gain.setValueAtTime(level * 0.8, ctx.currentTime);
+        lfo.connect(depth);
+        depth.connect(swell.gain);
+        source.connect(swell);
+        swell.connect(filter);
+        source.start();
+        lfo.start();
+        nodes.push(source, lfo, depth, swell);
       }
       this.currentMode = mode;
       this.isPlaying = true;

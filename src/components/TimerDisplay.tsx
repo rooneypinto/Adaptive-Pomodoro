@@ -442,16 +442,19 @@ export function TimerDisplay({
                         ? t.soundscapeStatusClosing
                         : t.soundscapeStatusActive}
                   </span>
-                  <input
-                    type="range"
-                    aria-label={t.reactiveAudioLabel}
-                    min={0.05}
-                    max={0.85}
-                    step={0.05}
-                    value={soundscapeVolume}
-                    onChange={(e) => onChangeVolume(parseFloat(e.target.value))}
-                    className="w-16 accent-sky-400 cursor-pointer"
-                  />
+                  <span className="inline-flex items-center gap-1.5 text-[10px] text-slate-400">
+                    {t.volumeLabel} {Math.round(soundscapeVolume * 100)}%
+                    <input
+                      type="range"
+                      aria-label={t.reactiveAudioLabel}
+                      min={0.05}
+                      max={0.85}
+                      step={0.05}
+                      value={soundscapeVolume}
+                      onChange={(e) => onChangeVolume(parseFloat(e.target.value))}
+                      className="w-16 accent-sky-400 cursor-pointer"
+                    />
+                  </span>
                 </>
               )}
             </div>
