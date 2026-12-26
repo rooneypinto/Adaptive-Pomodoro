@@ -2,6 +2,7 @@ import { Music, Trash2 } from 'lucide-react';
 import { useSyncExternalStore } from 'react';
 import { useI18n } from '../i18n/I18nContext';
 import { musicPlayer } from '../services/musicPlayer';
+import { SourceBadge } from './SourceBadge';
 
 interface MusicPanelProps {
   enabled: boolean;
@@ -29,6 +30,7 @@ export function MusicPanel({ enabled, volume, compact, onToggle, onChangeVolume 
           />
           <Music className="w-4 h-4" />
           {t.musicTitle}
+          <SourceBadge />
         </label>
         {enabled && (
           <span className="inline-flex items-center gap-1.5 text-[10px] text-slate-400">
