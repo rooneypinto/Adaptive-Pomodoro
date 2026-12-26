@@ -11,16 +11,17 @@ import type {
   ContextTag,
   EnergyLevel,
   LayoutMode,
-  RadioStationId,
   Session,
   SoundscapeMode,
   UserPreferences,
 } from '../domain/types';
 import { useI18n } from '../i18n/I18nContext';
 import { ambientAudio, type SoundscapeDynamics } from '../services/ambientAudio';
-import { radioPlayer, type RadioPlaybackState } from '../services/radioPlayer';
+import { musicPlayer } from '../services/musicPlayer';
+import { showNotification } from '../services/notifications';
 import { soundEngine } from '../services/soundEngine';
 import { loadPreferences, savePreferences } from '../services/storage';
+import { useWakeLock } from './useWakeLock';
 
 interface UsePomodoroOptions {
   onSessionCompleted: (session: Session) => void;
@@ -33,7 +34,6 @@ export function usePomodoro({
 }: UsePomodoroOptions) {
   const { t } = useI18n();
   const [prefs, setPrefs] = useState<UserPreferences>(() => loadPreferences());
-  const [radioStatus, setRadioStatus] = useState<RadioPlaybackState>('idle');
   const [state, dispatch] = useReducer(
     timerReducer,
     prefs.lastContext,
@@ -72,8 +72,11 @@ export function usePomodoro({
       if (prefs.soundEnabled) {
         soundEngine.playFlowCue();
       }
+      if (prefs.notifyEnabled) {
+        void showNotification(t.notifyFocusTitle, t.notifyFocusBody);
+      }
     }
-  }, [state.flowCueVersion, prefs.soundEnabled]);
+  }, [state.flowCueVersion, prefs.soundEnabled, prefs.notifyEnabled, t]);
 
   // Gentle cue when break completes naturally
   useEffect(() => {
@@ -82,8 +85,17 @@ export function usePomodoro({
       if (prefs.soundEnabled) {
         soundEngine.playBreakCompleteCue();
       }
+      if (prefs.notifyEnabled) {
+        void showNotification(t.notifyBreakTitle, t.notifyBreakBody);
+      }
     }
-  }, [state.breakCompleteCueVersion, prefs.soundEnabled]);
+  }, [state.breakCompleteCueVersion, prefs.soundEnabled, prefs.notifyEnabled, t]);
+
+  useWakeLock(
+    prefs.keepAwake &&
+      !state.isPaused &&
+      (state.phase === 'FOCUSING' || state.phase === 'FLOW_OVERTIME'),
+  );
 
   // Reactive generative soundscape synced to focus phase and last 2 minutes
   useEffect(() => {
@@ -114,29 +126,30 @@ export function usePomodoro({
     prefs.soundscapeVolume,
   ]);
 
-  // Subscribe to free radio playback status
   useEffect(() => {
-    return radioPlayer.subscribe(setRadioStatus);
+    void musicPlayer.load();
   }, []);
 
-  // Sync free focus radio stream to active focus phase
-  useEffect(() => {
-    const isFocusActive =
-      (state.phase === 'FOCUSING' || state.phase === 'FLOW_OVERTIME') &&
-      !state.isPaused;
+  // Imported music plays during focus only, softer in the last 2 minutes and Flow.
+  const isMusicPhase =
+    (state.phase === 'FOCUSING' || state.phase === 'FLOW_OVERTIME') &&
+    !state.isPaused;
+  const isMusicSoft =
+    state.phase === 'FLOW_OVERTIME' ||
+    (state.phase === 'FOCUSING' && getFocusRemainingSeconds(state) <= 120);
 
-    if (!isFocusActive || prefs.radioStation === 'off') {
-      radioPlayer.stop();
+  useEffect(() => {
+    if (!isMusicPhase || !prefs.musicEnabled) {
+      musicPlayer.pause();
       return;
     }
-
-    radioPlayer.play(prefs.radioStation, prefs.radioVolume);
-  }, [state.phase, state.isPaused, prefs.radioStation, prefs.radioVolume]);
+    musicPlayer.play(prefs.musicVolume * (isMusicSoft ? 0.6 : 1));
+  }, [isMusicPhase, isMusicSoft, prefs.musicEnabled, prefs.musicVolume]);
 
   useEffect(() => {
     return () => {
+      musicPlayer.pause();
       ambientAudio.stop();
-      radioPlayer.stop();
     };
   }, []);
 
@@ -187,8 +200,8 @@ export function usePomodoro({
       if (prefs.soundEnabled) {
         soundEngine.playStartCue();
       }
-      if (prefs.radioStation !== 'off') {
-        radioPlayer.play(prefs.radioStation, prefs.radioVolume);
+      if (prefs.musicEnabled) {
+        musicPlayer.play(prefs.musicVolume);
       }
       setPrefs((prev) => ({ ...prev, lastContext: contextToUse }));
       const resolvedCustom =
@@ -208,8 +221,8 @@ export function usePomodoro({
       prefs.soundEnabled,
       prefs.useCustomForStandard,
       prefs.customFocusMinutes,
-      prefs.radioStation,
-      prefs.radioVolume,
+      prefs.musicEnabled,
+      prefs.musicVolume,
     ],
   );
 
@@ -251,6 +264,14 @@ export function usePomodoro({
     setPrefs((prev) => ({ ...prev, soundEnabled: !prev.soundEnabled }));
   }, []);
 
+  const setNotifyEnabled = useCallback((notifyEnabled: boolean) => {
+    setPrefs((prev) => ({ ...prev, notifyEnabled }));
+  }, []);
+
+  const toggleKeepAwake = useCallback(() => {
+    setPrefs((prev) => ({ ...prev, keepAwake: !prev.keepAwake }));
+  }, []);
+
   const setCustomFocusMinutes = useCallback((minutes: number) => {
     setPrefs((prev) => ({
       ...prev,
@@ -260,32 +281,20 @@ export function usePomodoro({
   }, []);
 
   const setSoundscape = useCallback((soundscape: SoundscapeMode) => {
-    setPrefs((prev) => ({ ...prev, soundscape }));
+    // Only one sound source at a time.
+    setPrefs((prev) => ({ ...prev, soundscape, musicEnabled: soundscape === 'off' && prev.musicEnabled }));
   }, []);
 
   const setSoundscapeVolume = useCallback((soundscapeVolume: number) => {
     setPrefs((prev) => ({ ...prev, soundscapeVolume }));
   }, []);
 
-  const setRadioStation = useCallback(
-    (radioStation: RadioStationId) => {
-      setPrefs((prev) => ({ ...prev, radioStation }));
-      // Trigger playback directly in the click handler to satisfy browser autoplay rules
-      const isFocusActive =
-        (state.phase === 'FOCUSING' || state.phase === 'FLOW_OVERTIME') &&
-        !state.isPaused;
-      if (radioStation === 'off') {
-        radioPlayer.stop();
-      } else if (isFocusActive) {
-        radioPlayer.play(radioStation, prefs.radioVolume);
-      }
-    },
-    [state.phase, state.isPaused, prefs.radioVolume],
-  );
+  const setMusicEnabled = useCallback((musicEnabled: boolean) => {
+    setPrefs((prev) => ({ ...prev, musicEnabled, soundscape: musicEnabled ? 'off' : prev.soundscape }));
+  }, []);
 
-  const setRadioVolume = useCallback((radioVolume: number) => {
-    setPrefs((prev) => ({ ...prev, radioVolume }));
-    radioPlayer.setVolume(radioVolume);
+  const setMusicVolume = useCallback((musicVolume: number) => {
+    setPrefs((prev) => ({ ...prev, musicVolume }));
   }, []);
 
   const setLayoutMode = useCallback((layoutMode: LayoutMode) => {
@@ -295,7 +304,6 @@ export function usePomodoro({
   return {
     state,
     prefs,
-    radioStatus,
     selectContext,
     startSession,
     togglePause,
@@ -304,11 +312,13 @@ export function usePomodoro({
     finishBreak,
     cancelToIdle,
     toggleSound,
+    setNotifyEnabled,
+    toggleKeepAwake,
     setCustomFocusMinutes,
     setSoundscape,
     setSoundscapeVolume,
-    setRadioStation,
-    setRadioVolume,
+    setMusicEnabled,
+    setMusicVolume,
     setLayoutMode,
   };
 }

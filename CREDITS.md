@@ -3,7 +3,7 @@
 The **"Forest (recorded)"** soundscape layers genuine field recordings. Every bundled
 recording is **Public Domain or CC0 / CC-BY** (no NonCommercial, no ShareAlike), sourced from
 Wikimedia Commons and verified on each file's page. All other soundscapes (synthesized
-birdsong, rain, noise, pad) remain 100% original Web Audio synthesis with no bundled audio.
+rain, noise, pad) remain 100% original Web Audio synthesis with no bundled audio.
 
 | Bundled file | Source (Wikimedia Commons) | Author | License | SHA-256 |
 | :--- | :--- | :--- | :--- | :--- |

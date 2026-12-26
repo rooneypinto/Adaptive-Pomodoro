@@ -15,22 +15,11 @@ export type LayoutMode = 'calm' | 'jarvis' | 'zen';
 
 export type SoundscapeMode =
   | 'off'
-  | 'birds'
   | 'forest'
   | 'rain_light'
   | 'rain_heavy'
-  | 'rain_storm'
   | 'brown'
-  | 'pink'
-  | 'drone';
-
-export type RadioStationId =
-  | 'off'
-  | 'fluxfm_chillhop'
-  | 'france_classique'
-  | 'somafm_groovesalad'
-  | 'somafm_dronezone'
-  | 'radioparadise_mellow';
+  | 'ocean';
 
 export interface ParkedThought {
   id: string;
@@ -93,10 +82,12 @@ export interface UserPreferences {
   lastContext: ContextTag;
   layoutMode: LayoutMode;
   soundEnabled: boolean;
+  notifyEnabled: boolean;
+  keepAwake: boolean;
   soundscape: SoundscapeMode;
-  soundscapeVolume: number; // 0..1
-  radioStation: RadioStationId;
-  radioVolume: number; // 0..1
+  soundscapeVolume: number;
+  musicEnabled: boolean;
+  musicVolume: number; // 0..1 // 0..1
   customFocusMinutes: number; // used when user customizes Medium/High duration
   useCustomForStandard: boolean;
 }

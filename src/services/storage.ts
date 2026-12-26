@@ -10,10 +10,12 @@ export const DEFAULT_PREFERENCES: UserPreferences = {
   lastContext: 'code',
   layoutMode: 'calm',
   soundEnabled: true,
+  notifyEnabled: false,
+  keepAwake: false,
   soundscape: 'off',
   soundscapeVolume: 0.35,
-  radioStation: 'off',
-  radioVolume: 0.35,
+  musicEnabled: false,
+  musicVolume: 0.5,
   customFocusMinutes: 25,
   useCustomForStandard: false,
 };
@@ -123,11 +125,22 @@ export async function clearAllSessions(): Promise<void> {
   });
 }
 
+
 export function loadPreferences(): UserPreferences {
   try {
     const raw = localStorage.getItem(PREFS_KEY);
     if (!raw) return DEFAULT_PREFERENCES;
-    return { ...DEFAULT_PREFERENCES, ...(JSON.parse(raw) as Partial<UserPreferences>) };
+    const merged = { ...DEFAULT_PREFERENCES, ...(JSON.parse(raw) as Partial<UserPreferences>) };
+    // The synthesised birdsong was removed; saved choices fall back to "off".
+    if ((merged.soundscape as string) === 'birds') merged.soundscape = 'off';
+    // Pink noise was merged into brown; the calm pad became ocean waves.
+    const saved = merged.soundscape as string;
+    if (saved === 'pink') merged.soundscape = 'brown';
+    // Rain & Thunder became the single heavy rain.
+    if (saved === 'rain_storm') merged.soundscape = 'rain_heavy';
+    if (saved === 'drone') merged.soundscape = 'ocean';
+    if (merged.soundscape !== 'off') merged.musicEnabled = false;
+    return merged;
   } catch {
     return DEFAULT_PREFERENCES;
   }
