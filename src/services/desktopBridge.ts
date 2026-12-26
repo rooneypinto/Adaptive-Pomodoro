@@ -1,6 +1,7 @@
+import pkg from '../../package.json';
 export type PlatformOS = 'macos' | 'windows' | 'linux' | 'ios' | 'android' | 'unknown';
 
-export const APP_VERSION = '1.2.0';
+export const APP_VERSION: string = pkg.version;
 export const DEFAULT_PARKING_LOT_SHORTCUT = 'CommandOrControl+Shift+P';
 export const PARKING_LOT_SHORTCUT_PRESETS = [
   'CommandOrControl+Shift+P',

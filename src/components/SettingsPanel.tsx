@@ -1,3 +1,6 @@
+import { useState } from 'react';
+import { wakeLockSupported } from '../hooks/useWakeLock';
+import { notificationsSupported, requestNotificationPermission } from '../services/notifications';
 import {
   AlertTriangle,
   CheckCircle2,
@@ -47,7 +50,6 @@ interface SettingsPanelProps {
   moodTheme: MoodTheme;
   customFocusMinutes: number;
   soundEnabled: boolean;
-  canInstallPWA: boolean;
   desktopMode?: boolean;
   desktopVersion?: string;
   desktopOs?: PlatformOS;
@@ -61,7 +63,10 @@ interface SettingsPanelProps {
   onSelectMoodTheme: (mood: MoodTheme) => void;
   onSelectCustomMinutes: (mins: number) => void;
   onToggleSound: () => void;
-  onInstallPWA: () => void;
+  notifyEnabled: boolean;
+  onSetNotify: (enabled: boolean) => void;
+  keepAwake: boolean;
+  onToggleKeepAwake: () => void;
   onToggleGlobalShortcut?: (enabled: boolean) => void;
   onChangeGlobalShortcut?: (shortcut: string) => void;
   onCheckUpdate?: () => void;
@@ -79,7 +84,6 @@ export function SettingsPanel({
   moodTheme,
   customFocusMinutes,
   soundEnabled,
-  canInstallPWA,
   desktopMode = false,
   desktopVersion,
   desktopOs,
@@ -93,7 +97,10 @@ export function SettingsPanel({
   onSelectMoodTheme,
   onSelectCustomMinutes,
   onToggleSound,
-  onInstallPWA,
+  notifyEnabled,
+  onSetNotify,
+  keepAwake,
+  onToggleKeepAwake,
   onToggleGlobalShortcut,
   onChangeGlobalShortcut,
   onCheckUpdate,
@@ -101,6 +108,19 @@ export function SettingsPanel({
 }: SettingsPanelProps) {
   const { locale, t, setLocale } = useI18n();
   const displayVersion = desktopVersion || APP_VERSION;
+  const [notifyBlocked, setNotifyBlocked] = useState(false);
+  // On only while the system still allows it.
+  const notifyOn = notifyEnabled && notificationsSupported() && Notification.permission === 'granted';
+
+  const toggleNotify = async () => {
+    if (notifyOn) {
+      onSetNotify(false);
+      return;
+    }
+    const granted = await requestNotificationPermission();
+    setNotifyBlocked(!granted);
+    onSetNotify(granted);
+  };
   const currentShortcut = shortcutStatus?.shortcut || DEFAULT_PARKING_LOT_SHORTCUT;
   const shortcutEnabled = shortcutStatus?.enabled ?? true;
   const shortcutRegistered = shortcutStatus?.registered ?? true;
@@ -171,40 +191,34 @@ export function SettingsPanel({
             );
           })}
         </div>
+        <p className="text-[11px] text-slate-400 leading-snug">{t.layoutHints[layoutMode]}</p>
       </div>
 
       {/* Language Selector */}
-      <div className="rounded-2xl bg-slate-950/40 border border-slate-700/45 p-4 space-y-2.5">
+      <label className="rounded-2xl bg-slate-950/40 border border-slate-700/45 p-4 flex items-center justify-between gap-3">
         <span className="inline-flex items-center gap-1.5 text-xs font-medium text-slate-200">
-          <Globe className="w-3.5 h-3.5 text-sky-300" /> Language
+          <Globe className="w-3.5 h-3.5 text-sky-300" /> {t.languageLabel}
         </span>
-        <div className="grid grid-cols-3 gap-1.5">
-          {LOCALE_OPTIONS.map((opt) => {
-            const active = locale === opt.code;
-            return (
-              <button
-                key={opt.code}
-                type="button"
-                onClick={() => setLocale(opt.code as Locale)}
-                className={`py-2 px-2 rounded-xl text-xs font-medium transition-colors cursor-pointer border ${
-                  active
-                    ? 'bg-sky-400/20 border-sky-400/45 text-sky-100'
-                    : 'bg-slate-900/50 border-slate-800 text-slate-400 hover:text-slate-200'
-                }`}
-              >
-                {opt.short} · {opt.name}
-              </button>
-            );
-          })}
-        </div>
-      </div>
+        <select
+          data-testid="language-select"
+          value={locale}
+          onChange={(e) => setLocale(e.target.value as Locale)}
+          className="rounded-xl bg-slate-900 border border-slate-700/60 px-2.5 py-1.5 text-xs text-slate-200 cursor-pointer"
+        >
+          {LOCALE_OPTIONS.map((opt) => (
+            <option key={opt.code} value={opt.code}>
+              {opt.name}
+            </option>
+          ))}
+        </select>
+      </label>
 
       {/* Standard Cycle Duration & Sound Cues */}
       <div className="rounded-2xl bg-slate-950/40 border border-slate-700/45 p-4 space-y-3">
         <div className="flex items-center justify-between gap-2">
           <span className="inline-flex items-center gap-1.5 text-xs text-slate-200">
             <SlidersHorizontal className="w-3.5 h-3.5 text-sky-300" />
-            {t.cycleShort} (Medium / High)
+            {t.focusDurationLabel}
           </span>
           <div className="flex items-center gap-1">
             {CUSTOM_DURATION_CHOICES.map((mins) => {
@@ -229,10 +243,13 @@ export function SettingsPanel({
 
         <div className="pt-2.5 border-t border-slate-800 flex items-center justify-between">
           <span className="text-xs text-slate-300">
-            {soundEnabled ? t.muteCues : t.enableCues}
+            {t.soundCuesLabel}
           </span>
           <button
             type="button"
+            role="switch"
+            aria-checked={soundEnabled}
+            aria-label={t.soundCuesLabel}
             onClick={onToggleSound}
             className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-medium bg-slate-900/70 hover:bg-slate-800 border border-slate-700/60 text-slate-200 cursor-pointer"
           >
@@ -247,6 +264,39 @@ export function SettingsPanel({
             )}
           </button>
         </div>
+        {notificationsSupported() && (
+          <div className="flex items-center justify-between gap-3">
+            <span className="text-xs text-slate-300">{t.notifyLabel}</span>
+            <button
+              type="button"
+              role="switch"
+              data-testid="notify-switch"
+              aria-checked={notifyOn}
+              aria-label={t.notifyLabel}
+              onClick={() => void toggleNotify()}
+              className="shrink-0 inline-flex items-center px-3 py-1.5 rounded-xl text-xs font-medium bg-slate-900/70 hover:bg-slate-800 border border-slate-700/60 text-slate-200 cursor-pointer"
+            >
+              {notifyOn ? 'On' : 'Off'}
+            </button>
+          </div>
+        )}
+        {notifyBlocked && <p className="text-[11px] text-amber-300">{t.notifyBlocked}</p>}
+        {wakeLockSupported() && (
+          <div className="flex items-center justify-between gap-3">
+            <span className="text-xs text-slate-300">{t.keepAwakeLabel}</span>
+            <button
+              type="button"
+              role="switch"
+              data-testid="awake-switch"
+              aria-checked={keepAwake}
+              aria-label={t.keepAwakeLabel}
+              onClick={onToggleKeepAwake}
+              className="shrink-0 inline-flex items-center px-3 py-1.5 rounded-xl text-xs font-medium bg-slate-900/70 hover:bg-slate-800 border border-slate-700/60 text-slate-200 cursor-pointer"
+            >
+              {keepAwake ? 'On' : 'Off'}
+            </button>
+          </div>
+        )}
       </div>
 
       {/* Desktop App & Updates (Tauri Desktop Only) */}
@@ -452,15 +502,7 @@ export function SettingsPanel({
 
       {/* Install & About */}
       <div className="flex flex-wrap items-center justify-between gap-2 px-1 text-xs">
-        {canInstallPWA ? (
-          <button
-            type="button"
-            onClick={onInstallPWA}
-            className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl font-medium bg-teal-400/20 hover:bg-teal-400/30 border border-teal-400/45 text-teal-100 cursor-pointer"
-          >
-            <Download className="w-3.5 h-3.5" /> {t.installApp}
-          </button>
-        ) : desktopMode ? (
+        {desktopMode ? (
           <a
             href={RELEASES_URL}
             target="_blank"
@@ -471,7 +513,7 @@ export function SettingsPanel({
           </a>
         ) : (
           <a
-            href="/about.html"
+            href="./about.html"
             className="inline-flex items-center gap-1 text-sky-300 hover:text-sky-200 hover:underline"
           >
             Overview &amp; Install <ExternalLink className="w-3 h-3" />

@@ -13,6 +13,7 @@ import {
 } from 'lucide-react';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { AudioPanel } from './components/AudioPanel';
+import { MusicPanel } from './components/MusicPanel';
 import { BreakView } from './components/BreakView';
 import { DynamicBackground } from './components/DynamicBackground';
 import { EnergyCheckIn } from './components/EnergyCheckIn';
@@ -36,6 +37,7 @@ import { useMiniTimerPiP } from './hooks/useMiniTimerPiP';
 import { useParkingLot } from './hooks/useParkingLot';
 import { usePomodoro } from './hooks/usePomodoro';
 import { useSessionHistory } from './hooks/useSessionHistory';
+import { useWebUpdate } from './hooks/useWebUpdate';
 import { useI18n } from './i18n/I18nContext';
 import { LOCALE_OPTIONS } from './i18n/translations';
 import {
@@ -172,6 +174,7 @@ export function App() {
     };
   });
   const [shortcutBusy, setShortcutBusy] = useState(false);
+  const webUpdateReady = useWebUpdate();
   const [updateInfo, setUpdateInfo] = useState<AppUpdateInfo | null>(null);
   const [updateBusy, setUpdateBusy] = useState(false);
   const [updateBannerDismissed, setUpdateBannerDismissed] = useState(false);
@@ -452,7 +455,6 @@ export function App() {
   const {
     state,
     prefs,
-    radioStatus,
     selectContext,
     startSession,
     togglePause,
@@ -461,11 +463,13 @@ export function App() {
     finishBreak,
     cancelToIdle,
     toggleSound,
+    setNotifyEnabled,
+    toggleKeepAwake,
     setCustomFocusMinutes,
     setSoundscape,
+    setMusicEnabled,
+    setMusicVolume,
     setSoundscapeVolume,
-    setRadioStation,
-    setRadioVolume,
     setLayoutMode,
   } = usePomodoro({
     onSessionCompleted: (session) => {
@@ -559,19 +563,29 @@ export function App() {
     (state.phase === 'FOCUSING' || state.phase === 'FLOW_OVERTIME');
 
   const isAudioPlaying =
-    prefs.soundscape !== 'off' || prefs.radioStation !== 'off';
+    prefs.soundscape !== 'off' || prefs.musicEnabled;
 
   const dockTabs: { id: AppTab; label: string; icon: typeof Flame; dot?: boolean }[] = [
     { id: 'focus', label: t.focusAbbr, icon: Flame },
     { id: 'audio', label: 'Audio', icon: AudioLines, dot: isAudioPlaying },
     { id: 'insights', label: t.insightsBtn, icon: BarChart3 },
-    { id: 'settings', label: t.layoutLabel, icon: Sliders },
+    { id: 'settings', label: t.settingsLabel, icon: Sliders },
   ];
 
   const shortcutHint =
     desktopMode && shortcutStatus.enabled
       ? formatShortcutForDisplay(shortcutStatus.shortcut, desktopOs)
       : undefined;
+
+  const quickPlaylist = (
+    <MusicPanel
+      compact
+      enabled={prefs.musicEnabled}
+      volume={prefs.musicVolume}
+      onToggle={setMusicEnabled}
+      onChangeVolume={setMusicVolume}
+    />
+  );
 
   return (
     <div
@@ -781,6 +795,23 @@ export function App() {
           </div>
         </header>
 
+        {!desktopMode && webUpdateReady && (
+          <div
+            role="status"
+            data-testid="web-update-banner"
+            className="mx-5 mb-2 px-3 py-2 rounded-xl bg-teal-500/15 border border-teal-400/40 flex items-center justify-between gap-2 text-xs text-teal-100"
+          >
+            <span>{t.updateAvailableLabel}</span>
+            <button
+              type="button"
+              onClick={() => window.location.reload()}
+              className="px-2.5 py-1 rounded-lg bg-teal-400/25 font-medium cursor-pointer"
+            >
+              {t.reloadBtn}
+            </button>
+          </div>
+        )}
+
         {/* Calm 1-Click In-App Update Alert Banner (Desktop) */}
         {desktopMode &&
           !updateBannerDismissed &&
@@ -846,6 +877,10 @@ export function App() {
                   />
                 )}
 
+                {(state.phase === 'IDLE' || state.phase === 'CHECK_IN') && (
+                  <div className="w-full max-w-lg mx-auto mt-4">{quickPlaylist}</div>
+                )}
+
                 {(state.phase === 'FOCUSING' ||
                   state.phase === 'FLOW_OVERTIME') && (
                   <TimerDisplay
@@ -853,16 +888,11 @@ export function App() {
                     layoutMode={prefs.layoutMode}
                     soundscape={prefs.soundscape}
                     soundscapeVolume={prefs.soundscapeVolume}
-                    radioStation={prefs.radioStation}
-                    radioVolume={prefs.radioVolume}
-                    radioStatus={radioStatus}
                     parkedCount={pendingCount}
                     pipSupported={pipSupported}
                     pipOpen={pipOpen}
                     onSelectSoundscape={setSoundscape}
                     onChangeVolume={setSoundscapeVolume}
-                    onSelectRadioStation={setRadioStation}
-                    onChangeRadioVolume={setRadioVolume}
                     onOpenParkingLot={() => setParkingModalOpen(true)}
                     onTogglePiP={() => {
                       void togglePiP();
@@ -870,6 +900,7 @@ export function App() {
                     onTogglePause={togglePause}
                     onFinishFocus={finishFocusAndTakeBreak}
                     onCancel={cancelToIdle}
+                    playlist={quickPlaylist}
                   />
                 )}
 
@@ -895,13 +926,12 @@ export function App() {
               <AudioPanel
                 soundscape={prefs.soundscape}
                 soundscapeVolume={prefs.soundscapeVolume}
-                radioStation={prefs.radioStation}
-                radioVolume={prefs.radioVolume}
-                radioStatus={radioStatus}
                 onSelectSoundscape={setSoundscape}
                 onChangeSoundscapeVolume={setSoundscapeVolume}
-                onSelectRadioStation={setRadioStation}
-                onChangeRadioVolume={setRadioVolume}
+                musicEnabled={prefs.musicEnabled}
+                musicVolume={prefs.musicVolume}
+                onToggleMusic={setMusicEnabled}
+                onChangeMusicVolume={setMusicVolume}
               />
             )}
 
@@ -924,7 +954,6 @@ export function App() {
                 moodTheme={moodTheme}
                 customFocusMinutes={prefs.customFocusMinutes}
                 soundEnabled={prefs.soundEnabled}
-                canInstallPWA={!isInstalled && !desktopMode}
                 desktopMode={desktopMode}
                 desktopVersion={desktopInfo?.version}
                 desktopOs={desktopOs}
@@ -938,7 +967,10 @@ export function App() {
                 onSelectMoodTheme={setMoodTheme}
                 onSelectCustomMinutes={setCustomFocusMinutes}
                 onToggleSound={toggleSound}
-                onInstallPWA={handleInstallClick}
+                notifyEnabled={prefs.notifyEnabled}
+                onSetNotify={setNotifyEnabled}
+                keepAwake={prefs.keepAwake}
+                onToggleKeepAwake={toggleKeepAwake}
                 onToggleGlobalShortcut={(enabled) => {
                   void handleToggleGlobalShortcut(enabled);
                 }}

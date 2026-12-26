@@ -11,7 +11,7 @@ import {
   Sparkles,
   X,
 } from 'lucide-react';
-import { useState } from 'react';
+import { useState, type ReactNode } from 'react';
 import {
   calculateProportionalBreakSeconds,
   ENERGY_PRESETS,
@@ -26,16 +26,11 @@ import {
 } from '../domain/timerEngine';
 import type {
   LayoutMode,
-  RadioStationId,
   SoundscapeMode,
 } from '../domain/types';
 import { useI18n } from '../i18n/I18nContext';
 import { SOUNDSCAPE_ORDER } from '../services/ambientAudio';
-import {
-  FREE_RADIO_STATIONS,
-  JANGO_QUICK_STATIONS,
-  type RadioPlaybackState,
-} from '../services/radioPlayer';
+import { EXTERNAL_RADIO_LINKS } from '../services/radioLinks';
 import { JarvisOrbitalRing } from './JarvisOrbitalRing';
 import { SpotifyEmbedPanel } from './SpotifyEmbedPanel';
 
@@ -44,21 +39,17 @@ interface TimerDisplayProps {
   layoutMode: LayoutMode;
   soundscape: SoundscapeMode;
   soundscapeVolume: number;
-  radioStation: RadioStationId;
-  radioVolume: number;
-  radioStatus: RadioPlaybackState;
   parkedCount: number;
   pipSupported: boolean;
   pipOpen: boolean;
   onSelectSoundscape: (mode: SoundscapeMode) => void;
   onChangeVolume: (volume: number) => void;
-  onSelectRadioStation: (station: RadioStationId) => void;
-  onChangeRadioVolume: (volume: number) => void;
   onOpenParkingLot: () => void;
   onTogglePiP: () => void;
   onTogglePause: () => void;
   onFinishFocus: () => void;
   onCancel: () => void;
+  playlist?: ReactNode;
 }
 
 export function TimerDisplay({
@@ -66,21 +57,17 @@ export function TimerDisplay({
   layoutMode,
   soundscape,
   soundscapeVolume,
-  radioStation,
-  radioVolume,
-  radioStatus,
   parkedCount,
   pipSupported,
   pipOpen,
   onSelectSoundscape,
   onChangeVolume,
-  onSelectRadioStation,
-  onChangeRadioVolume,
   onOpenParkingLot,
   onTogglePiP,
   onTogglePause,
   onFinishFocus,
   onCancel,
+  playlist,
 }: TimerDisplayProps) {
   const { t } = useI18n();
   const [spotifyOpen, setSpotifyOpen] = useState(false);
@@ -402,7 +389,9 @@ export function TimerDisplay({
         </button>
       </div>
 
-      {/* Flow Copilot Utility Strip: Parking Lot + Reactive Rain/Audio + Free Radio + PiP */}
+      {playlist && <div className="w-full max-w-lg">{playlist}</div>}
+
+      {/* Flow Copilot Utility Strip: Parking Lot + Reactive Rain/Audio + Radio Links + PiP */}
       <div className="calm-card rounded-2xl p-3.5 w-full max-w-lg space-y-3 text-left">
         <div className="flex flex-wrap items-center justify-between gap-2">
           <button
@@ -457,16 +446,19 @@ export function TimerDisplay({
                         ? t.soundscapeStatusClosing
                         : t.soundscapeStatusActive}
                   </span>
-                  <input
-                    type="range"
-                    aria-label={t.reactiveAudioLabel}
-                    min={0.05}
-                    max={0.85}
-                    step={0.05}
-                    value={soundscapeVolume}
-                    onChange={(e) => onChangeVolume(parseFloat(e.target.value))}
-                    className="w-16 accent-sky-400 cursor-pointer"
-                  />
+                  <span className="inline-flex items-center gap-1.5 text-[10px] text-slate-400">
+                    {t.volumeLabel} {Math.round(soundscapeVolume * 100)}%
+                    <input
+                      type="range"
+                      aria-label={t.reactiveAudioLabel}
+                      min={0.05}
+                      max={0.85}
+                      step={0.05}
+                      value={soundscapeVolume}
+                      onChange={(e) => onChangeVolume(parseFloat(e.target.value))}
+                      className="w-16 accent-sky-400 cursor-pointer"
+                    />
+                  </span>
                 </>
               )}
             </div>
@@ -494,83 +486,19 @@ export function TimerDisplay({
           </div>
         </div>
 
-        {/* Free Focus Radio (SomaFM Native) + Jango Quick-Launchers */}
+        {/* Official-site radio links */}
         <div className="pt-2.5 border-t border-slate-700/40 space-y-2">
           <div className="flex items-center justify-between text-[11px] text-slate-400">
             <span className="inline-flex items-center gap-1.5">
               <Radio className="w-3.5 h-3.5 text-teal-300" />
               {t.freeRadioLabel}
             </span>
-            <div className="flex items-center gap-2">
-              {radioStation !== 'off' && (
-                <>
-                  <span
-                    className={
-                      radioStatus === 'error'
-                        ? 'text-amber-300'
-                        : 'text-teal-300/90'
-                    }
-                  >
-                    {radioStatus === 'connecting'
-                      ? t.radioConnecting
-                      : radioStatus === 'error'
-                        ? t.radioError
-                        : t.radioPlaying}
-                  </span>
-                  <input
-                    type="range"
-                    aria-label={t.freeRadioLabel}
-                    min={0.05}
-                    max={0.9}
-                    step={0.05}
-                    value={radioVolume}
-                    onChange={(e) =>
-                      onChangeRadioVolume(parseFloat(e.target.value))
-                    }
-                    className="w-16 accent-teal-400 cursor-pointer"
-                  />
-                </>
-              )}
-            </div>
-          </div>
-
-          <div className="flex flex-wrap items-center gap-1">
-            <button
-              type="button"
-              onClick={() => onSelectRadioStation('off')}
-              className={`px-2 py-1 rounded-lg text-[11px] font-medium transition-colors cursor-pointer ${
-                radioStation === 'off'
-                  ? 'bg-teal-400/20 text-teal-200 border border-teal-400/40'
-                  : 'bg-slate-900/50 text-slate-400 hover:text-slate-200 border border-transparent'
-              }`}
-            >
-              {t.radioOff}
-            </button>
-            {FREE_RADIO_STATIONS.map((st) => {
-              const active = radioStation === st.id;
-              return (
-                <button
-                  key={st.id}
-                  type="button"
-                  data-testid={`radio-${st.id}`}
-                  title={`${st.provider} — ${st.genre}`}
-                  onClick={() => onSelectRadioStation(st.id)}
-                  className={`px-2 py-1 rounded-lg text-[11px] font-medium transition-colors cursor-pointer ${
-                    active
-                      ? 'bg-teal-400/20 text-teal-200 border border-teal-400/40'
-                      : 'bg-slate-900/50 text-slate-400 hover:text-slate-200 border border-transparent'
-                  }`}
-                >
-                  {st.name}
-                </button>
-              );
-            })}
           </div>
 
           <div className="flex flex-wrap items-center justify-between gap-2 text-[10px] text-slate-400">
             <div className="flex flex-wrap items-center gap-2">
-              <span>{t.jangoLabel}</span>
-              {JANGO_QUICK_STATIONS.map((j) => (
+              <span>{t.externalSitesLabel}</span>
+              {EXTERNAL_RADIO_LINKS.map((j) => (
                 <a
                   key={j.id}
                   href={j.url}
@@ -598,6 +526,7 @@ export function TimerDisplay({
               Spotify
             </button>
           </div>
+          <p className="text-[10px] text-slate-500 leading-snug">{t.radioAttribution}</p>
         </div>
 
         {spotifyOpen && (

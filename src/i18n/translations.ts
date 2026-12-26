@@ -16,9 +16,22 @@ export interface TranslationDictionary {
   footerRight: string;
   installApp: string;
   insightsBtn: string;
-  muteCues: string;
-  enableCues: string;
   layoutLabel: string;
+  settingsLabel: string;
+  soundCuesLabel: string;
+  notifyLabel: string;
+  keepAwakeLabel: string;
+  notifyBlocked: string;
+  notifyFocusTitle: string;
+  notifyFocusBody: string;
+  notifyBreakTitle: string;
+  notifyBreakBody: string;
+  focusDurationLabel: string;
+  layoutHints: {
+    calm: string;
+    jarvis: string;
+    zen: string;
+  };
   layouts: {
     calm: string;
     jarvis: string;
@@ -88,20 +101,21 @@ export interface TranslationDictionary {
   soundscapeStatusActive: string;
   soundscapes: {
     off: string;
-    birds: string;
     forest: string;
     rain_light: string;
     rain_heavy: string;
-    rain_storm: string;
     brown: string;
-    pink: string;
-    drone: string;
+    ocean: string;
   };
-  radioOff: string;
-  radioConnecting: string;
-  radioPlaying: string;
-  radioError: string;
-  jangoLabel: string;
+  musicTitle: string;
+  musicHint: string;
+  musicImport: string;
+  musicRemove: string;
+  musicError: string;
+  volumeLabel: string;
+  reloadBtn: string;
+  externalSitesLabel: string;
+  radioAttribution: string;
 
   // Parking Lot
   parkingTitle: string;
@@ -213,9 +227,22 @@ export const TRANSLATIONS: Record<Locale, TranslationDictionary> = {
     footerRight: 'Sem vigilância • Sem alarmes intrusivos',
     installApp: 'Instalar app',
     insightsBtn: 'Insights',
-    muteCues: 'Silenciar sinais sonoros',
-    enableCues: 'Ativar sinais sonoros',
     layoutLabel: 'Layout',
+    settingsLabel: 'Definições',
+    soundCuesLabel: 'Avisos sonoros',
+    notifyLabel: 'Notificações',
+    keepAwakeLabel: 'Manter o ecrã ligado no foco',
+    notifyBlocked: 'As notificações estão bloqueadas. Permita-as nas definições do navegador ou do sistema.',
+    notifyFocusTitle: 'Foco concluído',
+    notifyFocusBody: 'O tempo de flow começou. Faça a pausa quando quiser.',
+    notifyBreakTitle: 'Pausa concluída',
+    notifyBreakBody: 'Pronto para o próximo ciclo.',
+    focusDurationLabel: 'Duração do foco',
+    layoutHints: {
+      calm: 'Ecrã simples, com tudo à vista.',
+      jarvis: 'O temporizador dentro de anéis orbitais animados.',
+      zen: 'Só o essencial: o resto esbate-se durante o foco.',
+    },
     layouts: {
       calm: 'Sereno',
       jarvis: 'Orbital HUD',
@@ -298,20 +325,21 @@ export const TRANSLATIONS: Record<Locale, TranslationDictionary> = {
     soundscapeStatusActive: 'Ativo',
     soundscapes: {
       off: 'Silêncio',
-      birds: 'Pássaros',
       forest: 'Floresta (gravada)',
       rain_light: 'Chuva Leve',
       rain_heavy: 'Chuva Forte',
-      rain_storm: 'Chuva & Trovões',
-      brown: 'Ruído Marrom',
-      pink: 'Ruído Rosa',
-      drone: 'Pad Calmo',
+      brown: 'Vento Suave',
+      ocean: 'Ondas do Mar',
     },
-    radioOff: 'Desligada',
-    radioConnecting: 'Conectando...',
-    radioPlaying: 'No ar',
-    radioError: 'Indisponível offline',
-    jangoLabel: 'Abrir no Jango (grátis):',
+    musicTitle: 'A minha playlist',
+    musicHint: 'Importe ficheiros de áudio seus. Ficam só neste dispositivo, tocam no foco e param nas pausas. Use apenas música que tenha direito de ouvir.',
+    musicImport: 'Importar música',
+    musicRemove: 'Remover',
+    musicError: 'Não foi possível guardar ou tocar esse ficheiro.',
+    volumeLabel: 'Volume',
+    reloadBtn: 'Atualizar agora',
+    externalSitesLabel: 'Abrir no site oficial (grátis):',
+    radioAttribution: 'Os streams e as músicas pertencem às respectivas emissoras. Este app não os hospeda nem é afiliado a elas.',
 
     parkingTitle: 'Estacionamento Mental',
     parkingPlaceholder: 'Despeje o pensamento aqui e volte ao flow...',
@@ -431,9 +459,22 @@ export const TRANSLATIONS: Record<Locale, TranslationDictionary> = {
     footerRight: 'Zero surveillance • No jarring alarms',
     installApp: 'Install app',
     insightsBtn: 'Insights',
-    muteCues: 'Mute sound cues',
-    enableCues: 'Enable sound cues',
     layoutLabel: 'Layout',
+    settingsLabel: 'Settings',
+    soundCuesLabel: 'Sound cues',
+    notifyLabel: 'Notifications',
+    keepAwakeLabel: 'Keep screen on during focus',
+    notifyBlocked: 'Notifications are blocked. Allow them in your browser or system settings.',
+    notifyFocusTitle: 'Focus complete',
+    notifyFocusBody: 'Flow time has started. Take your break when ready.',
+    notifyBreakTitle: 'Break over',
+    notifyBreakBody: 'Ready for the next cycle.',
+    focusDurationLabel: 'Focus duration',
+    layoutHints: {
+      calm: 'Simple screen with everything in view.',
+      jarvis: 'The timer inside animated orbital rings.',
+      zen: 'Only the essentials: the rest fades during focus.',
+    },
     layouts: {
       calm: 'Calm',
       jarvis: 'Orbital HUD',
@@ -516,20 +557,21 @@ export const TRANSLATIONS: Record<Locale, TranslationDictionary> = {
     soundscapeStatusActive: 'Active',
     soundscapes: {
       off: 'Silence',
-      birds: 'Birdsong',
       forest: 'Forest (recorded)',
       rain_light: 'Light Rain',
       rain_heavy: 'Heavy Rain',
-      rain_storm: 'Rain & Thunder',
-      brown: 'Brown Noise',
-      pink: 'Pink Noise',
-      drone: 'Calm Pad',
+      brown: 'Soft Wind',
+      ocean: 'Ocean Waves',
     },
-    radioOff: 'Off',
-    radioConnecting: 'Connecting...',
-    radioPlaying: 'Live',
-    radioError: 'Unavailable offline',
-    jangoLabel: 'Open on Jango (free):',
+    musicTitle: 'My playlist',
+    musicHint: 'Import your own audio files. They stay on this device, play during focus and pause on breaks. Only use music you have the right to listen to.',
+    musicImport: 'Import music',
+    musicRemove: 'Remove',
+    musicError: 'Could not save or play that file.',
+    volumeLabel: 'Volume',
+    reloadBtn: 'Reload',
+    externalSitesLabel: 'Open on the official site (free):',
+    radioAttribution: 'Streams and music belong to their respective broadcasters. This app does not host them and is not affiliated with them.',
 
     parkingTitle: 'Thought Parking Lot',
     parkingPlaceholder: 'Dump the stray thought here and return to flow...',
@@ -649,9 +691,22 @@ export const TRANSLATIONS: Record<Locale, TranslationDictionary> = {
     footerRight: 'Zéro surveillance • Sans alarmes brusques',
     installApp: "Installer l'app",
     insightsBtn: 'Aperçus',
-    muteCues: 'Couper les signaux sonores',
-    enableCues: 'Activer les signaux sonores',
     layoutLabel: 'Interface',
+    settingsLabel: 'Réglages',
+    soundCuesLabel: 'Signaux sonores',
+    notifyLabel: 'Notifications',
+    keepAwakeLabel: 'Garder l’écran allumé pendant le focus',
+    notifyBlocked: 'Les notifications sont bloquées. Autorisez-les dans les réglages du navigateur ou du système.',
+    notifyFocusTitle: 'Focus terminé',
+    notifyFocusBody: 'Le temps de flow a commencé. Faites une pause quand vous voulez.',
+    notifyBreakTitle: 'Pause terminée',
+    notifyBreakBody: 'Prêt pour le prochain cycle.',
+    focusDurationLabel: 'Durée du focus',
+    layoutHints: {
+      calm: 'Écran simple, tout est visible.',
+      jarvis: 'Le minuteur au centre d’anneaux orbitaux animés.',
+      zen: 'L’essentiel : le reste s’estompe pendant le focus.',
+    },
     layouts: {
       calm: 'Serein',
       jarvis: 'HUD Orbital',
@@ -734,20 +789,21 @@ export const TRANSLATIONS: Record<Locale, TranslationDictionary> = {
     soundscapeStatusActive: 'Actif',
     soundscapes: {
       off: 'Silence',
-      birds: 'Oiseaux',
       forest: 'Forêt (enregistrée)',
       rain_light: 'Pluie Fine',
       rain_heavy: 'Pluie Forte',
-      rain_storm: 'Pluie & Orage',
-      brown: 'Bruit Brun',
-      pink: 'Bruit Rose',
-      drone: 'Nappe Calme',
+      brown: 'Vent Doux',
+      ocean: 'Vagues',
     },
-    radioOff: 'Éteinte',
-    radioConnecting: 'Connexion...',
-    radioPlaying: 'En direct',
-    radioError: 'Indisponible hors-ligne',
-    jangoLabel: 'Ouvrir sur Jango (gratuit) :',
+    musicTitle: 'Ma playlist',
+    musicHint: 'Importez vos propres fichiers audio. Ils restent sur cet appareil, jouent pendant le focus et s’arrêtent aux pauses. N’utilisez que de la musique que vous avez le droit d’écouter.',
+    musicImport: 'Importer de la musique',
+    musicRemove: 'Supprimer',
+    musicError: 'Impossible d’enregistrer ou de lire ce fichier.',
+    volumeLabel: 'Volume',
+    reloadBtn: 'Actualiser',
+    externalSitesLabel: 'Ouvrir sur le site officiel (gratuit) :',
+    radioAttribution: 'Les flux et la musique appartiennent à leurs diffuseurs respectifs. Cette application ne les héberge pas et n\'y est pas affiliée.',
 
     parkingTitle: 'Parking Mental',
     parkingPlaceholder: 'Déposez votre pensée ici et revenez au flow...',
@@ -867,9 +923,22 @@ export const TRANSLATIONS: Record<Locale, TranslationDictionary> = {
     footerRight: 'Sin vigilancia • Sin alarmas bruscas',
     installApp: 'Instalar app',
     insightsBtn: 'Insights',
-    muteCues: 'Silenciar señales sonoras',
-    enableCues: 'Activar señales sonoras',
     layoutLabel: 'Diseño',
+    settingsLabel: 'Ajustes',
+    soundCuesLabel: 'Señales sonoras',
+    notifyLabel: 'Notificaciones',
+    keepAwakeLabel: 'Mantener la pantalla encendida en el foco',
+    notifyBlocked: 'Las notificaciones están bloqueadas. Permítelas en los ajustes del navegador o del sistema.',
+    notifyFocusTitle: 'Foco completado',
+    notifyFocusBody: 'Ha empezado el tiempo de flow. Descansa cuando quieras.',
+    notifyBreakTitle: 'Fin del descanso',
+    notifyBreakBody: 'Listo para el siguiente ciclo.',
+    focusDurationLabel: 'Duración del foco',
+    layoutHints: {
+      calm: 'Pantalla simple, con todo a la vista.',
+      jarvis: 'El temporizador dentro de anillos orbitales animados.',
+      zen: 'Solo lo esencial: el resto se atenúa durante el foco.',
+    },
     layouts: {
       calm: 'Sereno',
       jarvis: 'HUD Orbital',
@@ -952,20 +1021,21 @@ export const TRANSLATIONS: Record<Locale, TranslationDictionary> = {
     soundscapeStatusActive: 'Activo',
     soundscapes: {
       off: 'Silencio',
-      birds: 'Pájaros',
       forest: 'Bosque (grabado)',
       rain_light: 'Lluvia Suave',
       rain_heavy: 'Lluvia Fuerte',
-      rain_storm: 'Lluvia y Truenos',
-      brown: 'Ruido Marrón',
-      pink: 'Ruido Rosa',
-      drone: 'Pad Calmado',
+      brown: 'Viento Suave',
+      ocean: 'Olas del Mar',
     },
-    radioOff: 'Apagada',
-    radioConnecting: 'Conectando...',
-    radioPlaying: 'En vivo',
-    radioError: 'No disponible sin red',
-    jangoLabel: 'Abrir en Jango (gratis):',
+    musicTitle: 'Mi playlist',
+    musicHint: 'Importa tus propios archivos de audio. Se quedan en este dispositivo, suenan durante el foco y se pausan en los descansos. Usa solo música que tengas derecho a escuchar.',
+    musicImport: 'Importar música',
+    musicRemove: 'Eliminar',
+    musicError: 'No se pudo guardar o reproducir ese archivo.',
+    volumeLabel: 'Volumen',
+    reloadBtn: 'Actualizar',
+    externalSitesLabel: 'Abrir en el sitio oficial (gratis):',
+    radioAttribution: 'Los streams y la música pertenecen a sus respectivas emisoras. Esta app no los aloja ni está afiliada a ellas.',
 
     parkingTitle: 'Estacionamiento Mental',
     parkingPlaceholder: 'Deja aquí el pensamiento y vuelve al flow...',
@@ -1085,9 +1155,22 @@ export const TRANSLATIONS: Record<Locale, TranslationDictionary> = {
     footerRight: 'Kein Tracking • Keine schrillen Alarme',
     installApp: 'App installieren',
     insightsBtn: 'Einblicke',
-    muteCues: 'Signaltöne stumm',
-    enableCues: 'Signaltöne an',
     layoutLabel: 'Layout',
+    settingsLabel: 'Einstellungen',
+    soundCuesLabel: 'Signaltöne',
+    notifyLabel: 'Benachrichtigungen',
+    keepAwakeLabel: 'Bildschirm im Fokus eingeschaltet lassen',
+    notifyBlocked: 'Benachrichtigungen sind blockiert. Erlauben Sie sie in den Browser- oder Systemeinstellungen.',
+    notifyFocusTitle: 'Fokus beendet',
+    notifyFocusBody: 'Die Flow-Zeit hat begonnen. Machen Sie Pause, wenn Sie möchten.',
+    notifyBreakTitle: 'Pause beendet',
+    notifyBreakBody: 'Bereit für den nächsten Zyklus.',
+    focusDurationLabel: 'Fokusdauer',
+    layoutHints: {
+      calm: 'Einfache Ansicht, alles im Blick.',
+      jarvis: 'Der Timer in animierten Umlaufringen.',
+      zen: 'Nur das Wesentliche: Der Rest verblasst beim Fokus.',
+    },
     layouts: {
       calm: 'Ruhig',
       jarvis: 'Orbital HUD',
@@ -1170,20 +1253,21 @@ export const TRANSLATIONS: Record<Locale, TranslationDictionary> = {
     soundscapeStatusActive: 'Aktiv',
     soundscapes: {
       off: 'Stille',
-      birds: 'Vogelgesang',
       forest: 'Wald (Aufnahme)',
       rain_light: 'Leichter Regen',
       rain_heavy: 'Starker Regen',
-      rain_storm: 'Regen & Donner',
-      brown: 'Braunes Rauschen',
-      pink: 'Rosa Rauschen',
-      drone: 'Ruhiger Pad',
+      brown: 'Sanfter Wind',
+      ocean: 'Meeresrauschen',
     },
-    radioOff: 'Aus',
-    radioConnecting: 'Verbinde...',
-    radioPlaying: 'Live',
-    radioError: 'Offline nicht verfügbar',
-    jangoLabel: 'Auf Jango öffnen (kostenlos):',
+    musicTitle: 'Meine Playlist',
+    musicHint: 'Importiere eigene Audiodateien. Sie bleiben auf diesem Gerät, laufen während der Fokuszeit und pausieren in den Pausen. Verwende nur Musik, die du hören darfst.',
+    musicImport: 'Musik importieren',
+    musicRemove: 'Entfernen',
+    musicError: 'Die Datei konnte nicht gespeichert oder abgespielt werden.',
+    volumeLabel: 'Lautstärke',
+    reloadBtn: 'Neu laden',
+    externalSitesLabel: 'Auf der offiziellen Seite öffnen (kostenlos):',
+    radioAttribution: 'Streams und Musik gehören den jeweiligen Sendern. Diese App hostet sie nicht und ist nicht mit ihnen verbunden.',
 
     parkingTitle: 'Gedanken-Parkplatz',
     parkingPlaceholder: 'Gedanken kurz ablegen und zurück in den Flow...',
@@ -1303,9 +1387,22 @@ export const TRANSLATIONS: Record<Locale, TranslationDictionary> = {
     footerRight: 'Keng Iwwerwaachung • Keng haart Alarmer',
     installApp: 'App installéieren',
     insightsBtn: 'Ablécker',
-    muteCues: 'Téin ausmaachen',
-    enableCues: 'Téin umaachen',
     layoutLabel: 'Layout',
+    settingsLabel: 'Astellungen',
+    soundCuesLabel: 'Tounsignaler',
+    notifyLabel: 'Notifikatiounen',
+    keepAwakeLabel: 'Écran beim Fokus un loossen',
+    notifyBlocked: 'D’Notifikatioune si blockéiert. Erlaabt se an den Astellunge vum Browser oder System.',
+    notifyFocusTitle: 'Fokus fäerdeg',
+    notifyFocusBody: 'D’Flow-Zäit huet ugefaang. Maacht Paus, wann Dir wëllt.',
+    notifyBreakTitle: 'Paus eriwwer',
+    notifyBreakBody: 'Prett fir den nächste Zyklus.',
+    focusDurationLabel: 'Fokusdauer',
+    layoutHints: {
+      calm: 'Einfach Usiicht, alles am Bléck.',
+      jarvis: 'Den Timer an animéierte Réng.',
+      zen: 'Nëmmen dat Wesentlecht: de Rescht verblatzt beim Fokus.',
+    },
     layouts: {
       calm: 'Roueg',
       jarvis: 'Orbital HUD',
@@ -1388,20 +1485,21 @@ export const TRANSLATIONS: Record<Locale, TranslationDictionary> = {
     soundscapeStatusActive: 'Aktiv',
     soundscapes: {
       off: 'Rou',
-      birds: 'Vullgesank',
       forest: 'Bësch (Opnam)',
       rain_light: 'Liichte Reen',
       rain_heavy: 'Staarke Reen',
-      rain_storm: 'Reen & Donner',
-      brown: 'Bronge Kaméidi',
-      pink: 'Rosa Kaméidi',
-      drone: 'Rouege Pad',
+      brown: 'Sagte Wind',
+      ocean: 'Mieresrauschen',
     },
-    radioOff: 'Aus',
-    radioConnecting: 'Verbënnt...',
-    radioPlaying: 'Live',
-    radioError: 'Offline net disponibel',
-    jangoLabel: 'Op Jango opmaachen (gratis):',
+    musicTitle: 'Meng Playlist',
+    musicHint: 'Importéiert Är eege Audiofichieren. Si bleiwen op dësem Apparat, lafe beim Fokus an halen an de Pausen un. Benotzt nëmme Musek, déi Dir däerft lauschteren.',
+    musicImport: 'Musek importéieren',
+    musicRemove: 'Ewechhuelen',
+    musicError: 'De Fichier konnt net gespäichert oder ofgespillt ginn.',
+    volumeLabel: 'Lautstäerkt',
+    reloadBtn: 'Nei lueden',
+    externalSitesLabel: 'Op der offizieller Säit opmaachen (gratis):',
+    radioAttribution: 'D\'Streams an d\'Musek gehéieren de jeweilege Sender. Dës App hëscht se net a ass net mat hinnen verbonnen.',
 
     parkingTitle: 'Gedanke-Parking',
     parkingPlaceholder: 'Schreif de Gedanke kuerz hei an zréck an de Flow...',
