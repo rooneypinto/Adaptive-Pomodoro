@@ -12,6 +12,8 @@ export const DEFAULT_PREFERENCES: UserPreferences = {
   soundEnabled: true,
   soundscape: 'off',
   soundscapeVolume: 0.35,
+  musicEnabled: false,
+  musicVolume: 0.5,
   customFocusMinutes: 25,
   useCustomForStandard: false,
 };

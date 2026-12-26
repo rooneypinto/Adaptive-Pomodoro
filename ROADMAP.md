@@ -1,5 +1,7 @@
 # Roadmap — Adaptive Pomodoro
 
+> **Free and non-commercial.** Adaptive Pomodoro stays free and open-source: no ads, no paid tier, no in-app purchases.
+
 ## Shipped (`v1.0.0`)
 - [x] 1–2 click Pre-Session Energy Check-in & Context Tags
 - [x] Micro-Pomodoro (`10m / 3m`) for low-energy days + custom standard cycles
@@ -7,6 +9,7 @@
 - [x] 12 evidence-based ergonomic micro-break exercises with category filters & smart rotation
 - [x] Offline Web Audio synthesis: 3 rain textures, brown/pink noise, calm pad
 - [x] Focus radio via official-site links (Jango, FluxFM, SomaFM, Radio Paradise, France Musique, Classicals.de) & official Spotify embed
+- [x] "My music": import your own audio files (stored on the device; plays during focus, pauses on breaks, layers with nature sounds)
 - [x] Thought Parking Lot (`Cmd/Ctrl + K`), Daily Cognitive Battery, & 4×4 Cognitive Heatmap
 - [x] 3 switchable layouts: Calm, Peaceful Orbital HUD, and Zen + Living Ambient Mist background
 - [x] 6 languages: English, Portuguese, French, Spanish, German, Luxembourgish

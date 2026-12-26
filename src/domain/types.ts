@@ -85,7 +85,9 @@ export interface UserPreferences {
   layoutMode: LayoutMode;
   soundEnabled: boolean;
   soundscape: SoundscapeMode;
-  soundscapeVolume: number; // 0..1
+  soundscapeVolume: number;
+  musicEnabled: boolean;
+  musicVolume: number; // 0..1 // 0..1
   customFocusMinutes: number; // used when user customizes Medium/High duration
   useCustomForStandard: boolean;
 }

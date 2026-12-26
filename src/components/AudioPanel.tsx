@@ -4,6 +4,7 @@ import type { SoundscapeMode } from '../domain/types';
 import { useI18n } from '../i18n/I18nContext';
 import { SOUNDSCAPE_ORDER } from '../services/ambientAudio';
 import { EXTERNAL_RADIO_LINKS } from '../services/radioLinks';
+import { MusicPanel } from './MusicPanel';
 import { SpotifyEmbedPanel } from './SpotifyEmbedPanel';
 
 interface AudioPanelProps {
@@ -11,6 +12,10 @@ interface AudioPanelProps {
   soundscapeVolume: number;
   onSelectSoundscape: (mode: SoundscapeMode) => void;
   onChangeSoundscapeVolume: (vol: number) => void;
+  musicEnabled: boolean;
+  musicVolume: number;
+  onToggleMusic: (enabled: boolean) => void;
+  onChangeMusicVolume: (vol: number) => void;
 }
 
 export function AudioPanel({
@@ -18,6 +23,10 @@ export function AudioPanel({
   soundscapeVolume,
   onSelectSoundscape,
   onChangeSoundscapeVolume,
+  musicEnabled,
+  musicVolume,
+  onToggleMusic,
+  onChangeMusicVolume,
 }: AudioPanelProps) {
   const { t } = useI18n();
   const [spotifyOpen, setSpotifyOpen] = useState(false);
@@ -68,6 +77,13 @@ export function AudioPanel({
           })}
         </div>
       </div>
+
+      <MusicPanel
+        enabled={musicEnabled}
+        volume={musicVolume}
+        onToggle={onToggleMusic}
+        onChangeVolume={onChangeMusicVolume}
+      />
 
       {/* Free Focus Radio */}
       <div className="rounded-2xl bg-slate-950/40 border border-slate-700/45 p-4 space-y-3">

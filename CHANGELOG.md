@@ -3,6 +3,9 @@
 All notable changes to **Adaptive Pomodoro** are documented in this file.
 
 ## [Unreleased]
+### Added
+- **My music:** import your own audio files. They stay on the device, play during focus, pause on breaks, soften near the end of a session and layer with the nature sounds.
+
 ### Changed
 - **Jango links:** now point to Jango's genre pages (Focus, Chill, Classical & Opera).
 - **Radio licensing review:** the built-in streams (SomaFM, Radio Paradise, France Musique and FluxFM) were removed. Those broadcasters, plus Classicals.de, are now reached through links that open their official sites in a new tab.

@@ -79,6 +79,7 @@ Native **Android** and **iOS / iPadOS** apps are in progress, built from this sa
 * **Dynamic Offline Nature & Ambient Audio (Web Audio API):**
   * **Forest (recorded)** field recordings, **Light Rain**, **Heavy Rain**, **Rain & Distant Thunder**, **Brown Noise**, **Pink Noise**, and **Calm Pad**—all reacting subtly during the last 2 minutes and Flow Overtime.
   * Plus an optional **Forest (recorded)** layer built from **public-domain field recordings** (see [CREDITS.md](./CREDITS.md))—the one non-synthesized option, for when you want the real thing.
+* **My music:** import your own audio files; they stay on your device, play during focus and pause on breaks.
 * **Focus radio links & Spotify:**
   * Quick links to the official sites of **Jango**, **FluxFM**, **SomaFM**, **Radio Paradise**, **France Musique** and **Classicals.de** (opened in a new tab; the app does not host or redistribute their audio, and it does not pause them on breaks).
   * Official **Spotify Focus Embed Player** (curated playlists + validated custom `open.spotify.com` links).
