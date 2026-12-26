@@ -452,7 +452,6 @@ export function App() {
   const {
     state,
     prefs,
-    radioStatus,
     selectContext,
     startSession,
     togglePause,
@@ -464,8 +463,6 @@ export function App() {
     setCustomFocusMinutes,
     setSoundscape,
     setSoundscapeVolume,
-    setRadioStation,
-    setRadioVolume,
     setLayoutMode,
   } = usePomodoro({
     onSessionCompleted: (session) => {
@@ -559,7 +556,7 @@ export function App() {
     (state.phase === 'FOCUSING' || state.phase === 'FLOW_OVERTIME');
 
   const isAudioPlaying =
-    prefs.soundscape !== 'off' || prefs.radioStation !== 'off';
+    prefs.soundscape !== 'off';
 
   const dockTabs: { id: AppTab; label: string; icon: typeof Flame; dot?: boolean }[] = [
     { id: 'focus', label: t.focusAbbr, icon: Flame },
@@ -853,16 +850,11 @@ export function App() {
                     layoutMode={prefs.layoutMode}
                     soundscape={prefs.soundscape}
                     soundscapeVolume={prefs.soundscapeVolume}
-                    radioStation={prefs.radioStation}
-                    radioVolume={prefs.radioVolume}
-                    radioStatus={radioStatus}
                     parkedCount={pendingCount}
                     pipSupported={pipSupported}
                     pipOpen={pipOpen}
                     onSelectSoundscape={setSoundscape}
                     onChangeVolume={setSoundscapeVolume}
-                    onSelectRadioStation={setRadioStation}
-                    onChangeRadioVolume={setRadioVolume}
                     onOpenParkingLot={() => setParkingModalOpen(true)}
                     onTogglePiP={() => {
                       void togglePiP();
@@ -895,13 +887,8 @@ export function App() {
               <AudioPanel
                 soundscape={prefs.soundscape}
                 soundscapeVolume={prefs.soundscapeVolume}
-                radioStation={prefs.radioStation}
-                radioVolume={prefs.radioVolume}
-                radioStatus={radioStatus}
                 onSelectSoundscape={setSoundscape}
                 onChangeSoundscapeVolume={setSoundscapeVolume}
-                onSelectRadioStation={setRadioStation}
-                onChangeRadioVolume={setRadioVolume}
               />
             )}
 

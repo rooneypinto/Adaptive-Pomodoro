@@ -15,7 +15,6 @@ export type LayoutMode = 'calm' | 'jarvis' | 'zen';
 
 export type SoundscapeMode =
   | 'off'
-  | 'birds'
   | 'forest'
   | 'rain_light'
   | 'rain_heavy'
@@ -23,14 +22,6 @@ export type SoundscapeMode =
   | 'brown'
   | 'pink'
   | 'drone';
-
-export type RadioStationId =
-  | 'off'
-  | 'fluxfm_chillhop'
-  | 'france_classique'
-  | 'somafm_groovesalad'
-  | 'somafm_dronezone'
-  | 'radioparadise_mellow';
 
 export interface ParkedThought {
   id: string;
@@ -95,8 +86,6 @@ export interface UserPreferences {
   soundEnabled: boolean;
   soundscape: SoundscapeMode;
   soundscapeVolume: number; // 0..1
-  radioStation: RadioStationId;
-  radioVolume: number; // 0..1
   customFocusMinutes: number; // used when user customizes Medium/High duration
   useCustomForStandard: boolean;
 }

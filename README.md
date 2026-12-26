@@ -4,7 +4,7 @@
 
 # Adaptive Pomodoro — Calm Focus & Energy Companion
 
-> **A free, open-source, privacy-first, multiplatform Adaptive Pomodoro Companion** that replaces rigid timers and jarring alarms with energy-aware cycles, silent flow overtime, dynamic offline nature soundscapes, free focus radio & Spotify embeds, and active restorative breaks.
+> **A free, open-source, privacy-first, multiplatform Adaptive Pomodoro Companion** that replaces rigid timers and jarring alarms with energy-aware cycles, silent flow overtime, dynamic offline nature soundscapes, focus radio links & Spotify embeds, and active restorative breaks.
 
 [![CI](https://github.com/rooneypinto/Adaptive-Pomodoro/actions/workflows/ci.yml/badge.svg)](https://github.com/rooneypinto/Adaptive-Pomodoro/actions/workflows/ci.yml)
 [![Release v1.3.2](https://img.shields.io/badge/Release-v1.3.2-10b981.svg)](https://github.com/rooneypinto/Adaptive-Pomodoro/releases/latest)
@@ -26,7 +26,7 @@
 | :---: | :---: |
 | ![Home Dial](./public/assets/screenshots/view-home-dial.png) | ![Orbital HUD Focus](./public/assets/screenshots/view-orbital-focus.png) |
 
-| Active Guided Break (12 Exercises) | Nature Audio, Radio & Spotify |
+| Active Guided Break (12 Exercises) | Nature Audio, Radio Links & Spotify |
 | :---: | :---: |
 | ![Active Guided Break](./public/assets/screenshots/view-guided-break.png) | ![Audio Panel](./public/assets/screenshots/view-audio-panel.png) |
 
@@ -77,11 +77,11 @@ Native **Android** and **iOS / iPadOS** apps are in progress, built from this sa
   * **Orbital HUD:** Peaceful Jarvis-inspired dynamic holographic core with counter-rotating telemetry rings in serene cyan, bioluminescent teal, and warm amber tones (`prefers-reduced-motion` compliant).
   * **Zen:** Distraction-free typography-only focus view.
 * **Dynamic Offline Nature & Ambient Audio (Web Audio API):**
-  * **Multi-Species Forest Birdsong** (stereo-panned songbird trills, whistles, thrush phrases, distant dove, and gentle breeze), **Light Rain**, **Heavy Rain**, **Rain & Distant Thunder**, **Brown Noise**, **Pink Noise**, and **Calm Pad**—all reacting subtly during the last 2 minutes and Flow Overtime.
+  * **Forest (recorded)** field recordings, **Light Rain**, **Heavy Rain**, **Rain & Distant Thunder**, **Brown Noise**, **Pink Noise**, and **Calm Pad**—all reacting subtly during the last 2 minutes and Flow Overtime.
   * Plus an optional **Forest (recorded)** layer built from **public-domain field recordings** (see [CREDITS.md](./CREDITS.md))—the one non-synthesized option, for when you want the real thing.
-* **Free Focus Radio, Spotify & Jango:**
-  * Built-in commercial-free streams (**FluxFM Chillhop**, **France Musique Classique Easy**, **SomaFM Groove Salad**, **SomaFM Drone Zone**, **Radio Paradise Mellow Mix**) that auto-pause on breaks and layer smoothly with nature audio.
-  * Official **Spotify Focus Embed Player** (curated playlists + validated custom `open.spotify.com` links) and 1-click **Jango** station launchers.
+* **Focus radio links & Spotify:**
+  * Quick links to the official sites of **Jango**, **FluxFM**, **SomaFM**, **Radio Paradise**, **France Musique** and **Classicals.de** (opened in a new tab; the app does not host or redistribute their audio, and it does not pause them on breaks).
+  * Official **Spotify Focus Embed Player** (curated playlists + validated custom `open.spotify.com` links).
 * **Active Guided Breaks (Anti-Doomscrolling):** Animated **60s 4-4-6 Breathing Guide**, **20-20-20 Eye Rest countdown**, hydration, and posture stretches.
 * **Thought Parking Lot (`Cmd/Ctrl + K`):** Capture stray thoughts in 2 seconds without leaving flow; review them during your break.
 * **Zero-Surveillance Self-Learning Insights:** Tracks your sustainable **Daily Cognitive Battery**, surfaces burnout & peak-flow nudges locally, and plots a **4×4 Cognitive Heatmap**.
@@ -109,7 +109,7 @@ Full UI localization with automatic browser language detection and instant top-b
 We take hearing safety, copyright ethics, privacy, and cognitive wellbeing seriously:
 
 * **Hearing Safety:** Conservative volume caps, smooth fade ramps, and zero jarring alarms.
-* **Ethical Audio & Music:** Offline soundscapes are 100% mathematically synthesized via Web Audio API; live radio connects directly to official public streams with attribution and zero redistribution; Spotify uses its official Embed player.
+* **Ethical Audio & Music:** Offline soundscapes are 100% mathematically synthesized via Web Audio API; other broadcasters are only linked to their official sites, never proxied or redistributed; Spotify uses its official Embed player.
 * **100% Local-First Privacy:** Zero telemetry, zero analytics, zero screen monitoring.
 
 Read the full policy in [docs/SAFETY_AND_ETHICS.md](./docs/SAFETY_AND_ETHICS.md) and [SECURITY.md](./SECURITY.md).
@@ -164,7 +164,7 @@ See [docs/MULTIPLATFORM_ROADMAP.md](./docs/MULTIPLATFORM_ROADMAP.md) and [docs/r
 ├── src/
 │   ├── domain/                    # Pure TypeScript state machine, rules & insights
 │   ├── i18n/                      # 6-language typed dictionary (PT, EN, FR, ES, DE, LB)
-│   ├── services/                  # IndexedDB storage, Web Audio synthesis & radio player
+│   ├── services/                  # IndexedDB storage, Web Audio synthesis & radio links
 │   ├── hooks/                     # Timer, History, Parking Lot, PiP & PWA Install hooks
 │   └── components/                # Calm Tech UI, Orbital HUD & Spotify Embed
 ├── CHANGELOG.md

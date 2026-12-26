@@ -8,7 +8,6 @@ export type SoundscapeDynamics = 'focus' | 'closing' | 'flow';
 
 export const SOUNDSCAPE_ORDER: SoundscapeMode[] = [
   'off',
-  'birds',
   'forest',
   'rain_light',
   'rain_heavy',
@@ -96,8 +95,6 @@ class AmbientAudioEngine {
     dynamics: SoundscapeDynamics,
   ): number {
     switch (mode) {
-      case 'birds':
-        return dynamics === 'closing' ? 1600 : dynamics === 'flow' ? 950 : 1200;
       case 'forest':
         return dynamics === 'closing' ? 3600 : dynamics === 'flow' ? 1600 : 2600;
       case 'rain_light':
@@ -118,212 +115,10 @@ class AmbientAudioEngine {
 
   private getBaseScale(mode: SoundscapeMode): number {
     if (mode === 'drone') return 0.12;
-    if (mode === 'birds') return 0.16;
     if (mode === 'forest') return 0.7;
     if (mode === 'rain_light') return 0.24;
     if (mode === 'rain_heavy' || mode === 'rain_storm') return 0.3;
     return 0.28;
-  }
-
-  /**
-   * Synthesizes warm, organic, flute-like forest birdsong (European Blackbird,
-   * Wood Thrush, and soft distant Wood Pigeon) using curved syrinx pitch contours
-   * (setValueCurveAtTime), gentle harmonic warmth, and soft canopy reverb —
-   * avoiding harsh electronic beeps.
-   */
-  private scheduleBirdsong(ctx: AudioContext, destination: AudioNode): void {
-    // Soft two-tap forest canopy reverb
-    const delayL = ctx.createDelay(0.6);
-    delayL.delayTime.setValueAtTime(0.19, ctx.currentTime);
-    const delayR = ctx.createDelay(0.6);
-    delayR.delayTime.setValueAtTime(0.31, ctx.currentTime);
-
-    const reverbFilter = ctx.createBiquadFilter();
-    reverbFilter.type = 'lowpass';
-    reverbFilter.frequency.setValueAtTime(2100, ctx.currentTime);
-
-    const reverbGain = ctx.createGain();
-    reverbGain.gain.setValueAtTime(0.22, ctx.currentTime);
-
-    delayL.connect(reverbFilter);
-    delayR.connect(reverbFilter);
-    reverbFilter.connect(reverbGain);
-    reverbGain.connect(destination);
-    this.activeNodes.push(delayL, delayR, reverbFilter, reverbGain);
-
-    const createVoiceBus = (now: number, distance: number): AudioNode => {
-      const formant = ctx.createBiquadFilter();
-      formant.type = 'lowpass';
-      formant.frequency.setValueAtTime(3200 - distance * 1500, now);
-      formant.Q.setValueAtTime(0.5, now);
-
-      const distGain = ctx.createGain();
-      distGain.gain.setValueAtTime(0.9 - distance * 0.52, now);
-
-      const panner =
-        typeof ctx.createStereoPanner === 'function'
-          ? ctx.createStereoPanner()
-          : null;
-
-      formant.connect(distGain);
-      if (panner) {
-        panner.pan.setValueAtTime((Math.random() - 0.5) * 1.5, now);
-        distGain.connect(panner);
-        panner.connect(destination);
-        panner.connect(delayL);
-        panner.connect(delayR);
-      } else {
-        distGain.connect(destination);
-        distGain.connect(delayL);
-      }
-      return formant;
-    };
-
-    /** Plays a single smooth flute-like syrinx syllable using a parabolic pitch curve */
-    const playSyrinxNote = (
-      startTime: number,
-      duration: number,
-      fStart: number,
-      fPeak: number,
-      fEnd: number,
-      peakGain: number,
-      target: AudioNode,
-    ) => {
-      const steps = 16;
-      const curve = new Float32Array(steps);
-      for (let i = 0; i < steps; i++) {
-        const u = i / (steps - 1);
-        // Smooth quadratic Bezier pitch contour (natural syrinx glide)
-        const freq =
-          (1 - u) * (1 - u) * fStart +
-          2 * (1 - u) * u * fPeak +
-          u * u * fEnd;
-        curve[i] = Math.max(180, freq);
-      }
-
-      // Fundamental sine (warm flute tone)
-      const osc1 = ctx.createOscillator();
-      osc1.type = 'sine';
-      osc1.frequency.setValueCurveAtTime(curve, startTime, duration);
-
-      // Subtle 2nd harmonic (-18dB) for organic vocal body
-      const osc2 = ctx.createOscillator();
-      osc2.type = 'sine';
-      const harmCurve = curve.map((v) => v * 2);
-      osc2.frequency.setValueCurveAtTime(harmCurve, startTime, duration);
-      const harmGain = ctx.createGain();
-      harmGain.gain.setValueAtTime(0.12, startTime);
-
-      const env = ctx.createGain();
-      env.gain.setValueAtTime(0.0001, startTime);
-      env.gain.exponentialRampToValueAtTime(peakGain, startTime + duration * 0.28);
-      env.gain.exponentialRampToValueAtTime(peakGain * 0.72, startTime + duration * 0.68);
-      env.gain.exponentialRampToValueAtTime(0.0001, startTime + duration);
-
-      osc1.connect(env);
-      osc2.connect(harmGain);
-      harmGain.connect(env);
-      env.connect(target);
-
-      osc1.start(startTime);
-      osc2.start(startTime);
-      osc1.stop(startTime + duration + 0.03);
-      osc2.stop(startTime + duration + 0.03);
-    };
-
-    // 1. European Blackbird: warm, lyrical flute-like 3–4 note melody (1.4–2.3 kHz)
-    const playBlackbirdPhrase = (now: number, target: AudioNode) => {
-      const root = 1480 + Math.random() * 380;
-      const motifs = [
-        [
-          { d: 0.22, s: 1.0, p: 1.16, e: 1.12, gap: 0.06 },
-          { d: 0.18, s: 1.25, p: 1.32, e: 1.18, gap: 0.07 },
-          { d: 0.30, s: 1.05, p: 1.14, e: 0.96, gap: 0.0 },
-        ],
-        [
-          { d: 0.19, s: 0.95, p: 1.12, e: 1.08, gap: 0.05 },
-          { d: 0.16, s: 1.18, p: 1.28, e: 1.22, gap: 0.06 },
-          { d: 0.24, s: 1.34, p: 1.26, e: 1.04, gap: 0.06 },
-          { d: 0.26, s: 1.02, p: 1.08, e: 0.92, gap: 0.0 },
-        ],
-      ];
-      const phrase = motifs[Math.floor(Math.random() * motifs.length)];
-      let offset = 0;
-      for (const n of phrase) {
-        playSyrinxNote(
-          now + offset,
-          n.d,
-          root * n.s,
-          root * n.p,
-          root * n.e,
-          0.026,
-          target,
-        );
-        offset += n.d + n.gap;
-      }
-    };
-
-    // 2. Wood Thrush: serene 3-note "ee-oh-lay" harmonic cadence
-    const playWoodThrush = (now: number, target: AudioNode) => {
-      const root = 1650 + Math.random() * 280;
-      playSyrinxNote(now, 0.14, root * 0.9, root * 1.02, root * 0.98, 0.02, target);
-      playSyrinxNote(now + 0.19, 0.22, root * 1.18, root * 1.24, root * 1.12, 0.025, target);
-      playSyrinxNote(now + 0.45, 0.28, root * 1.36, root * 1.48, root * 1.30, 0.022, target);
-    };
-
-    // 3. Soft Forest Warbler: gentle airy two-syllable glide
-    const playSoftWarbler = (now: number, target: AudioNode) => {
-      const root = 2050 + Math.random() * 360;
-      playSyrinxNote(now, 0.13, root * 0.92, root * 1.12, root * 1.04, 0.018, target);
-      playSyrinxNote(now + 0.18, 0.19, root * 1.08, root * 1.16, root * 0.88, 0.02, target);
-    };
-
-    // 4. Distant Wood Pigeon / Dove: soft warm 4-pulse coo (460–540 Hz)
-    const playWoodPigeon = (now: number, target: AudioNode) => {
-      const base = 480 + Math.random() * 55;
-      const pattern = [
-        { t: 0.0, d: 0.26, m: 1.0 },
-        { t: 0.34, d: 0.34, m: 1.14 },
-        { t: 0.74, d: 0.18, m: 1.04 },
-        { t: 0.98, d: 0.24, m: 0.95 },
-      ];
-      for (const p of pattern) {
-        playSyrinxNote(
-          now + p.t,
-          p.d,
-          base * p.m * 0.96,
-          base * p.m,
-          base * p.m * 0.93,
-          0.02,
-          target,
-        );
-      }
-    };
-
-    const triggerBird = () => {
-      if (!this.isPlaying || this.currentMode !== 'birds') return;
-      const now = ctx.currentTime;
-      const distance = 0.15 + Math.random() * 0.65;
-      const target = createVoiceBus(now, distance);
-      const roll = Math.random();
-
-      if (roll < 0.38) {
-        playBlackbirdPhrase(now, target);
-      } else if (roll < 0.65) {
-        playWoodThrush(now, target);
-      } else if (roll < 0.85) {
-        playSoftWarbler(now, target);
-      } else {
-        playWoodPigeon(now, target);
-      }
-
-      const nextMs = 2400 + Math.random() * 4400;
-      const timerId = window.setTimeout(triggerBird, nextMs);
-      this.activeTimers.push(timerId);
-    };
-
-    const initial = window.setTimeout(triggerBird, 550);
-    this.activeTimers.push(initial);
   }
 
   private scheduleLightDroplets(ctx: AudioContext, destination: AudioNode): void {
@@ -463,29 +258,7 @@ class AmbientAudioEngine {
 
     const nodes: AudioNode[] = [];
 
-    if (mode === 'birds') {
-      // Soft forest breeze bed
-      const breezeFilter = ctx.createBiquadFilter();
-      breezeFilter.type = 'bandpass';
-      breezeFilter.frequency.setValueAtTime(650, ctx.currentTime);
-      breezeFilter.Q.setValueAtTime(0.6, ctx.currentTime);
-      breezeFilter.connect(filter);
-
-      const breezeGain = ctx.createGain();
-      breezeGain.gain.setValueAtTime(0.35, ctx.currentTime);
-      breezeGain.connect(breezeFilter);
-
-      const src = ctx.createBufferSource();
-      src.buffer = this.createNoiseBuffer(ctx, 'pink');
-      src.loop = true;
-      src.connect(breezeGain);
-      src.start();
-      nodes.push(src, breezeGain, breezeFilter);
-
-      this.currentMode = mode;
-      this.isPlaying = true;
-      this.scheduleBirdsong(ctx, masterGain);
-    } else if (mode === 'forest') {
+    if (mode === 'forest') {
       // Real public-domain field recordings, decoded & looped asynchronously.
       this.currentMode = mode;
       this.isPlaying = true;

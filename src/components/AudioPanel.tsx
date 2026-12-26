@@ -1,37 +1,23 @@
 import { AudioLines, ExternalLink, Music2, Radio } from 'lucide-react';
 import { useState } from 'react';
-import type { RadioStationId, SoundscapeMode } from '../domain/types';
+import type { SoundscapeMode } from '../domain/types';
 import { useI18n } from '../i18n/I18nContext';
 import { SOUNDSCAPE_ORDER } from '../services/ambientAudio';
-import {
-  FREE_RADIO_STATIONS,
-  JANGO_QUICK_STATIONS,
-  type RadioPlaybackState,
-} from '../services/radioPlayer';
+import { EXTERNAL_RADIO_LINKS } from '../services/radioLinks';
 import { SpotifyEmbedPanel } from './SpotifyEmbedPanel';
 
 interface AudioPanelProps {
   soundscape: SoundscapeMode;
   soundscapeVolume: number;
-  radioStation: RadioStationId;
-  radioVolume: number;
-  radioStatus: RadioPlaybackState;
   onSelectSoundscape: (mode: SoundscapeMode) => void;
   onChangeSoundscapeVolume: (vol: number) => void;
-  onSelectRadioStation: (station: RadioStationId) => void;
-  onChangeRadioVolume: (vol: number) => void;
 }
 
 export function AudioPanel({
   soundscape,
   soundscapeVolume,
-  radioStation,
-  radioVolume,
-  radioStatus,
   onSelectSoundscape,
   onChangeSoundscapeVolume,
-  onSelectRadioStation,
-  onChangeRadioVolume,
 }: AudioPanelProps) {
   const { t } = useI18n();
   const [spotifyOpen, setSpotifyOpen] = useState(false);
@@ -90,71 +76,13 @@ export function AudioPanel({
             <Radio className="w-4 h-4 text-teal-300" />
             {t.freeRadioLabel}
           </span>
-          <div className="flex items-center gap-2">
-            {radioStation !== 'off' && (
-              <>
-                <span className="text-[10px] text-teal-300">
-                  {radioStatus === 'connecting'
-                    ? t.radioConnecting
-                    : radioStatus === 'error'
-                      ? t.radioError
-                      : t.radioPlaying}
-                </span>
-                <input
-                  type="range"
-                  aria-label={t.freeRadioLabel}
-                  min={0.05}
-                  max={0.9}
-                  step={0.05}
-                  value={radioVolume}
-                  onChange={(e) =>
-                    onChangeRadioVolume(parseFloat(e.target.value))
-                  }
-                  className="w-16 accent-teal-400 cursor-pointer"
-                />
-              </>
-            )}
-          </div>
         </div>
 
-        <div className="grid grid-cols-2 gap-1.5">
-          <button
-            type="button"
-            onClick={() => onSelectRadioStation('off')}
-            className={`px-3 py-2 rounded-xl text-xs font-medium text-left transition-colors cursor-pointer border ${
-              radioStation === 'off'
-                ? 'bg-teal-400/20 border-teal-400/45 text-teal-100'
-                : 'bg-slate-900/50 border-slate-800 text-slate-400 hover:text-slate-200'
-            }`}
-          >
-            {t.radioOff}
-          </button>
-          {FREE_RADIO_STATIONS.map((st) => {
-            const active = radioStation === st.id;
-            return (
-              <button
-                key={st.id}
-                type="button"
-                data-testid={`radio-${st.id}`}
-                title={`${st.provider} — ${st.genre}`}
-                onClick={() => onSelectRadioStation(st.id)}
-                className={`px-3 py-2 rounded-xl text-xs font-medium text-left transition-colors cursor-pointer border ${
-                  active
-                    ? 'bg-teal-400/20 border-teal-400/45 text-teal-100'
-                    : 'bg-slate-900/50 border-slate-800 text-slate-400 hover:text-slate-200'
-                }`}
-              >
-                <div className="truncate">{st.name}</div>
-                <div className="text-[10px] opacity-65 truncate">{st.provider}</div>
-              </button>
-            );
-          })}
-        </div>
-
-        {/* Spotify & Jango Row */}
+        <p className="text-[10px] text-slate-500 leading-snug">{t.radioAttribution}</p>
+        {/* Official-site links + Spotify row */}
         <div className="pt-2 border-t border-slate-800 flex flex-wrap items-center justify-between gap-2 text-[11px]">
           <div className="flex flex-wrap items-center gap-2 text-slate-400">
-            {JANGO_QUICK_STATIONS.map((j) => (
+            {EXTERNAL_RADIO_LINKS.map((j) => (
               <a
                 key={j.id}
                 href={j.url}

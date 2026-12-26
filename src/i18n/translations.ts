@@ -88,7 +88,6 @@ export interface TranslationDictionary {
   soundscapeStatusActive: string;
   soundscapes: {
     off: string;
-    birds: string;
     forest: string;
     rain_light: string;
     rain_heavy: string;
@@ -97,11 +96,8 @@ export interface TranslationDictionary {
     pink: string;
     drone: string;
   };
-  radioOff: string;
-  radioConnecting: string;
-  radioPlaying: string;
-  radioError: string;
-  jangoLabel: string;
+  externalSitesLabel: string;
+  radioAttribution: string;
 
   // Parking Lot
   parkingTitle: string;
@@ -298,7 +294,6 @@ export const TRANSLATIONS: Record<Locale, TranslationDictionary> = {
     soundscapeStatusActive: 'Ativo',
     soundscapes: {
       off: 'Silêncio',
-      birds: 'Pássaros',
       forest: 'Floresta (gravada)',
       rain_light: 'Chuva Leve',
       rain_heavy: 'Chuva Forte',
@@ -307,11 +302,8 @@ export const TRANSLATIONS: Record<Locale, TranslationDictionary> = {
       pink: 'Ruído Rosa',
       drone: 'Pad Calmo',
     },
-    radioOff: 'Desligada',
-    radioConnecting: 'Conectando...',
-    radioPlaying: 'No ar',
-    radioError: 'Indisponível offline',
-    jangoLabel: 'Abrir no Jango (grátis):',
+    externalSitesLabel: 'Abrir no site oficial (grátis):',
+    radioAttribution: 'Os streams e as músicas pertencem às respectivas emissoras. Este app não os hospeda nem é afiliado a elas.',
 
     parkingTitle: 'Estacionamento Mental',
     parkingPlaceholder: 'Despeje o pensamento aqui e volte ao flow...',
@@ -516,7 +508,6 @@ export const TRANSLATIONS: Record<Locale, TranslationDictionary> = {
     soundscapeStatusActive: 'Active',
     soundscapes: {
       off: 'Silence',
-      birds: 'Birdsong',
       forest: 'Forest (recorded)',
       rain_light: 'Light Rain',
       rain_heavy: 'Heavy Rain',
@@ -525,11 +516,8 @@ export const TRANSLATIONS: Record<Locale, TranslationDictionary> = {
       pink: 'Pink Noise',
       drone: 'Calm Pad',
     },
-    radioOff: 'Off',
-    radioConnecting: 'Connecting...',
-    radioPlaying: 'Live',
-    radioError: 'Unavailable offline',
-    jangoLabel: 'Open on Jango (free):',
+    externalSitesLabel: 'Open on the official site (free):',
+    radioAttribution: 'Streams and music belong to their respective broadcasters. This app does not host them and is not affiliated with them.',
 
     parkingTitle: 'Thought Parking Lot',
     parkingPlaceholder: 'Dump the stray thought here and return to flow...',
@@ -734,7 +722,6 @@ export const TRANSLATIONS: Record<Locale, TranslationDictionary> = {
     soundscapeStatusActive: 'Actif',
     soundscapes: {
       off: 'Silence',
-      birds: 'Oiseaux',
       forest: 'Forêt (enregistrée)',
       rain_light: 'Pluie Fine',
       rain_heavy: 'Pluie Forte',
@@ -743,11 +730,8 @@ export const TRANSLATIONS: Record<Locale, TranslationDictionary> = {
       pink: 'Bruit Rose',
       drone: 'Nappe Calme',
     },
-    radioOff: 'Éteinte',
-    radioConnecting: 'Connexion...',
-    radioPlaying: 'En direct',
-    radioError: 'Indisponible hors-ligne',
-    jangoLabel: 'Ouvrir sur Jango (gratuit) :',
+    externalSitesLabel: 'Ouvrir sur le site officiel (gratuit) :',
+    radioAttribution: 'Les flux et la musique appartiennent à leurs diffuseurs respectifs. Cette application ne les héberge pas et n\'y est pas affiliée.',
 
     parkingTitle: 'Parking Mental',
     parkingPlaceholder: 'Déposez votre pensée ici et revenez au flow...',
@@ -952,7 +936,6 @@ export const TRANSLATIONS: Record<Locale, TranslationDictionary> = {
     soundscapeStatusActive: 'Activo',
     soundscapes: {
       off: 'Silencio',
-      birds: 'Pájaros',
       forest: 'Bosque (grabado)',
       rain_light: 'Lluvia Suave',
       rain_heavy: 'Lluvia Fuerte',
@@ -961,11 +944,8 @@ export const TRANSLATIONS: Record<Locale, TranslationDictionary> = {
       pink: 'Ruido Rosa',
       drone: 'Pad Calmado',
     },
-    radioOff: 'Apagada',
-    radioConnecting: 'Conectando...',
-    radioPlaying: 'En vivo',
-    radioError: 'No disponible sin red',
-    jangoLabel: 'Abrir en Jango (gratis):',
+    externalSitesLabel: 'Abrir en el sitio oficial (gratis):',
+    radioAttribution: 'Los streams y la música pertenecen a sus respectivas emisoras. Esta app no los aloja ni está afiliada a ellas.',
 
     parkingTitle: 'Estacionamiento Mental',
     parkingPlaceholder: 'Deja aquí el pensamiento y vuelve al flow...',
@@ -1170,7 +1150,6 @@ export const TRANSLATIONS: Record<Locale, TranslationDictionary> = {
     soundscapeStatusActive: 'Aktiv',
     soundscapes: {
       off: 'Stille',
-      birds: 'Vogelgesang',
       forest: 'Wald (Aufnahme)',
       rain_light: 'Leichter Regen',
       rain_heavy: 'Starker Regen',
@@ -1179,11 +1158,8 @@ export const TRANSLATIONS: Record<Locale, TranslationDictionary> = {
       pink: 'Rosa Rauschen',
       drone: 'Ruhiger Pad',
     },
-    radioOff: 'Aus',
-    radioConnecting: 'Verbinde...',
-    radioPlaying: 'Live',
-    radioError: 'Offline nicht verfügbar',
-    jangoLabel: 'Auf Jango öffnen (kostenlos):',
+    externalSitesLabel: 'Auf der offiziellen Seite öffnen (kostenlos):',
+    radioAttribution: 'Streams und Musik gehören den jeweiligen Sendern. Diese App hostet sie nicht und ist nicht mit ihnen verbunden.',
 
     parkingTitle: 'Gedanken-Parkplatz',
     parkingPlaceholder: 'Gedanken kurz ablegen und zurück in den Flow...',
@@ -1388,7 +1364,6 @@ export const TRANSLATIONS: Record<Locale, TranslationDictionary> = {
     soundscapeStatusActive: 'Aktiv',
     soundscapes: {
       off: 'Rou',
-      birds: 'Vullgesank',
       forest: 'Bësch (Opnam)',
       rain_light: 'Liichte Reen',
       rain_heavy: 'Staarke Reen',
@@ -1397,11 +1372,8 @@ export const TRANSLATIONS: Record<Locale, TranslationDictionary> = {
       pink: 'Rosa Kaméidi',
       drone: 'Rouege Pad',
     },
-    radioOff: 'Aus',
-    radioConnecting: 'Verbënnt...',
-    radioPlaying: 'Live',
-    radioError: 'Offline net disponibel',
-    jangoLabel: 'Op Jango opmaachen (gratis):',
+    externalSitesLabel: 'Op der offizieller Säit opmaachen (gratis):',
+    radioAttribution: 'D\'Streams an d\'Musek gehéieren de jeweilege Sender. Dës App hëscht se net a ass net mat hinnen verbonnen.',
 
     parkingTitle: 'Gedanke-Parking',
     parkingPlaceholder: 'Schreif de Gedanke kuerz hei an zréck an de Flow...',
