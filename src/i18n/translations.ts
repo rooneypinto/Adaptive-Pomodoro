@@ -53,6 +53,8 @@ export interface TranslationDictionary {
   customDurationHint: string;
   reactiveAudioLabel: string;
   freeRadioLabel: string;
+  offlineBadge: string;
+  onlineBadge: string;
   applySuggestion: string;
   startCta: string;
   focusAbbr: string;
@@ -269,6 +271,8 @@ export const TRANSLATIONS: Record<Locale, TranslationDictionary> = {
     customDurationHint: 'Duração Média / Alta (Baixa mantém Micro-Pomodoro 10m):',
     reactiveAudioLabel: 'Áudio generativo reativo',
     freeRadioLabel: 'Rádio foco gratuita',
+    offlineBadge: 'Offline',
+    onlineBadge: 'Requer internet',
     applySuggestion: 'Aplicar sugestão →',
     startCta: 'Iniciar →',
     focusAbbr: 'foco',
@@ -501,6 +505,8 @@ export const TRANSLATIONS: Record<Locale, TranslationDictionary> = {
     customDurationHint: 'Medium / High duration (Low keeps 10m Micro-Pomodoro):',
     reactiveAudioLabel: 'Reactive generative audio',
     freeRadioLabel: 'Free focus radio',
+    offlineBadge: 'Offline',
+    onlineBadge: 'Needs internet',
     applySuggestion: 'Apply suggestion →',
     startCta: 'Start →',
     focusAbbr: 'focus',
@@ -733,6 +739,8 @@ export const TRANSLATIONS: Record<Locale, TranslationDictionary> = {
     customDurationHint: 'Durée Moyenne / Haute (Basse garde le Micro-Pomodoro 10m) :',
     reactiveAudioLabel: 'Audio génératif réactif',
     freeRadioLabel: 'Radio focus gratuite',
+    offlineBadge: 'Hors ligne',
+    onlineBadge: 'Internet requis',
     applySuggestion: 'Appliquer →',
     startCta: 'Démarrer →',
     focusAbbr: 'focus',
@@ -965,6 +973,8 @@ export const TRANSLATIONS: Record<Locale, TranslationDictionary> = {
     customDurationHint: 'Duración Media / Alta (Baja mantiene Micro-Pomodoro 10m):',
     reactiveAudioLabel: 'Audio generativo reactivo',
     freeRadioLabel: 'Radio focus gratuita',
+    offlineBadge: 'Sin conexión',
+    onlineBadge: 'Requiere internet',
     applySuggestion: 'Aplicar sugerencia →',
     startCta: 'Iniciar →',
     focusAbbr: 'foco',
@@ -1197,6 +1207,8 @@ export const TRANSLATIONS: Record<Locale, TranslationDictionary> = {
     customDurationHint: 'Dauer Mittel / Hoch (Niedrig bleibt 10m Micro-Pomodoro):',
     reactiveAudioLabel: 'Reaktives generatives Audio',
     freeRadioLabel: 'Kostenloses Fokus-Radio',
+    offlineBadge: 'Offline',
+    onlineBadge: 'Internet nötig',
     applySuggestion: 'Vorschlag anwenden →',
     startCta: 'Start →',
     focusAbbr: 'Fokus',
@@ -1429,6 +1441,8 @@ export const TRANSLATIONS: Record<Locale, TranslationDictionary> = {
     customDurationHint: 'Dauer Mëttel / Héich (Niddreg hält 10m Micro-Pomodoro):',
     reactiveAudioLabel: 'Reaktiven generativen Audio',
     freeRadioLabel: 'Gratis Fokus-Radio',
+    offlineBadge: 'Offline',
+    onlineBadge: 'Brauch Internet',
     applySuggestion: 'Virschlag uwenden →',
     startCta: 'Starten →',
     focusAbbr: 'Fokus',
