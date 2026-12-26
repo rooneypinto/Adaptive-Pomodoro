@@ -10,6 +10,8 @@ export const DEFAULT_PREFERENCES: UserPreferences = {
   lastContext: 'code',
   layoutMode: 'calm',
   soundEnabled: true,
+  notifyEnabled: false,
+  keepAwake: false,
   soundscape: 'off',
   soundscapeVolume: 0.35,
   musicEnabled: false,
@@ -134,6 +136,8 @@ export function loadPreferences(): UserPreferences {
     // Pink noise was merged into brown; the calm pad became ocean waves.
     const saved = merged.soundscape as string;
     if (saved === 'pink') merged.soundscape = 'brown';
+    // Rain & Thunder became the single heavy rain.
+    if (saved === 'rain_storm') merged.soundscape = 'rain_heavy';
     if (saved === 'drone') merged.soundscape = 'ocean';
     if (merged.soundscape !== 'off') merged.musicEnabled = false;
     return merged;

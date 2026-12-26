@@ -33,6 +33,13 @@ export const SPOTIFY_FOCUS_PRESETS: SpotifyPreset[] = [
     type: 'playlist',
     spotifyId: '37i9dQZF1DX3Ogo9pFvBkY',
   },
+  {
+    // Gregor Quendel records most of the Classicals.de catalogue.
+    id: 'classicals-de',
+    label: 'Classicals.de (G. Quendel)',
+    type: 'playlist',
+    spotifyId: '37i9dQZF1DZ06evNZXtQX3',
+  },
 ];
 
 const SPOTIFY_STORAGE_KEY = 'pomodoro_adaptativo_spotify_embed_v1';

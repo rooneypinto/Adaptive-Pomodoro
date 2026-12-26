@@ -18,8 +18,10 @@ import type {
 import { useI18n } from '../i18n/I18nContext';
 import { ambientAudio, type SoundscapeDynamics } from '../services/ambientAudio';
 import { musicPlayer } from '../services/musicPlayer';
+import { showNotification } from '../services/notifications';
 import { soundEngine } from '../services/soundEngine';
 import { loadPreferences, savePreferences } from '../services/storage';
+import { useWakeLock } from './useWakeLock';
 
 interface UsePomodoroOptions {
   onSessionCompleted: (session: Session) => void;
@@ -70,8 +72,11 @@ export function usePomodoro({
       if (prefs.soundEnabled) {
         soundEngine.playFlowCue();
       }
+      if (prefs.notifyEnabled) {
+        void showNotification(t.notifyFocusTitle, t.notifyFocusBody);
+      }
     }
-  }, [state.flowCueVersion, prefs.soundEnabled]);
+  }, [state.flowCueVersion, prefs.soundEnabled, prefs.notifyEnabled, t]);
 
   // Gentle cue when break completes naturally
   useEffect(() => {
@@ -80,8 +85,17 @@ export function usePomodoro({
       if (prefs.soundEnabled) {
         soundEngine.playBreakCompleteCue();
       }
+      if (prefs.notifyEnabled) {
+        void showNotification(t.notifyBreakTitle, t.notifyBreakBody);
+      }
     }
-  }, [state.breakCompleteCueVersion, prefs.soundEnabled]);
+  }, [state.breakCompleteCueVersion, prefs.soundEnabled, prefs.notifyEnabled, t]);
+
+  useWakeLock(
+    prefs.keepAwake &&
+      !state.isPaused &&
+      (state.phase === 'FOCUSING' || state.phase === 'FLOW_OVERTIME'),
+  );
 
   // Reactive generative soundscape synced to focus phase and last 2 minutes
   useEffect(() => {
@@ -250,6 +264,14 @@ export function usePomodoro({
     setPrefs((prev) => ({ ...prev, soundEnabled: !prev.soundEnabled }));
   }, []);
 
+  const setNotifyEnabled = useCallback((notifyEnabled: boolean) => {
+    setPrefs((prev) => ({ ...prev, notifyEnabled }));
+  }, []);
+
+  const toggleKeepAwake = useCallback(() => {
+    setPrefs((prev) => ({ ...prev, keepAwake: !prev.keepAwake }));
+  }, []);
+
   const setCustomFocusMinutes = useCallback((minutes: number) => {
     setPrefs((prev) => ({
       ...prev,
@@ -290,6 +312,8 @@ export function usePomodoro({
     finishBreak,
     cancelToIdle,
     toggleSound,
+    setNotifyEnabled,
+    toggleKeepAwake,
     setCustomFocusMinutes,
     setSoundscape,
     setSoundscapeVolume,

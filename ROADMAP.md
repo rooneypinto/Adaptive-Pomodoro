@@ -9,7 +9,7 @@
 - [x] 12 evidence-based ergonomic micro-break exercises with category filters & smart rotation
 - [x] Offline Web Audio synthesis: 3 rain textures, brown noise, ocean waves
 - [x] Focus radio via official-site links (Jango, FluxFM, SomaFM, Radio Paradise, France Musique, Classicals.de) & official Spotify embed
-- [x] "My music": import your own audio files (stored on the device; plays during focus, pauses on breaks, layers with nature sounds)
+- [x] "My playlist": import your own audio files (stored on the device; plays during focus, pauses on breaks, layers with nature sounds)
 - [x] Thought Parking Lot (`Cmd/Ctrl + K`), Daily Cognitive Battery, & 4×4 Cognitive Heatmap
 - [x] 3 switchable layouts: Calm, Peaceful Orbital HUD, and Zen + Living Ambient Mist background
 - [x] 6 languages: English, Portuguese, French, Spanish, German, Luxembourgish

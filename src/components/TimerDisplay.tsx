@@ -11,7 +11,7 @@ import {
   Sparkles,
   X,
 } from 'lucide-react';
-import { useState } from 'react';
+import { useState, type ReactNode } from 'react';
 import {
   calculateProportionalBreakSeconds,
   ENERGY_PRESETS,
@@ -49,6 +49,7 @@ interface TimerDisplayProps {
   onTogglePause: () => void;
   onFinishFocus: () => void;
   onCancel: () => void;
+  playlist?: ReactNode;
 }
 
 export function TimerDisplay({
@@ -66,6 +67,7 @@ export function TimerDisplay({
   onTogglePause,
   onFinishFocus,
   onCancel,
+  playlist,
 }: TimerDisplayProps) {
   const { t } = useI18n();
   const [spotifyOpen, setSpotifyOpen] = useState(false);
@@ -386,6 +388,8 @@ export function TimerDisplay({
           <X className="w-4 h-4" />
         </button>
       </div>
+
+      {playlist && <div className="w-full max-w-lg">{playlist}</div>}
 
       {/* Flow Copilot Utility Strip: Parking Lot + Reactive Rain/Audio + Radio Links + PiP */}
       <div className="calm-card rounded-2xl p-3.5 w-full max-w-lg space-y-3 text-left">

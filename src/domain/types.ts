@@ -18,7 +18,6 @@ export type SoundscapeMode =
   | 'forest'
   | 'rain_light'
   | 'rain_heavy'
-  | 'rain_storm'
   | 'brown'
   | 'ocean';
 
@@ -83,6 +82,8 @@ export interface UserPreferences {
   lastContext: ContextTag;
   layoutMode: LayoutMode;
   soundEnabled: boolean;
+  notifyEnabled: boolean;
+  keepAwake: boolean;
   soundscape: SoundscapeMode;
   soundscapeVolume: number;
   musicEnabled: boolean;

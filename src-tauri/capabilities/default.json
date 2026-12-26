@@ -8,6 +8,8 @@
     "core:default",
     "core:window:allow-start-dragging",
     "global-shortcut:default",
-    "updater:default"
+    "updater:default",
+    "notification:default",
+    "opener:default"
   ]
 }
