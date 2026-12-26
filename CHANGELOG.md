@@ -7,12 +7,14 @@ All notable changes to **Adaptive Pomodoro** are documented in this file.
 - **My music:** import your own audio files. They stay on the device, play during focus, pause on breaks, soften near the end of a session and layer with the nature sounds.
 
 ### Fixed
+- The "Overview" link now uses a relative path, so it works under GitHub Pages.
 - Thunder in "Rain & Thunder" is now audible.
 - Volume sliders have a visible label and value.
 - Nature sounds and imported music no longer play on top of each other.
 - The app showed version 1.2.0; it now reads the version from `package.json`.
 
 ### Changed
+- Settings screen: clearer names, a sound-cues switch, a language list, a one-line description of each layout and no duplicate install button.
 - Pink noise merged into brown noise; the calm pad was replaced by ocean waves.
 - The web app now shows a "new version" notice with a reload button.
 - **Jango links:** now point to Jango's genre pages (Focus, Chill, Classical & Opera).

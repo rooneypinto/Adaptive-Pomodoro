@@ -566,7 +566,7 @@ export function App() {
     { id: 'focus', label: t.focusAbbr, icon: Flame },
     { id: 'audio', label: 'Audio', icon: AudioLines, dot: isAudioPlaying },
     { id: 'insights', label: t.insightsBtn, icon: BarChart3 },
-    { id: 'settings', label: t.layoutLabel, icon: Sliders },
+    { id: 'settings', label: t.settingsLabel, icon: Sliders },
   ];
 
   const shortcutHint =
@@ -936,7 +936,6 @@ export function App() {
                 moodTheme={moodTheme}
                 customFocusMinutes={prefs.customFocusMinutes}
                 soundEnabled={prefs.soundEnabled}
-                canInstallPWA={!isInstalled && !desktopMode}
                 desktopMode={desktopMode}
                 desktopVersion={desktopInfo?.version}
                 desktopOs={desktopOs}
@@ -950,7 +949,6 @@ export function App() {
                 onSelectMoodTheme={setMoodTheme}
                 onSelectCustomMinutes={setCustomFocusMinutes}
                 onToggleSound={toggleSound}
-                onInstallPWA={handleInstallClick}
                 onToggleGlobalShortcut={(enabled) => {
                   void handleToggleGlobalShortcut(enabled);
                 }}

@@ -87,7 +87,7 @@ export function AppInfoModal({
             </button>
           ) : (
             <a
-              href="/about.html"
+              href="./about.html"
               className="inline-flex items-center gap-1 text-xs text-sky-300 hover:text-sky-200 hover:underline"
             >
               Overview &amp; Install Guide <ExternalLink className="w-3 h-3" />
