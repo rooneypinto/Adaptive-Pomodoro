@@ -36,12 +36,12 @@
 
 Download the standalone native desktop app (~9 MB on macOS, ~4 MB on Windows, built with **Tauri v2**, zero browser chrome):
 
-| Platform | Direct Download (v1.4.1) | Size |
+| Platform | Direct Download (v1.5.0) | Size |
 | :--- | :--- | :---: |
-| **macOS** *(Apple Silicon & Intel)* | [**Download Universal `.dmg`**](https://github.com/rooneypinto/Adaptive-Pomodoro/releases/download/v1.4.1/Adaptive.Pomodoro_1.4.1_universal.dmg) | ~9.1 MB |
-| **Windows** *(64-bit)* | [**Download `.exe` Installer**](https://github.com/rooneypinto/Adaptive-Pomodoro/releases/download/v1.4.1/Adaptive.Pomodoro_1.4.1_x64-setup.exe) · [`.msi`](https://github.com/rooneypinto/Adaptive-Pomodoro/releases/download/v1.4.1/Adaptive.Pomodoro_1.4.1_x64_en-US.msi) | ~3.9 MB |
-| **Linux** *(x86\_64)* | [**Download `.deb`**](https://github.com/rooneypinto/Adaptive-Pomodoro/releases/download/v1.4.1/Adaptive.Pomodoro_1.4.1_amd64.deb) · [`.rpm`](https://github.com/rooneypinto/Adaptive-Pomodoro/releases/download/v1.4.1/Adaptive.Pomodoro-1.4.1-1.x86_64.rpm) · [`.AppImage`](https://github.com/rooneypinto/Adaptive-Pomodoro/releases/download/v1.4.1/Adaptive.Pomodoro_1.4.1_amd64.AppImage) | ~5.2 MB (`.deb`/`.rpm`) · ~80 MB (`.AppImage`) |
-| **Android** *(sideload)* | [**Download `.apk`**](https://github.com/rooneypinto/Adaptive-Pomodoro/releases/download/v1.4.1/Adaptive.Pomodoro_1.4.1_android.apk) | ~5.8 MB |
+| **macOS** *(Apple Silicon & Intel)* | [**Download Universal `.dmg`**](https://github.com/rooneypinto/Adaptive-Pomodoro/releases/download/v1.5.0/Adaptive.Pomodoro_1.5.0_universal.dmg) | ~9.1 MB |
+| **Windows** *(64-bit)* | [**Download `.exe` Installer**](https://github.com/rooneypinto/Adaptive-Pomodoro/releases/download/v1.5.0/Adaptive.Pomodoro_1.5.0_x64-setup.exe) · [`.msi`](https://github.com/rooneypinto/Adaptive-Pomodoro/releases/download/v1.5.0/Adaptive.Pomodoro_1.5.0_x64_en-US.msi) | ~3.9 MB |
+| **Linux** *(x86\_64)* | [**Download `.deb`**](https://github.com/rooneypinto/Adaptive-Pomodoro/releases/download/v1.5.0/Adaptive.Pomodoro_1.5.0_amd64.deb) · [`.rpm`](https://github.com/rooneypinto/Adaptive-Pomodoro/releases/download/v1.5.0/Adaptive.Pomodoro-1.5.0-1.x86_64.rpm) · [`.AppImage`](https://github.com/rooneypinto/Adaptive-Pomodoro/releases/download/v1.5.0/Adaptive.Pomodoro_1.5.0_amd64.AppImage) | ~5.2 MB (`.deb`/`.rpm`) · ~80 MB (`.AppImage`) |
+| **Android** *(sideload)* | [**Download `.apk`**](https://github.com/rooneypinto/Adaptive-Pomodoro/releases/download/v1.5.0/Adaptive.Pomodoro_1.5.0_android.apk) | ~5.8 MB |
 | **Verification** | [**`SHA256SUMS.txt`**](https://github.com/rooneypinto/Adaptive-Pomodoro/releases/latest/download/SHA256SUMS.txt) · [All Releases](https://github.com/rooneypinto/Adaptive-Pomodoro/releases/latest) | — |
 
 * **macOS:** Open the `.dmg` and drag **Adaptive Pomodoro** into **Applications**. On first launch (unsigned open-source build), allow it via **System Settings → Privacy & Security → Open Anyway**, or run:
