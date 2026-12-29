@@ -22,7 +22,7 @@
 
 ## App Views
 
-| Home Dial & Energy Check-in | Peaceful Orbital HUD (Focus) |
+| Home Dial & Automatic Energy | Peaceful Orbital HUD (Focus) |
 | :---: | :---: |
 | ![Home Dial](./public/assets/screenshots/view-home-dial.png) | ![Orbital HUD Focus](./public/assets/screenshots/view-orbital-focus.png) |
 
