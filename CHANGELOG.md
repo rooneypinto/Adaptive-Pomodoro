@@ -2,6 +2,17 @@
 
 All notable changes to **Adaptive Pomodoro** are documented in this file.
 
+## [1.5.0] - 2026-12-29
+
+### Added
+- **Zero-Friction Automatic Energy Tracking (default):** Infers post-session energy (`drained` / `steady` / `energized`) and predicts the next focus cycle 100% locally from passive timer behavior (completion ratio, focus pauses, silent flow overtime, session chaining, and time-of-day patterns).
+- **Discreet Auto-First UI:** Hides the 3 manual energy cards on the home screen by default behind a calm `Auto` rhythm pill; break screens show a collapsed `Auto` feeling pill with a 1-tap `Adjust` override, and Settings includes an **Automatic energy** toggle to restore manual cards anytime.
+- **Simplified Chinese (`简体中文` / `zh`) localization:** Full UI and guided break mission translations with automatic browser language detection and full i18n parity test coverage.
+- **RTHK Radio 4 (`香港第四台`) official external link** added alongside existing external focus radio links.
+
+### Changed
+- Bottom dock Audio tab label is now localized across all 7 languages (`Áudio`, `Audio`, `音频`).
+
 ## [1.4.1] - 2026-12-27
 
 ### Fixed

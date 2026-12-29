@@ -39,6 +39,7 @@ import { JarvisOrbitalRing } from './JarvisOrbitalRing';
 interface BreakViewProps {
   state: TimerState;
   layoutMode: 'calm' | 'jarvis' | 'zen';
+  autoEnergyMode: boolean;
   parkedThoughts: ParkedThought[];
   onToggleThought: (id: string) => void;
   onRemoveThought: (id: string) => void;
@@ -83,6 +84,7 @@ function pickInitialMissionIndex(missionIds: string[]): number {
 export function BreakView({
   state,
   layoutMode,
+  autoEnergyMode,
   parkedThoughts,
   onToggleThought,
   onRemoveThought,
@@ -109,7 +111,10 @@ export function BreakView({
   const [missionDone, setMissionDone] = useState(false);
   const [guideCountdown, setGuideCountdown] = useState<number | null>(null);
   const [selectedFeeling, setSelectedFeeling] =
-    useState<PostSessionFeeling | null>(null);
+    useState<PostSessionFeeling | null>(
+      () => state.activeSession?.energia_final ?? null,
+    );
+  const [overrideOpen, setOverrideOpen] = useState(false);
 
   const mission = missions[missionIndex % missions.length];
   const MissionIcon = MISSION_ICONS[mission.type];
@@ -426,29 +431,49 @@ export function BreakView({
         </div>
       )}
 
-      {/* Optional 1-Tap Post-Session Energy Reflection */}
+      {/* Post-Session Energy Reflection (Discreet Auto Pill or 1-Tap Manual Override) */}
       {state.activeSession && (
         <div className="flex flex-wrap items-center justify-center gap-2 text-xs text-amber-100/75">
-          <span>{t.feelingPrompt}</span>
-          <div className="flex items-center gap-1.5">
-            {FEELING_IDS.map((fid) => {
-              const active = selectedFeeling === fid;
-              return (
-                <button
-                  key={fid}
-                  type="button"
-                  onClick={() => handleFeelingClick(fid)}
-                  className={`px-2.5 py-1 rounded-full transition-colors cursor-pointer border ${
-                    active
-                      ? 'bg-amber-400/25 border-amber-300/60 text-amber-50'
-                      : 'bg-amber-950/40 border-amber-400/20 text-amber-200/75 hover:text-amber-100'
-                  }`}
-                >
-                  {t.feelings[fid]}
-                </button>
-              );
-            })}
-          </div>
+          {autoEnergyMode && !overrideOpen && selectedFeeling ? (
+            <button
+              type="button"
+              data-testid="auto-feeling-pill"
+              onClick={() => setOverrideOpen(true)}
+              className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-amber-950/40 hover:bg-amber-900/45 border border-amber-400/25 text-amber-100/85 transition-colors cursor-pointer"
+            >
+              <span className="text-amber-300/90 font-medium">
+                {t.autoEnergyBadge}:
+              </span>
+              <span>{t.feelings[selectedFeeling]}</span>
+              <span className="text-amber-200/50">·</span>
+              <span className="underline decoration-amber-300/40 underline-offset-2 text-amber-200/80">
+                {t.autoEnergyOverrideBtn}
+              </span>
+            </button>
+          ) : (
+            <>
+              <span>{t.feelingPrompt}</span>
+              <div className="flex items-center gap-1.5">
+                {FEELING_IDS.map((fid) => {
+                  const active = selectedFeeling === fid;
+                  return (
+                    <button
+                      key={fid}
+                      type="button"
+                      onClick={() => handleFeelingClick(fid)}
+                      className={`px-2.5 py-1 rounded-full transition-colors cursor-pointer border ${
+                        active
+                          ? 'bg-amber-400/25 border-amber-300/60 text-amber-50'
+                          : 'bg-amber-950/40 border-amber-400/20 text-amber-200/75 hover:text-amber-100'
+                      }`}
+                    >
+                      {t.feelings[fid]}
+                    </button>
+                  );
+                })}
+              </div>
+            </>
+          )}
         </div>
       )}
 

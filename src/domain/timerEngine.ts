@@ -1,3 +1,4 @@
+import { inferPostSessionFeeling } from './energyInference';
 import {
   calculateProportionalBreakSeconds,
   resolveCycleDurations,
@@ -19,6 +20,8 @@ export interface TimerState {
   /** Elapsed break seconds */
   elapsedBreakSeconds: number;
   isPaused: boolean;
+  /** Number of pauses triggered during the current focus session */
+  pauseCount: number;
   /** Wall-clock ms when the current active run segment started (null when paused or IDLE) */
   runStartedAtMs: number | null;
   /** Seconds accumulated before the current run segment (across pauses) */
@@ -63,6 +66,7 @@ export function createInitialTimerState(defaultContext: ContextTag = 'code'): Ti
     breakDurationSeconds: 5 * 60,
     elapsedBreakSeconds: 0,
     isPaused: false,
+    pauseCount: 0,
     runStartedAtMs: null,
     accumulatedSeconds: 0,
     activeSession: null,
@@ -112,6 +116,7 @@ export function timerReducer(state: TimerState, action: TimerAction): TimerState
         breakDurationSeconds: defaultBreakSeconds,
         elapsedBreakSeconds: 0,
         isPaused: false,
+        pauseCount: 0,
         runStartedAtMs: action.nowMs,
         accumulatedSeconds: 0,
         activeSession: null,
@@ -226,6 +231,7 @@ export function timerReducer(state: TimerState, action: TimerAction): TimerState
       return {
         ...state,
         isPaused: true,
+        pauseCount: state.pauseCount + 1,
         runStartedAtMs: null,
         accumulatedSeconds: elapsedNow,
         elapsedFocusSeconds: elapsedNow,
@@ -251,15 +257,25 @@ export function timerReducer(state: TimerState, action: TimerAction): TimerState
         state.energy,
       );
 
+      const inferredFeeling = inferPostSessionFeeling({
+        plannedSeconds: state.plannedFocusSeconds,
+        actualSeconds: totalFocusSeconds,
+        flowOvertimeSeconds: flowExtra,
+        pauseCount: state.pauseCount,
+      });
+
       const completedSession: Session = {
         id: action.sessionId,
         categoria: state.context,
         energia_inicial: state.energy,
+        energia_final: inferredFeeling,
+        energia_origem: 'auto',
         ...(state.intention ? { intencao: state.intention } : {}),
         duracao_planejada: state.plannedFocusSeconds,
         duracao_real: totalFocusSeconds,
         tempo_flow_extra: flowExtra,
         duracao_pausa: breakDurationSeconds,
+        pausas: state.pauseCount,
         timestamp: new Date(action.nowMs).toISOString(),
       };
 
@@ -271,6 +287,7 @@ export function timerReducer(state: TimerState, action: TimerAction): TimerState
         breakDurationSeconds,
         elapsedBreakSeconds: 0,
         isPaused: false,
+        pauseCount: 0,
         runStartedAtMs: action.nowMs,
         accumulatedSeconds: 0,
         activeSession: completedSession,

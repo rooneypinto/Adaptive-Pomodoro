@@ -15,4 +15,5 @@ export const EXTERNAL_RADIO_LINKS: ExternalMusicLink[] = [
   { id: 'radioparadise', label: 'Radio Paradise', url: 'https://radioparadise.com' },
   { id: 'france-musique', label: 'France Musique', url: 'https://www.radiofrance.fr/francemusique' },
   { id: 'classicals', label: 'Classicals.de', url: 'https://www.classicals.de/' },
+  { id: 'rthk-radio4', label: 'RTHK Radio 4 (香港第四台)', url: 'https://www.rthk.hk/radio/radio4' },
 ];

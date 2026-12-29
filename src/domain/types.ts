@@ -1,5 +1,7 @@
 export type EnergyLevel = 'low' | 'medium' | 'high';
 
+export type EnergyOrigin = 'auto' | 'manual';
+
 export type PostSessionFeeling = 'drained' | 'steady' | 'energized';
 
 export type ContextTag = 'code' | 'study' | 'writing' | 'other';
@@ -33,11 +35,13 @@ export interface Session {
   categoria: ContextTag;
   energia_inicial: EnergyLevel;
   energia_final?: PostSessionFeeling;
+  energia_origem?: EnergyOrigin;
   intencao?: string;
   duracao_planejada: number; // seconds
   duracao_real: number;      // seconds (total focused time)
   tempo_flow_extra: number;  // seconds spent in FLOW_OVERTIME
   duracao_pausa: number;     // seconds (computed proportionally, e.g., 5:1)
+  pausas?: number;           // number of focus pauses during the session
   timestamp: string;         // ISO 8601
 }
 
@@ -90,4 +94,5 @@ export interface UserPreferences {
   musicVolume: number; // 0..1 // 0..1
   customFocusMinutes: number; // used when user customizes Medium/High duration
   useCustomForStandard: boolean;
+  autoEnergyMode: boolean;
 }

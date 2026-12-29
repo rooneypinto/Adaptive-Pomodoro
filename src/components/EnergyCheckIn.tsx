@@ -11,6 +11,7 @@ import {
 } from 'lucide-react';
 import { useState } from 'react';
 import type { CopilotSuggestion } from '../domain/copilotInsights';
+import type { NextEnergyPrediction } from '../domain/energyInference';
 import {
   CONTEXT_OPTIONS,
   ENERGY_PRESETS,
@@ -25,6 +26,8 @@ interface EnergyCheckInProps {
   layoutMode: LayoutMode;
   customFocusMinutes: number;
   useCustomForStandard: boolean;
+  autoEnergyMode: boolean;
+  prediction: NextEnergyPrediction;
   suggestion: CopilotSuggestion | null;
   onSelectContext: (context: ContextTag) => void;
   onSelectCustomMinutes: (minutes: number) => void;
@@ -52,6 +55,8 @@ export function EnergyCheckIn({
   layoutMode,
   customFocusMinutes,
   useCustomForStandard,
+  autoEnergyMode,
+  prediction,
   suggestion,
   onSelectContext,
   onSelectCustomMinutes,
@@ -62,13 +67,31 @@ export function EnergyCheckIn({
   const [intention, setIntention] = useState('');
 
   const energyLevels: EnergyLevel[] = ['low', 'medium', 'high'];
+  const activeEnergy: EnergyLevel = autoEnergyMode
+    ? prediction.energy
+    : selectedEnergy;
+  const effectiveCustomMinutes = autoEnergyMode
+    ? prediction.suggestedMinutes ??
+      (useCustomForStandard ? customFocusMinutes : undefined)
+    : useCustomForStandard
+      ? customFocusMinutes
+      : undefined;
 
   const { focusSeconds, defaultBreakSeconds } = resolveCycleDurations(
-    selectedEnergy,
-    useCustomForStandard ? customFocusMinutes : undefined,
+    activeEnergy,
+    effectiveCustomMinutes,
   );
   const focusMin = Math.round(focusSeconds / 60);
   const breakMin = Math.round(defaultBreakSeconds / 60);
+
+  const handleStartPrimary = () => {
+    onStartSession(activeEnergy, {
+      ...(autoEnergyMode && prediction.suggestedMinutes
+        ? { customMinutesOverride: prediction.suggestedMinutes }
+        : {}),
+      intention,
+    });
+  };
 
   const handleApplySuggestion = () => {
     if (!suggestion) return;
@@ -150,9 +173,9 @@ export function EnergyCheckIn({
         {layoutMode === 'jarvis' ? (
           <JarvisOrbitalRing
             progress={0.75}
-            variant={selectedEnergy === 'high' ? 'flow' : 'focus'}
+            variant={activeEnergy === 'high' ? 'flow' : 'focus'}
             isPaused={false}
-            telemetryTop={`${t.energy[selectedEnergy].badge.toUpperCase()}`}
+            telemetryTop={`${t.energy[activeEnergy].badge.toUpperCase()}`}
             telemetryBottom={`${focusMin}M ${t.focusAbbr.toUpperCase()} • ${breakMin}M ${t.breakAbbr.toUpperCase()}`}
           >
             <span className="font-timer text-5xl font-light tracking-tight text-slate-100">
@@ -161,7 +184,7 @@ export function EnergyCheckIn({
             <button
               type="button"
               data-testid="start-focus-primary"
-              onClick={() => onStartSession(selectedEnergy, { intention })}
+              onClick={handleStartPrimary}
               className="mt-3 inline-flex items-center gap-1.5 px-5 py-2 rounded-full text-xs font-medium bg-teal-400/20 hover:bg-teal-400/30 border border-teal-300/50 text-teal-100 transition-all hover:scale-105 cursor-pointer"
             >
               <Play className="w-3.5 h-3.5 fill-current" />
@@ -184,7 +207,7 @@ export function EnergyCheckIn({
                 cy="112"
                 r="102"
                 fill="none"
-                stroke={selectedEnergy === 'low' ? '#fcd34d' : selectedEnergy === 'high' ? '#5eead4' : '#7dd3fc'}
+                stroke={activeEnergy === 'low' ? '#fcd34d' : activeEnergy === 'high' ? '#5eead4' : '#7dd3fc'}
                 strokeWidth="4"
                 strokeLinecap="round"
                 strokeDasharray="480 641"
@@ -193,7 +216,7 @@ export function EnergyCheckIn({
             </svg>
             <div className="absolute inset-0 flex flex-col items-center justify-center">
               <span className="text-[10px] uppercase tracking-[0.2em] text-slate-400 mb-1">
-                {t.energy[selectedEnergy].badge}
+                {t.energy[activeEnergy].badge}
               </span>
               <span className="font-timer text-5xl font-light tracking-tight text-slate-100">
                 {String(focusMin).padStart(2, '0')}:00
@@ -204,7 +227,7 @@ export function EnergyCheckIn({
               <button
                 type="button"
                 data-testid="start-focus-primary"
-                onClick={() => onStartSession(selectedEnergy, { intention })}
+                onClick={handleStartPrimary}
                 className="mt-3 inline-flex items-center gap-1.5 px-5 py-2 rounded-full text-xs font-medium bg-sky-400/20 hover:bg-sky-400/30 border border-sky-300/50 text-sky-100 transition-all hover:scale-105 cursor-pointer"
               >
                 <Play className="w-3.5 h-3.5 fill-current" />
@@ -215,59 +238,75 @@ export function EnergyCheckIn({
         )}
       </div>
 
-      {/* Tactile Energy Level Selector (Tap to select or double-action launch) */}
+      {/* Discreet Auto-Detected Rhythm Pill OR Manual Energy Selector */}
       <div className="w-full space-y-2">
-        <div className="flex items-center justify-between px-1">
-          <span className="text-[10px] font-medium uppercase tracking-[0.14em] text-slate-400">
-            {t.energyLevelLabel}
-          </span>
-        </div>
-        <div className="grid grid-cols-3 gap-2">
-          {energyLevels.map((level) => {
-            const preset = ENERGY_PRESETS[level];
-            const copy = t.energy[level];
-            const Icon = ENERGY_ICONS[level];
-            const active = selectedEnergy === level;
-            const { focusSeconds: fs } = resolveCycleDurations(
-              level,
-              useCustomForStandard ? customFocusMinutes : undefined,
-            );
+        {autoEnergyMode ? (
+          <div
+            data-testid="auto-energy-pill"
+            className="w-full rounded-xl px-3.5 py-2 flex items-center justify-center gap-2 bg-slate-950/35 border border-slate-700/40 text-xs text-slate-300"
+          >
+            <Sparkles className="w-3.5 h-3.5 text-teal-300 shrink-0" />
+            <span className="font-medium text-teal-200">{t.autoEnergyBadge}</span>
+            <span className="text-slate-500">·</span>
+            <span className="truncate">{t.autoEnergyReasons[prediction.reason]}</span>
+            <span className="text-slate-500">·</span>
+            <span className="font-timer text-slate-200 shrink-0">{focusMin}m</span>
+          </div>
+        ) : (
+          <>
+            <div className="flex items-center justify-between px-1">
+              <span className="text-[10px] font-medium uppercase tracking-[0.14em] text-slate-400">
+                {t.energyLevelLabel}
+              </span>
+            </div>
+            <div className="grid grid-cols-3 gap-2">
+              {energyLevels.map((level) => {
+                const preset = ENERGY_PRESETS[level];
+                const copy = t.energy[level];
+                const Icon = ENERGY_ICONS[level];
+                const active = selectedEnergy === level;
+                const { focusSeconds: fs } = resolveCycleDurations(
+                  level,
+                  useCustomForStandard ? customFocusMinutes : undefined,
+                );
 
-            return (
-              <button
-                key={level}
-                type="button"
-                data-testid={`start-energy-${level}`}
-                onClick={() => {
-                  if (active) {
-                    onStartSession(level, { intention });
-                  } else {
-                    setSelectedEnergy(level);
-                  }
-                }}
-                className={`rounded-2xl px-3 py-2.5 text-center flex flex-col items-center gap-1 transition-all cursor-pointer border ${
-                  active
-                    ? 'bg-sky-400/18 border-sky-300/50 text-slate-50 shadow-sm'
-                    : 'bg-slate-950/35 border-slate-700/40 text-slate-400 hover:text-slate-200 hover:border-slate-600/60'
-                }`}
-              >
-                <Icon
-                  className={`w-4 h-4 ${
-                    level === 'low'
-                      ? 'text-amber-300'
-                      : level === 'high'
-                        ? 'text-teal-300'
-                        : 'text-sky-300'
-                  }`}
-                />
-                <span className="text-xs font-medium">{copy.label}</span>
-                <span className="font-timer text-[10px] opacity-75">
-                  {preset.percentageLabel} · {Math.round(fs / 60)}m
-                </span>
-              </button>
-            );
-          })}
-        </div>
+                return (
+                  <button
+                    key={level}
+                    type="button"
+                    data-testid={`start-energy-${level}`}
+                    onClick={() => {
+                      if (active) {
+                        onStartSession(level, { intention });
+                      } else {
+                        setSelectedEnergy(level);
+                      }
+                    }}
+                    className={`rounded-2xl px-3 py-2.5 text-center flex flex-col items-center gap-1 transition-all cursor-pointer border ${
+                      active
+                        ? 'bg-sky-400/18 border-sky-300/50 text-slate-50 shadow-sm'
+                        : 'bg-slate-950/35 border-slate-700/40 text-slate-400 hover:text-slate-200 hover:border-slate-600/60'
+                    }`}
+                  >
+                    <Icon
+                      className={`w-4 h-4 ${
+                        level === 'low'
+                          ? 'text-amber-300'
+                          : level === 'high'
+                            ? 'text-teal-300'
+                            : 'text-sky-300'
+                      }`}
+                    />
+                    <span className="text-xs font-medium">{copy.label}</span>
+                    <span className="font-timer text-[10px] opacity-75">
+                      {preset.percentageLabel} · {Math.round(fs / 60)}m
+                    </span>
+                  </button>
+                );
+              })}
+            </div>
+          </>
+        )}
 
         {/* Optional 1-Line Intention */}
         <input

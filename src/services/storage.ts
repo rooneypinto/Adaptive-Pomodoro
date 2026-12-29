@@ -18,6 +18,7 @@ export const DEFAULT_PREFERENCES: UserPreferences = {
   musicVolume: 0.5,
   customFocusMinutes: 25,
   useCustomForStandard: false,
+  autoEnergyMode: true,
 };
 
 function openDatabase(): Promise<IDBDatabase | null> {

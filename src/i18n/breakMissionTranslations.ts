@@ -392,4 +392,67 @@ export const BREAK_MISSION_TRANSLATIONS: Record<Locale, BreakMissionLocalePack> 
       },
     },
   },
+
+  zh: {
+    categories: {
+      all: '全部',
+      hands: '手部与手腕',
+      arms: '肩颈与手臂',
+      stand: '起身活动',
+      mind: '护眼与静心',
+    },
+    startTimerBtn: (s) => `开始 ${s} 秒引导`,
+    timerRunningLabel: (s) => `剩余 ${s} 秒 — 保持轻柔呼吸...`,
+    ergonomicTip: '轻柔拉伸至微感舒缓即可，切勿勉强拉痛。',
+    missions: {
+      'wrist-flexor-extensor': {
+        title: '手腕与前臂放松',
+        desc: '向前伸直一只手臂，掌心向上，轻拉手指保持 15 秒；再翻掌向下轻压手背，然后换另一侧。',
+      },
+      'prayer-tendon-glide': {
+        title: '合掌手腕拉伸',
+        desc: '双手在胸前合十，前臂保持水平，缓慢将双手向腰部下移直到手腕微感拉伸，保持 10 秒，重复 3 次。',
+      },
+      'finger-thumb-glides': {
+        title: '手指舒展与甩手放松',
+        desc: '十指用力张开 5 秒，轻轻收拢成虚拳，双向缓慢转动手腕，最后轻甩双手释放打字疲劳。',
+      },
+      'shoulder-rolls': {
+        title: '肩胛收紧与绕肩',
+        desc: '坐直或站直，双肩缓慢向上、向后、向下画圈 8 次，轻轻夹紧肩胛骨打开胸腔。',
+      },
+      'overhead-reach': {
+        title: '双手举顶伸展',
+        desc: '十指交叉，掌心翻转朝向天花板，双臂伸直向上充分延展 20 秒，同时做 2–3 次缓慢深呼吸。',
+      },
+      'neck-stretch': {
+        title: '肩颈舒缓',
+        desc: '双肩自然下沉远离耳朵，头部向左右两侧各轻柔倾斜 15 秒。',
+      },
+      'stand-and-relax': {
+        title: '起身全身重置',
+        desc: '完全离开座椅，走出书桌几步，双臂自然垂落，做 3 次缓慢的腹式呼吸放松全身姿态。',
+      },
+      'calf-pumps': {
+        title: '站立提踵与短距离走动',
+        desc: '起身站立，缓慢踮起脚尖再轻落回脚跟，重复 12 次促进下肢循环，随后走动片刻。',
+      },
+      hydrate: {
+        title: '起身喝水',
+        desc: '离开书桌去接一整杯水，远离手机与屏幕，慢慢喝完。',
+      },
+      'breathing-60s': {
+        title: '引导式呼吸（60 秒）',
+        desc: '吸气 4 秒、轻屏 4 秒、缓呼 6 秒，让神经系统从紧绷中平复下来。',
+      },
+      'eye-20-20-20': {
+        title: '20-20-20 护眼法则',
+        desc: '将视线从屏幕移开，远眺至少 6 米外的物体 20 秒，缓解视疲劳。',
+      },
+      'jaw-face-relax': {
+        title: '下颌与面部放松',
+        desc: '松开紧咬的牙关，让舌尖自然离开上颚，舒展眉心，缓慢眨眼 10 次。',
+      },
+    },
+  },
 };

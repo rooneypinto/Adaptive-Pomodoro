@@ -137,4 +137,63 @@ describe('timerReducer state machine', () => {
     expect(state.elapsedFocusSeconds).toBe(60);
     expect(formatTimeMMSS(getFocusRemainingSeconds(state))).toBe('24:00');
   });
+
+  it('tracks focus pauses (not break pauses) and auto-populates energia_final and energia_origem on FINISH_FOCUS', () => {
+    const t0 = 1_700_000_000_000;
+    let state = createInitialTimerState('code');
+
+    state = timerReducer(state, {
+      type: 'START_FOCUS',
+      energy: 'medium',
+      context: 'code',
+      nowMs: t0,
+    });
+    expect(state.pauseCount).toBe(0);
+
+    // Pause and resume 3 times during focus
+    state = timerReducer(state, { type: 'TOGGLE_PAUSE', nowMs: t0 + 60_000 });
+    expect(state.pauseCount).toBe(1);
+    state = timerReducer(state, { type: 'TOGGLE_PAUSE', nowMs: t0 + 70_000 });
+    expect(state.pauseCount).toBe(1);
+
+    state = timerReducer(state, { type: 'TOGGLE_PAUSE', nowMs: t0 + 120_000 });
+    state = timerReducer(state, { type: 'TOGGLE_PAUSE', nowMs: t0 + 130_000 });
+    state = timerReducer(state, { type: 'TOGGLE_PAUSE', nowMs: t0 + 180_000 });
+    state = timerReducer(state, { type: 'TOGGLE_PAUSE', nowMs: t0 + 190_000 });
+    expect(state.pauseCount).toBe(3);
+
+    state = timerReducer(state, {
+      type: 'FINISH_FOCUS',
+      nowMs: t0 + 190_000 + 25 * 60 * 1000,
+      sessionId: 'sess-paused',
+    });
+    expect(state.activeSession?.pausas).toBe(3);
+    expect(state.activeSession?.energia_final).toBe('drained');
+    expect(state.activeSession?.energia_origem).toBe('auto');
+
+    // Pausing during BREAK must not increment pauseCount
+    const breakPausesBefore = state.pauseCount;
+    state = timerReducer(state, {
+      type: 'TOGGLE_PAUSE',
+      nowMs: t0 + 190_000 + 25 * 60 * 1000 + 10_000,
+    });
+    expect(state.pauseCount).toBe(breakPausesBefore);
+
+    // New focus session resets pauseCount to 0 and +6m flow infers 'energized'
+    state = timerReducer(state, {
+      type: 'START_FOCUS',
+      energy: 'medium',
+      context: 'code',
+      nowMs: t0 + 5_000_000,
+    });
+    expect(state.pauseCount).toBe(0);
+    state = timerReducer(state, {
+      type: 'FINISH_FOCUS',
+      nowMs: t0 + 5_000_000 + 31 * 60 * 1000,
+      sessionId: 'sess-flow',
+    });
+    expect(state.activeSession?.pausas).toBe(0);
+    expect(state.activeSession?.energia_final).toBe('energized');
+    expect(state.activeSession?.energia_origem).toBe('auto');
+  });
 });

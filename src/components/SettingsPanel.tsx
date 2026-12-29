@@ -49,6 +49,7 @@ interface SettingsPanelProps {
   layoutMode: LayoutMode;
   moodTheme: MoodTheme;
   customFocusMinutes: number;
+  autoEnergyMode: boolean;
   soundEnabled: boolean;
   desktopMode?: boolean;
   desktopVersion?: string;
@@ -62,6 +63,7 @@ interface SettingsPanelProps {
   onSelectLayout: (mode: LayoutMode) => void;
   onSelectMoodTheme: (mood: MoodTheme) => void;
   onSelectCustomMinutes: (mins: number) => void;
+  onToggleAutoEnergy: (enabled: boolean) => void;
   onToggleSound: () => void;
   notifyEnabled: boolean;
   onSetNotify: (enabled: boolean) => void;
@@ -83,6 +85,7 @@ export function SettingsPanel({
   layoutMode,
   moodTheme,
   customFocusMinutes,
+  autoEnergyMode,
   soundEnabled,
   desktopMode = false,
   desktopVersion,
@@ -96,6 +99,7 @@ export function SettingsPanel({
   onSelectLayout,
   onSelectMoodTheme,
   onSelectCustomMinutes,
+  onToggleAutoEnergy,
   onToggleSound,
   notifyEnabled,
   onSetNotify,
@@ -239,6 +243,32 @@ export function SettingsPanel({
               );
             })}
           </div>
+        </div>
+
+        <div className="pt-2.5 border-t border-slate-800 flex items-center justify-between gap-3">
+          <div className="space-y-0.5 min-w-0">
+            <span className="inline-flex items-center gap-1.5 text-xs font-medium text-slate-200">
+              <Sparkles className="w-3.5 h-3.5 text-teal-300 shrink-0" />
+              {t.autoEnergyToggleLabel}
+            </span>
+            <p className="text-[11px] text-slate-400 leading-snug">
+              {t.autoEnergyToggleDesc}
+            </p>
+          </div>
+          <button
+            type="button"
+            role="switch"
+            aria-checked={autoEnergyMode}
+            data-testid="toggle-auto-energy"
+            onClick={() => onToggleAutoEnergy(!autoEnergyMode)}
+            className={`inline-flex items-center px-3 py-1.5 rounded-xl text-xs font-medium border transition-colors cursor-pointer shrink-0 ${
+              autoEnergyMode
+                ? 'bg-teal-400/20 border-teal-400/50 text-teal-100'
+                : 'bg-slate-900/70 border-slate-700/60 text-slate-400 hover:text-slate-200'
+            }`}
+          >
+            {autoEnergyMode ? 'On' : 'Off'}
+          </button>
         </div>
 
         <div className="pt-2.5 border-t border-slate-800 flex items-center justify-between">

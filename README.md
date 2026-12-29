@@ -7,9 +7,9 @@
 > **A free, open-source, privacy-first, multiplatform Adaptive Pomodoro Companion** that replaces rigid timers and jarring alarms with energy-aware cycles, silent flow overtime, dynamic offline nature soundscapes, focus radio links & Spotify embeds, and active restorative breaks.
 
 [![CI](https://github.com/rooneypinto/Adaptive-Pomodoro/actions/workflows/ci.yml/badge.svg)](https://github.com/rooneypinto/Adaptive-Pomodoro/actions/workflows/ci.yml)
-[![Release v1.4.1](https://img.shields.io/badge/Release-v1.4.1-10b981.svg)](https://github.com/rooneypinto/Adaptive-Pomodoro/releases/latest)
+[![Release v1.5.0](https://img.shields.io/badge/Release-v1.5.0-10b981.svg)](https://github.com/rooneypinto/Adaptive-Pomodoro/releases/latest)
 [![Desktop App](https://img.shields.io/badge/Desktop_App-macOS_%7C_Win_%7C_Linux-5eead4.svg)](#quick-install-macos-linux--windows)
-[![Languages: 6](https://img.shields.io/badge/Languages-PT%20%7C%20EN%20%7C%20FR%20%7C%20ES%20%7C%20DE%20%7C%20LB-a78bfa.svg)](#multilingual-support)
+[![Languages: 7](https://img.shields.io/badge/Languages-PT%20%7C%20EN%20%7C%20FR%20%7C%20ES%20%7C%20DE%20%7C%20LB%20%7C%20ZH-a78bfa.svg)](#multilingual-support)
 [![Local-First](https://img.shields.io/badge/Privacy-100%25%20Local--First-34d399.svg)](./docs/SAFETY_AND_ETHICS.md)
 [![Stars](https://img.shields.io/github/stars/rooneypinto/Adaptive-Pomodoro?style=social)](https://github.com/rooneypinto/Adaptive-Pomodoro/stargazers)
 [![Node.js >= 20](https://img.shields.io/badge/node-%3E%3D20-339933?logo=node.js&logoColor=white)](./package.json)
@@ -70,7 +70,7 @@ The **Android** app is available as an `.apk`; store listings and a native **iOS
 
 ## Highlights
 
-* **1–2 Click Energy Check-in:** Pick your context (`Code`, `Study`, `Writing`, `Admin/Meetings`) and energy (`Low ~30%`, `Medium ~70%`, `High 100%`). Low energy automatically suggests a gentle **10m / 3m Micro-Pomodoro**.
+* **Zero-Friction Automatic Energy Tracking (Default):** No mandatory check-in forms. Hit **Start** in 1 click—the app infers your energy passively from timer behavior (completion ratio, pauses, silent flow overtime, session chaining, and time-of-day patterns) and adapts your next block automatically. You can still tap **Adjust** on any break or switch back to manual 3-card check-ins in **Settings**.
 * **Silent Overtime (Flow Protection):** At `00:00`, there is no harsh alarm—only a soft harmonic cue as the timer counts up (`+00:01`, `+00:02`...) to protect deep flow. Ending focus scales your break proportionally (`5:1` ratio).
 * **3 Switchable Layouts:**
   * **Calm:** Classic minimalist single-ring Calm Tech interface.
@@ -81,12 +81,28 @@ The **Android** app is available as an `.apk`; store listings and a native **iOS
   * Plus an optional **Forest (recorded)** layer built from **public-domain field recordings** (see [CREDITS.md](./CREDITS.md))—the one non-synthesized option, for when you want the real thing.
 * **My playlist:** import your own audio files; they stay on your device, play during focus and pause on breaks.
 * **Focus radio links & Spotify:**
-  * Quick links to the official sites of **Jango**, **FluxFM**, **SomaFM**, **Radio Paradise**, **France Musique** and **Classicals.de** (opened in a new tab; the app does not host or redistribute their audio, and it does not pause them on breaks).
+  * Quick links to the official sites of **Jango**, **FluxFM**, **SomaFM**, **Radio Paradise**, **France Musique**, **Classicals.de**, and **RTHK Radio 4 (香港第四台)** (opened in a new tab; the app does not host or redistribute their audio, and it does not pause them on breaks).
   * Official **Spotify Focus Embed Player** (curated playlists + validated custom `open.spotify.com` links).
 * **Active Guided Breaks (Anti-Doomscrolling):** Animated **60s 4-4-6 Breathing Guide**, **20-20-20 Eye Rest countdown**, hydration, and posture stretches.
 * **Thought Parking Lot (`Cmd/Ctrl + K`):** Capture stray thoughts in 2 seconds without leaving flow; review them during your break.
 * **Zero-Surveillance Self-Learning Insights:** Tracks your sustainable **Daily Cognitive Battery**, surfaces burnout & peak-flow nudges locally, and plots a **4×4 Cognitive Heatmap**.
 * **Floating Mini-Timer (Picture-in-Picture):** Pop out an always-on-top mini-timer on desktop browsers.
+
+---
+
+## How Automatic Energy Tracking Works
+
+Adaptive Pomodoro measures energy **100% locally from how you use the timer**—with zero wearables, zero camera/keyboard surveillance, and zero mandatory check-in chores:
+
+1. **After each focus block (post-session inference):**
+   * **Drained:** Stopping early (`< 70%` of planned time) or pausing **3+ times** during focus.
+   * **Energized:** Riding **+5 min or more** in Silent Flow Overtime with `≤ 1` pause.
+   * **Steady:** Completing the planned cycle cleanly without heavy friction.
+2. **Before your next block (automatic adaptation):**
+   * **Recent fatigue:** If your previous chained session (within 20 min) ended *Drained*, the app softens the next cycle to a **10m Micro-Pomodoro**.
+   * **Momentum recovery:** Completing a short *Low* cycle cleanly and chaining another session smoothly steps you back up to a **25m Standard Cycle**.
+   * **Sustained flow & peak windows:** Riding *Energized* flow—or working during a recurring time-of-day peak for that context—scales up to **Deep Focus (25–35m)**.
+3. **Always optional, never locked in:** Every break shows a discreet **Auto** badge with a 1-tap **Adjust** override, and you can toggle back to the classic manual energy cards anytime in **Settings**.
 
 ---
 
@@ -102,6 +118,7 @@ Full UI localization with automatic browser language detection and instant top-b
 | `ES` | Español |
 | `DE` | Deutsch |
 | `LB` | Lëtzebuergesch |
+| `ZH` | 简体中文 (Simplified Chinese) |
 
 ---
 

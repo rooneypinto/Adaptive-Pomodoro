@@ -26,6 +26,7 @@ import {
   getCognitiveBattery,
   getCopilotSuggestion,
 } from './domain/copilotInsights';
+import { predictNextSessionEnergy } from './domain/energyInference';
 import {
   formatOvertime,
   formatTimeMMSS,
@@ -474,6 +475,7 @@ export function App() {
     setMusicVolume,
     setSoundscapeVolume,
     setLayoutMode,
+    setAutoEnergyMode,
   } = usePomodoro({
     onSessionCompleted: (session) => {
       void recordSession(session);
@@ -494,6 +496,10 @@ export function App() {
   const battery = useMemo(() => getCognitiveBattery(sessions), [sessions]);
   const copilotSuggestion = useMemo(
     () => getCopilotSuggestion(sessions, state.context),
+    [sessions, state.context],
+  );
+  const nextEnergyPrediction = useMemo(
+    () => predictNextSessionEnergy(sessions, state.context),
     [sessions, state.context],
   );
 
@@ -570,7 +576,7 @@ export function App() {
 
   const dockTabs: { id: AppTab; label: string; icon: typeof Flame; dot?: boolean }[] = [
     { id: 'focus', label: t.focusAbbr, icon: Flame },
-    { id: 'audio', label: 'Audio', icon: AudioLines, dot: isAudioPlaying },
+    { id: 'audio', label: t.audioTabLabel, icon: AudioLines, dot: isAudioPlaying },
     { id: 'insights', label: t.insightsBtn, icon: BarChart3 },
     { id: 'settings', label: t.settingsLabel, icon: Sliders },
   ];
@@ -871,6 +877,8 @@ export function App() {
                     layoutMode={prefs.layoutMode}
                     customFocusMinutes={prefs.customFocusMinutes}
                     useCustomForStandard={prefs.useCustomForStandard}
+                    autoEnergyMode={prefs.autoEnergyMode}
+                    prediction={nextEnergyPrediction}
                     suggestion={copilotSuggestion}
                     onSelectContext={selectContext}
                     onSelectCustomMinutes={setCustomFocusMinutes}
@@ -911,6 +919,7 @@ export function App() {
                   <BreakView
                     state={state}
                     layoutMode={prefs.layoutMode}
+                    autoEnergyMode={prefs.autoEnergyMode}
                     parkedThoughts={thoughts}
                     onToggleThought={toggleThought}
                     onRemoveThought={removeThought}
@@ -958,6 +967,7 @@ export function App() {
                 layoutMode={prefs.layoutMode}
                 moodTheme={moodTheme}
                 customFocusMinutes={prefs.customFocusMinutes}
+                autoEnergyMode={prefs.autoEnergyMode}
                 soundEnabled={prefs.soundEnabled}
                 desktopMode={desktopMode}
                 desktopVersion={desktopInfo?.version}
@@ -971,6 +981,7 @@ export function App() {
                 onSelectLayout={setLayoutMode}
                 onSelectMoodTheme={setMoodTheme}
                 onSelectCustomMinutes={setCustomFocusMinutes}
+                onToggleAutoEnergy={setAutoEnergyMode}
                 onToggleSound={toggleSound}
                 notifyEnabled={prefs.notifyEnabled}
                 onSetNotify={setNotifyEnabled}

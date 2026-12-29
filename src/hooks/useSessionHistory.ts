@@ -37,7 +37,11 @@ export function useSessionHistory() {
       setSessions((prev) =>
         prev.map((item) => {
           if (item.id === sessionId) {
-            updatedTarget = { ...item, energia_final: feeling };
+            updatedTarget = {
+              ...item,
+              energia_final: feeling,
+              energia_origem: 'manual',
+            };
             return updatedTarget;
           }
           return item;

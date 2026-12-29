@@ -1,4 +1,4 @@
-export type Locale = 'pt' | 'en' | 'fr' | 'es' | 'de' | 'lb';
+export type Locale = 'pt' | 'en' | 'fr' | 'es' | 'de' | 'lb' | 'zh';
 
 export const LOCALE_OPTIONS: { code: Locale; short: string; name: string }[] = [
   { code: 'pt', short: 'PT', name: 'Português' },
@@ -7,6 +7,7 @@ export const LOCALE_OPTIONS: { code: Locale; short: string; name: string }[] = [
   { code: 'es', short: 'ES', name: 'Español' },
   { code: 'de', short: 'DE', name: 'Deutsch' },
   { code: 'lb', short: 'LB', name: 'Lëtzebuergesch' },
+  { code: 'zh', short: '中文', name: '简体中文' },
 ];
 
 export interface TranslationDictionary {
@@ -44,6 +45,15 @@ export interface TranslationDictionary {
   checkInSubtitle: string;
   sessionContextLabel: string;
   energyLevelLabel: string;
+  audioTabLabel: string;
+  autoEnergyBadge: string;
+  autoEnergyToggleLabel: string;
+  autoEnergyToggleDesc: string;
+  autoEnergyOverrideBtn: string;
+  autoEnergyReasons: Record<
+    'recent_fatigue' | 'chained_recovery' | 'recent_flow' | 'time_slot_peak' | 'baseline',
+    string
+  >;
   moodThemeLabel: string;
   moodThemes: Record<'daylight' | 'dawn' | 'forest' | 'sunset' | 'ocean', string>;
   languageLabel: string;
@@ -256,6 +266,19 @@ export const TRANSLATIONS: Record<Locale, TranslationDictionary> = {
     checkInSubtitle: 'Escolha o contexto e toque no seu nível de energia para iniciar em 1 clique.',
     sessionContextLabel: 'Atividade de foco',
     energyLevelLabel: 'Nível de energia atual',
+    audioTabLabel: 'Áudio',
+    autoEnergyBadge: 'Auto',
+    autoEnergyToggleLabel: 'Energia automática',
+    autoEnergyToggleDesc:
+      'Infere o ritmo pelo uso do timer (flow, pausas e sequência) e oculta os cartões manuais.',
+    autoEnergyOverrideBtn: 'Ajustar',
+    autoEnergyReasons: {
+      recent_fatigue: 'Ritmo suave após desgaste',
+      chained_recovery: 'Retomando o ritmo',
+      recent_flow: 'Mantendo o embalo de flow',
+      time_slot_peak: 'Janela de pico neste horário',
+      baseline: 'Ritmo equilibrado',
+    },
     moodThemeLabel: 'Clima & Cores',
     languageLabel: 'Idioma',
     moodThemes: {
@@ -490,6 +513,19 @@ export const TRANSLATIONS: Record<Locale, TranslationDictionary> = {
     checkInSubtitle: 'Pick your context and tap an energy level to start in 1 click.',
     sessionContextLabel: 'Focus Activity',
     energyLevelLabel: 'Current Energy Level',
+    audioTabLabel: 'Audio',
+    autoEnergyBadge: 'Auto',
+    autoEnergyToggleLabel: 'Automatic energy',
+    autoEnergyToggleDesc:
+      'Infers your pace from timer behavior (flow overtime, pauses, chaining) and hides manual cards.',
+    autoEnergyOverrideBtn: 'Adjust',
+    autoEnergyReasons: {
+      recent_fatigue: 'Gentle pace after fatigue',
+      chained_recovery: 'Building momentum',
+      recent_flow: 'Riding flow momentum',
+      time_slot_peak: 'Peak window for this hour',
+      baseline: 'Steady rhythm',
+    },
     moodThemeLabel: 'Mood & Colors',
     languageLabel: 'Language',
     moodThemes: {
@@ -724,6 +760,19 @@ export const TRANSLATIONS: Record<Locale, TranslationDictionary> = {
     checkInSubtitle: 'Choisissez le contexte et touchez votre énergie pour démarrer en 1 clic.',
     sessionContextLabel: 'Activité de focus',
     energyLevelLabel: 'Niveau d’énergie actuel',
+    audioTabLabel: 'Audio',
+    autoEnergyBadge: 'Auto',
+    autoEnergyToggleLabel: 'Énergie automatique',
+    autoEnergyToggleDesc:
+      'Déduit votre rythme depuis le minuteur (prolongation, pauses, enchaînement) et masque les cartes manuelles.',
+    autoEnergyOverrideBtn: 'Ajuster',
+    autoEnergyReasons: {
+      recent_fatigue: 'Rythme doux après fatigue',
+      chained_recovery: 'Reprise d’élan',
+      recent_flow: 'Sur la lancée du flow',
+      time_slot_peak: 'Créneau de pic à cette heure',
+      baseline: 'Rythme équilibré',
+    },
     moodThemeLabel: 'Ambiance & Couleurs',
     languageLabel: 'Langue',
     moodThemes: {
@@ -958,6 +1007,19 @@ export const TRANSLATIONS: Record<Locale, TranslationDictionary> = {
     checkInSubtitle: 'Elige el contexto y toca tu nivel de energía para empezar en 1 clic.',
     sessionContextLabel: 'Actividad de enfoque',
     energyLevelLabel: 'Nivel de energía actual',
+    audioTabLabel: 'Audio',
+    autoEnergyBadge: 'Auto',
+    autoEnergyToggleLabel: 'Energía automática',
+    autoEnergyToggleDesc:
+      'Infiere tu ritmo por el uso del temporizador (flow extra, pausas, encadenado) y oculta las tarjetas manuales.',
+    autoEnergyOverrideBtn: 'Ajustar',
+    autoEnergyReasons: {
+      recent_fatigue: 'Ritmo suave tras fatiga',
+      chained_recovery: 'Retomando el impulso',
+      recent_flow: 'Manteniendo el impulso de flow',
+      time_slot_peak: 'Ventana pico a esta hora',
+      baseline: 'Ritmo equilibrado',
+    },
     moodThemeLabel: 'Ambiente y Colores',
     languageLabel: 'Idioma',
     moodThemes: {
@@ -1192,6 +1254,19 @@ export const TRANSLATIONS: Record<Locale, TranslationDictionary> = {
     checkInSubtitle: 'Kontext wählen und Energie antippen — Start mit 1 Klick.',
     sessionContextLabel: 'Fokus-Aktivität',
     energyLevelLabel: 'Aktuelles Energielevel',
+    audioTabLabel: 'Audio',
+    autoEnergyBadge: 'Auto',
+    autoEnergyToggleLabel: 'Automatische Energie',
+    autoEnergyToggleDesc:
+      'Erkennt deinen Rhythmus am Timer-Verhalten (Flow-Verlängerung, Pausen, Serie) und blendet manuelle Karten aus.',
+    autoEnergyOverrideBtn: 'Anpassen',
+    autoEnergyReasons: {
+      recent_fatigue: 'Sanftes Tempo nach Ermüdung',
+      chained_recovery: 'Schwung aufnehmen',
+      recent_flow: 'Im Flow-Schwung bleiben',
+      time_slot_peak: 'Spitzenzeit für diese Stunde',
+      baseline: 'Ausgewogener Rhythmus',
+    },
     moodThemeLabel: 'Stimmung & Farben',
     languageLabel: 'Sprache',
     moodThemes: {
@@ -1426,6 +1501,19 @@ export const TRANSLATIONS: Record<Locale, TranslationDictionary> = {
     checkInSubtitle: 'Wiel de Kontext an tipp op deng Energie fir mat 1 Klick ze starten.',
     sessionContextLabel: 'Fokus-Aktivitéit',
     energyLevelLabel: 'Aktuellt Energieniveau',
+    audioTabLabel: 'Audio',
+    autoEnergyBadge: 'Auto',
+    autoEnergyToggleLabel: 'Automatesch Energie',
+    autoEnergyToggleDesc:
+      'Erkennt däi Rhythmus iwwer den Timer (Flow-Verlängerung, Pausen, Serie) a verstoppt manuell Kaarten.',
+    autoEnergyOverrideBtn: 'Upassen',
+    autoEnergyReasons: {
+      recent_fatigue: 'Rouege Rhythmus no Middegkeet',
+      chained_recovery: 'Rëm a Schwong kommen',
+      recent_flow: 'Am Flow-Schwong bleiwen',
+      time_slot_peak: 'Spëtzenzäit fir dës Auerzäit',
+      baseline: 'Ausgeglachene Rhythmus',
+    },
     moodThemeLabel: 'Stëmmung & Faarwen',
     languageLabel: 'Sprooch',
     moodThemes: {
@@ -1625,11 +1713,259 @@ export const TRANSLATIONS: Record<Locale, TranslationDictionary> = {
     pinOnTopLabel: 'Uewen fixéieren',
     pinnedOnTopLabel: 'Fixéiert',
   },
+
+  zh: {
+    appName: '自适应番茄钟',
+    tagline: '平静专注伙伴',
+    footerLeft: '能量与心流伙伴 • 100% 本地优先',
+    footerRight: '零监控 • 无刺耳闹铃',
+    installApp: '安装应用',
+    insightsBtn: '洞察',
+    layoutLabel: '界面布局',
+    settingsLabel: '设置',
+    soundCuesLabel: '提示音',
+    notifyLabel: '通知提醒',
+    keepAwakeLabel: '专注时保持屏幕常亮',
+    notifyBlocked: '通知已被拦截，请在浏览器或系统设置中允许通知。',
+    notifyFocusTitle: '专注完成',
+    notifyFocusBody: '已进入心流加时，准备好后随时开始休息。',
+    notifyBreakTitle: '休息结束',
+    notifyBreakBody: '准备好开启下一轮专注了。',
+    focusDurationLabel: '专注时长',
+    layoutHints: {
+      calm: '简洁清晰，核心信息一目了然。',
+      jarvis: '计时器置身于柔和旋转的轨道环中。',
+      zen: '极简专注：其余元素在专注时自动淡出。',
+    },
+    layouts: {
+      calm: '平静',
+      jarvis: '轨道仪表',
+      zen: '禅意',
+    },
+
+    checkInEyebrow: '能量与场景签到',
+    checkInTitle: '你现在的精力如何？',
+    checkInSubtitle: '选择任务类型与精力状态，一键开始专注。',
+    sessionContextLabel: '专注场景',
+    energyLevelLabel: '当前精力状态',
+    audioTabLabel: '音频',
+    autoEnergyBadge: '自动',
+    autoEnergyToggleLabel: '自动精力追踪',
+    autoEnergyToggleDesc:
+      '根据计时器行为（心流加时、暂停次数、连续专注）自动推断节奏，隐藏手动选择卡片。',
+    autoEnergyOverrideBtn: '调整',
+    autoEnergyReasons: {
+      recent_fatigue: '疲劳后切换轻缓节奏',
+      chained_recovery: '正在找回专注势头',
+      recent_flow: '延续心流状态',
+      time_slot_peak: '当前时段为高效高峰',
+      baseline: '平稳节奏',
+    },
+    moodThemeLabel: '氛围与配色',
+    languageLabel: '语言',
+    moodThemes: {
+      daylight: '日光',
+      dawn: '晴空',
+      forest: '森林',
+      sunset: '日落',
+      ocean: '午夜',
+    },
+    customizeBtn: '自定义',
+    cycleShort: '周期',
+    intentionPlaceholder: '可选一句话目标（例如：重构登录逻辑）...',
+    customDurationHint: '中/高精力时长（低精力保持 10 分钟微番茄）：',
+    reactiveAudioLabel: '动态自然白噪音',
+    freeRadioLabel: '免费专注电台',
+    offlineBadge: '离线可用',
+    onlineBadge: '需要联网',
+    applySuggestion: '采纳建议 →',
+    startCta: '开始 →',
+    focusAbbr: '专注',
+    breakAbbr: '休息',
+
+    contexts: {
+      code: '编程',
+      study: '学习',
+      writing: '写作',
+      other: '其他',
+    },
+
+    energy: {
+      low: {
+        label: '低精力',
+        badge: '微番茄',
+        desc: '轻柔启动，克服拖延与启动阻力，不给自己太大压力。',
+      },
+      medium: {
+        label: '中精力',
+        badge: '标准周期',
+        desc: '均衡节奏，适合持续稳定的日常工作。',
+      },
+      high: {
+        label: '高精力',
+        badge: '深度专注',
+        desc: '状态极佳——无声加时模式自动守护你的心流。',
+      },
+    },
+
+    energyPrefix: '精力',
+    flowBadge: '无声加时（心流）',
+    pausedLabel: '已暂停',
+    flowExtraLabel: '额外心流时长',
+    focusingLabel: '专注中',
+    totalFocused: '累计专注',
+    goalLabel: '目标',
+    flowBannerTitle: '本轮已完成，不响刺耳闹铃，保护你的心流不被打断。',
+    flowBannerBreakPrefix: '现在结束将按 5:1 比例获得休息时长：',
+    flowSoftCeiling: '温和提醒：你已进入心流加时超过 30 分钟，建议稍后适当休息。',
+    focusBannerPrefix: '倒计时归零后将自动进入无声心流加时。预计休息：',
+    focusBannerSuffix: '',
+    pauseBtn: '暂停',
+    resumeBtn: '继续',
+    finishFlowBtn: '结束心流并休息',
+    finishFocusBtn: '完成并休息',
+    cancelSessionAria: '取消本次专注',
+    parkThoughtBtn: '暂存杂念',
+    miniPlayerOpen: '迷你浮窗',
+    miniPlayerClose: '关闭迷你浮窗',
+
+    soundscapeStatusFlow: '深层氛围（心流）',
+    soundscapeStatusClosing: '轻柔收尾提示',
+    soundscapeStatusActive: '播放中',
+    soundscapes: {
+      off: '静音',
+      forest: '自然森林（实录）',
+      rain_light: '微雨',
+      rain_heavy: '大雨',
+      brown: '微风',
+      ocean: '海浪',
+    },
+    musicTitle: '我的歌单',
+    musicHint: '导入本地音频文件，仅保存在当前设备，专注时自动播放、休息时自动暂停。请仅使用你拥有收听权限的音乐。',
+    musicImport: '导入音乐',
+    musicRemove: '移除',
+    musicError: '无法保存或播放该文件。',
+    volumeLabel: '音量',
+    reloadBtn: '重新加载',
+    externalSitesLabel: '在官方网站免费收听：',
+    radioAttribution: '音频流与音乐归各自电台所有。本应用不托管内容，且与上述平台无隶属关系。',
+
+    parkingTitle: '灵感与杂念暂存箱',
+    parkingPlaceholder: '把突然冒出的想法记在这里，马上回到专注...',
+    parkingHint: '暂存内容只会在下一次休息时浮现。',
+    parkingSave: '保存',
+    parkingCapturedHint: '专注期间记录',
+
+    breakBadge: '主动恢复休息',
+    breakSummaryFocused: '你刚刚专注了',
+    breakSummaryFlow: '心流',
+    breakSummaryRatio: '休息时长按 5:1 比例自动换算。',
+    microMissionEyebrow: '防刷手机微任务',
+    swapMissionBtn: '换一个',
+    eyeCountdownPrefix: '远眺放松：',
+    eyeRestDone: '眼睛已放松！',
+    eyeRestStartBtn: '计时 20 秒',
+    missionDoneLabel: '已完成',
+    missionMarkDoneBtn: '标记完成',
+    feelingPrompt: '这一轮结束后感觉如何？',
+    feelings: {
+      drained: '疲惫',
+      steady: '平稳',
+      energized: '充沛',
+    },
+    resumeBreakBtn: '继续休息',
+    newCycleBtn: '开始新一轮',
+
+    breathDone: '完成',
+    breathDoneMsg: '呼吸练习完成，享受片刻宁静。',
+    breathIdleMsg: '4-4-6 呼吸节奏，60 秒放松身心',
+    breathInspire: '缓慢吸气',
+    breathHold: '轻轻屏息',
+    breathExpire: '缓缓呼气，放松双肩',
+    breathPause: '暂停引导',
+    breathContinue: '继续',
+    breathStart: '开始呼吸',
+    breathReset: '重置',
+
+    missions: {
+      'eye-20-20-20': {
+        title: '20-20-20 护眼法则',
+        desc: '移开视线，眺望至少 6 米外的物体 20 秒，让眼部肌肉彻底放松。',
+      },
+      'breathing-60s': {
+        title: '引导式呼吸（60 秒）',
+        desc: '吸气 4 秒、轻屏 4 秒、缓呼 6 秒，帮助神经系统平静下来。',
+      },
+      'neck-stretch': {
+        title: '肩颈舒展',
+        desc: '双肩自然下沉远离耳朵，头部向左右各轻倾 15 秒，并活动手腕。',
+      },
+      hydrate: {
+        title: '起身喝水',
+        desc: '离开书桌走动几步，远离手机，慢慢喝完一整杯水。',
+      },
+      'posture-reset': {
+        title: '脊柱伸展',
+        desc: '起身站直，双手十指交叉举过头顶，深呼吸并向上舒展 30 秒。',
+      },
+    },
+
+    drawerTitle: '自我洞察与历史记录',
+    drawerSubtitleSingle: '100% 本地保存在浏览器中（1 次专注）',
+    drawerSubtitlePlural: '100% 本地保存在浏览器中（{n} 次专注）',
+    batteryTitle: '今日认知电量',
+    batteryFresh: '电量充沛',
+    batteryBalanced: '可持续节奏',
+    batteryRecharge: '该充电休息了',
+    batterySummary: (f, b) => `今日已专注 ${f} 分钟（建议每日可持续上限 ${b} 分钟）。`,
+    tabHistory: '历史记录',
+    tabHeatmap: '认知热力图',
+    emptyHistoryTitle: '还没有已完成的专注记录。',
+    emptyHistoryDesc: '完成一轮专注后，这里将记录精力、场景与心流加时。',
+    heatmapIntro: '交叉统计不同时段与任务类型，帮你发现最容易进入深度心流的黄金时间。',
+    clearHistoryBtn: '清空本地记录',
+    timeSlots: {
+      morning: '上午',
+      afternoon: '下午',
+      evening: '傍晚',
+      night: '深夜',
+    },
+
+    copilotBurnoutTitle: '防过劳保护',
+    copilotBurnoutMsg: '你最近 2 轮结束后都偏疲惫。试试轻松的 10 分钟微番茄，保持节奏不硬撑。',
+    copilotPeakTitle: '检测到心流高峰时段',
+    copilotPeakMsg: (m, c, s, r) =>
+      `你在${s}（${r}）进行「${c}」时通常会额外进入 +${m} 分钟心流。现在很适合来一轮 35 分钟专注。`,
+
+    desktopSectionTitle: '桌面应用与更新',
+    globalShortcutLabel: '全局快捷键（杂念暂存箱）',
+    globalShortcutDesc: '在任意界面呼出窗口并直接聚焦到杂念暂存箱。',
+    globalShortcutActive: '已启用',
+    globalShortcutDisabled: '已暂停',
+    globalShortcutConflict: '快捷键冲突——其他应用已占用此组合，请在下方切换预设。',
+    appUpdatesLabel: '应用更新',
+    currentVersionLabel: '当前版本',
+    checkUpdatesBtn: '检查更新',
+    checkingUpdates: '检查中...',
+    upToDateLabel: '当前已是最新版本。',
+    updateAvailableLabel: '发现新版本',
+    downloadRestartBtn: '下载并重启',
+    downloadingUpdate: '正在下载更新...',
+    restartingApp: '正在重启...',
+    updaterUnconfigured: '当前本地构建未启用应用内自动更新。',
+    updaterCheckError: '暂时无法检查更新。',
+    openReleasesLink: '查看 GitHub Releases',
+    compactModeLabel: '紧凑模式',
+    expandModeLabel: '展开窗口',
+    pinOnTopLabel: '窗口置顶',
+    pinnedOnTopLabel: '已置顶',
+  },
 };
 
 export function detectInitialLocale(): Locale {
   if (typeof navigator === 'undefined') return 'en';
   const lang = (navigator.language || 'en').toLowerCase();
+  if (lang.startsWith('zh')) return 'zh';
   if (lang.startsWith('pt')) return 'pt';
   if (lang.startsWith('lb')) return 'lb';
   if (lang.startsWith('de')) return 'de';

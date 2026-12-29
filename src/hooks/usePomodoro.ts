@@ -301,6 +301,10 @@ export function usePomodoro({
     setPrefs((prev) => ({ ...prev, layoutMode }));
   }, []);
 
+  const setAutoEnergyMode = useCallback((autoEnergyMode: boolean) => {
+    setPrefs((prev) => ({ ...prev, autoEnergyMode }));
+  }, []);
+
   return {
     state,
     prefs,
@@ -320,5 +324,6 @@ export function usePomodoro({
     setMusicEnabled,
     setMusicVolume,
     setLayoutMode,
+    setAutoEnergyMode,
   };
 }
