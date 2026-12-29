@@ -74,7 +74,7 @@
       </text>
 
       <text x="0" y="108" fill="#cbd5e1" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="19" font-weight="400">
-        Energy-aware cycles, silent flow overtime &amp; restorative breaks.
+        Automatic energy cycles, silent flow overtime &amp; restorative breaks.
       </text>
 
       <!-- Subtle Pills -->
@@ -86,7 +86,7 @@
         <text x="192" y="19" fill="#ccfbf1" text-anchor="middle">Offline Nature</text>
 
         <rect x="270" y="0" width="116" height="30" rx="15" fill="rgba(15,23,42,0.52)" stroke="rgba(253,230,138,0.35)" />
-        <text x="328" y="19" fill="#fef3c7" text-anchor="middle">6 Languages</text>
+        <text x="328" y="19" fill="#fef3c7" text-anchor="middle">7 Languages</text>
 
         <rect x="398" y="0" width="134" height="30" rx="15" fill="rgba(15,23,42,0.52)" stroke="rgba(186,230,253,0.3)" />
         <text x="465" y="19" fill="#e2e8f0" text-anchor="middle">Desktop &amp; Web</text>
